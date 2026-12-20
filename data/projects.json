@@ -1346,7 +1346,1401 @@
         "name": "Valle-Garage-API-Backend",
         "public": false
       }
+    ],
+    "modules": [
+      "valle-garage-mechanic",
+      "valle-garage-store",
+      "valle-garage-wheels",
+      "valle-garage-fuel",
+      "valle-garage-vehicles",
+      "valle-garage-checklist",
+      "valle-garage-admin"
     ]
+  },
+  {
+    "slug": "valle-garage-mechanic",
+    "title": "Workshop tickets: assessments, repair jobs and service schedule for mechanics",
+    "short": "Workshop tickets",
+    "oneLine": "Mechanics raise an assessment for a vehicle, request parts, then log the repair job with labour time against that ticket.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, garage, parts store and fuel station",
+    "year": "2026",
+    "period": "May 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In daily use",
+    "summary": "The workshop side of the garage system. A fault becomes an assessment ticket, the ticket becomes a garage job, and the page keeps a service schedule and a list of vehicles that came back for the same fault.",
+    "brief": [
+      "A quad that comes in with a soft brake needs three things on record: what was found, which parts were asked for, and how long the repair took. This module holds all three on one ticket that the mechanic, the store keeper and the administrator each see from their own side.",
+      "It also answers two questions the workshop is asked every week: which vehicles are due for a service, and which ones keep returning with the same fault."
+    ],
+    "built": [
+      {
+        "t": "Assessment tickets",
+        "d": "A mechanic picks the vehicle by plate, names the fault, writes the diagnosis and assigns one or more mechanics. Each ticket gets a number such as ASM-6."
+      },
+      {
+        "t": "Parts requested on the ticket",
+        "d": "Required parts are chosen from the store list with their quantity. They stay marked as pending until the store keeper validates them."
+      },
+      {
+        "t": "Garage jobs",
+        "d": "A job is started from an assessment and records the type of work, check-in time, expected delivery, the mechanics involved and labour hours and minutes."
+      },
+      {
+        "t": "Service due list",
+        "d": "Vehicles are flagged by meter or by date, whichever comes first: every 50 hours for quads and buggies, 250 hours for machines, 5,000 km for road vehicles."
+      },
+      {
+        "t": "Repeat repairs",
+        "d": "The page lists vehicles that returned for the same kind of fault within 30 days. Two job tickets on one assessment count as one visit."
+      },
+      {
+        "t": "Reopen with a reason",
+        "d": "A closed ticket can be sent back for correction, and the reason is kept with it."
+      },
+      {
+        "t": "Works without signal",
+        "d": "Entries made in the workshop with no connection wait in an outbox on the device. Each carries a one-time key, so the server saves it once however often it is sent."
+      },
+      {
+        "t": "Role checks on the server",
+        "d": "Every request is checked against the signed-in role by the API, not only hidden in the menu."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open the ticket board",
+        "text": "The mechanic sees open and completed assessments with their status, vehicle, fault and parts cost.",
+        "shot": "valle-garage-mechanic-assessments.jpg"
+      },
+      {
+        "title": "Raise an assessment",
+        "text": "A new ticket takes the plate, the fault, the diagnosis, the assigned mechanics and the parts needed.",
+        "shot": "valle-garage-mechanic-new-assessment.jpg"
+      },
+      {
+        "title": "Wait for the store",
+        "text": "The ticket shows each requested part as pending until the store keeper has validated and issued it.",
+        "shot": "valle-garage-mechanic-ticket.jpg"
+      },
+      {
+        "title": "Start the garage job",
+        "text": "The job is opened from the assessment, so the vehicle, the fault and the mechanic are already filled in.",
+        "shot": "valle-garage-mechanic-start-job.jpg"
+      },
+      {
+        "title": "Log labour and close",
+        "text": "Labour time is recorded on the job, and the counters show open tickets, work in progress and average labour time.",
+        "shot": "valle-garage-mechanic-garage-work.jpg"
+      },
+      {
+        "title": "Check what is due",
+        "text": "The service list and the repeat repair list show which vehicles to bring in next and which faults keep coming back.",
+        "shot": "valle-garage-mechanic-service-due.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-garage-mechanic-assessments.jpg",
+        "caption": "The assessment board groups tickets by status and counts what is waiting for the store.",
+        "url": "valle garage / assessments",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-mechanic-new-assessment.jpg",
+        "caption": "The new assessment form ties a fault to a vehicle, its mechanics and the parts required.",
+        "url": "valle garage / assessments / new",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-mechanic-ticket.jpg",
+        "caption": "A ticket shows the fault, the conclusion and each requested part with its store status.",
+        "url": "valle garage / assessments / ASM-6",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-mechanic-start-job.jpg",
+        "caption": "Starting a garage job from an assessment carries over the vehicle, the mechanic and the work plan.",
+        "url": "valle garage / garage work / start",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-mechanic-garage-work.jpg",
+        "caption": "The garage work page counts open jobs, work in progress and labour time for the month.",
+        "url": "valle garage / garage work",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-mechanic-service-due.jpg",
+        "caption": "The service due list explains why each vehicle is flagged, next to the repeat repair counters.",
+        "url": "valle garage / garage work / service due",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Mechanic",
+      "Store keeper",
+      "Administrator"
+    ],
+    "stack": [
+      "React",
+      "Vite",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Recharts",
+      "SheetJS",
+      "Capacitor"
+    ],
+    "integrations": [
+      "Spare parts store",
+      "Vehicle register",
+      "Excel export",
+      "Alerts page"
+    ],
+    "quality": [
+      "API tests run against a throwaway PostgreSQL database on every push, together with unit tests and a dependency audit.",
+      "An entry queued offline is saved once, because the server remembers the one-time key sent with it.",
+      "Timestamps are stored as Mauritius wall-clock time in the database, so an evening job stays on the day it was done.",
+      "The service schedule and the grouping of repeat faults are covered by unit tests."
+    ],
+    "suitedFor": [
+      "Vehicle rental fleet: recording faults, repairs and labour time per vehicle",
+      "Adventure park or tour operator: keeping quads and buggies serviced on schedule",
+      "Company workshop: turning a mechanic's diagnosis into a tracked repair job",
+      "Plant hire business: spotting machines that return with the same fault",
+      "Transport company garage: knowing which vehicles are overdue for service"
+    ],
+    "sectors": [
+      "Vehicles and transport",
+      "Shops, stock and sales"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Garage",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-Backend",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-UI-Frontend",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-API-Backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-garage"
+  },
+  {
+    "slug": "valle-garage-store",
+    "title": "Spare parts store: stock ledger, receiving, counting and reorder list",
+    "short": "Spare parts store",
+    "oneLine": "The store keeper issues parts against workshop tickets, receives deliveries, counts the shelves and gets a purchase list worked out from real use.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, garage, parts store and fuel station",
+    "year": "2026",
+    "period": "May 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In daily use",
+    "summary": "Stock control for the garage store. Every part that enters or leaves writes a line to a stock ledger with who, when and why, and the reorder list is calculated from that ledger.",
+    "brief": [
+      "A parts store loses track in small ways: a part handed over without a note, a delivery typed in late, a shelf count that never reaches the system. Here each of those actions has its own screen, and each one leaves a ledger line.",
+      "Because the ledger is complete, the reorder level of a part no longer has to be guessed. It is worked out from what the workshop used."
+    ],
+    "built": [
+      {
+        "t": "Parts list",
+        "d": "Each part has a stock reference, category, barcode, shelf, supplier, cost price, selling price and reorder level. Low and zero stock are counted at the top."
+      },
+      {
+        "t": "Issue against a ticket",
+        "d": "The store keeper ticks the parts a mechanic asked for. Stock is deducted and the cost is written to the ticket."
+      },
+      {
+        "t": "Receive a delivery",
+        "d": "Supplier, invoice number and what came in are entered once. Stock and cost prices update together, and the screen shows the stock after saving."
+      },
+      {
+        "t": "Stock count",
+        "d": "The keeper types what is on each shelf. Differences are shown before anything is saved, and the count is kept on the device until it is."
+      },
+      {
+        "t": "Reorder list",
+        "d": "Use is taken from the ledger as units issued less units returned. The suggested level covers the supplier lead time plus half as much again."
+      },
+      {
+        "t": "Distribution and sales",
+        "d": "Parts can be issued to a department, the workshop yard or an outside client, with the receiver, the collector and the charged value recorded."
+      },
+      {
+        "t": "Corrections move the difference",
+        "d": "Validating a ticket again only moves the quantity that changed. A reduced quantity goes back to stock as a return line."
+      },
+      {
+        "t": "Excel downloads",
+        "d": "The full inventory, the low stock list and the purchase list each download as a spreadsheet."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Look up a part",
+        "text": "The list is searched by stock reference, name, barcode, supplier, category or shelf, and shows which parts need reordering.",
+        "shot": "valle-garage-store-parts-list.jpg"
+      },
+      {
+        "title": "Issue to the workshop",
+        "text": "On a mechanic's ticket the store keeper validates each part, and the stock is deducted on saving.",
+        "shot": "valle-garage-store-issue-parts.jpg"
+      },
+      {
+        "title": "Receive a delivery",
+        "text": "A delivery is entered with its supplier and invoice, and each line shows the stock before and after.",
+        "shot": "valle-garage-store-receive-stock.jpg"
+      },
+      {
+        "title": "Count the shelves",
+        "text": "Counted quantities are typed shelf by shelf, and each line says whether it matches the system.",
+        "shot": "valle-garage-store-stock-count.jpg"
+      },
+      {
+        "title": "Work out the order",
+        "text": "The reorder list shows what to buy now and offers to put the suggested levels on the parts.",
+        "shot": "valle-garage-store-reorder-list.jpg"
+      },
+      {
+        "title": "Issue outside the workshop",
+        "text": "Parts given to a department or sold to a client are recorded with the receiver and the margin.",
+        "shot": "valle-garage-store-distribution.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-garage-store-parts-list.jpg",
+        "caption": "The parts list shows stock against the reorder level for every part, with cost and selling price.",
+        "url": "valle garage / inventory",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-store-issue-parts.jpg",
+        "caption": "The store keeper's view of a ticket, where requested parts are validated and deducted from stock.",
+        "url": "valle garage / assessments / ASM-6",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-store-receive-stock.jpg",
+        "caption": "Receiving a delivery: supplier, invoice, quantities, cost prices and the stock after saving.",
+        "url": "valle garage / receive stock",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-store-stock-count.jpg",
+        "caption": "The stock count compares what was counted with the system before anything is changed.",
+        "url": "valle garage / stock count",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-store-reorder-list.jpg",
+        "caption": "The reorder list is calculated from the stock ledger and exports as a purchase list.",
+        "url": "valle garage / reorder",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-store-distribution.jpg",
+        "caption": "Parts issued or sold outside the workshop are recorded with receiver, value and margin.",
+        "url": "valle garage / distribution",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Store keeper",
+      "Mechanic",
+      "Administrator"
+    ],
+    "stack": [
+      "React",
+      "Vite",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "SheetJS"
+    ],
+    "integrations": [
+      "Workshop tickets",
+      "Audit trail",
+      "Excel export",
+      "Barcode lookup"
+    ],
+    "quality": [
+      "Stock only changes through actions that write a ledger line with the person and the reason.",
+      "A stock count has a preview step on the server that returns the differences and saves nothing.",
+      "Stock quantities and prices are copied to an audit trail that the database refuses to edit or delete.",
+      "The reorder calculation is covered by unit tests, including returns and negative stock."
+    ],
+    "suitedFor": [
+      "Garage or workshop: issuing parts against jobs with the cost recorded",
+      "Maintenance department: knowing what to reorder from real consumption",
+      "Fleet operator: keeping a spare parts store with a full movement history",
+      "Parts counter: selling to outside clients with value and margin tracked",
+      "Small warehouse: counting shelves and correcting stock with a preview first"
+    ],
+    "sectors": [
+      "Vehicles and transport",
+      "Shops, stock and sales"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Garage",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-Backend",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-UI-Frontend",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-API-Backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-garage"
+  },
+  {
+    "slug": "valle-garage-wheels",
+    "title": "Wheels and tyres: mechanic requests, store issuing and wheel stock",
+    "short": "Wheels and tyres",
+    "oneLine": "A mechanic requests wheels for a vehicle, the store keeper issues them, and wheel stock is kept by type and size.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, garage, parts store and fuel station",
+    "year": "2026",
+    "period": "May 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In daily use",
+    "summary": "Wheels are handled apart from ordinary spare parts because they are requested by vehicle type and size. The page holds the wheel stock, the requests and the record of what was issued.",
+    "brief": [
+      "Quads and buggies go through wheels faster than any other part, and a front wheel is not a rear wheel. This module keeps one stock line per wheel type and size, and gives the mechanic a short request form that the store keeper answers."
+    ],
+    "built": [
+      {
+        "t": "Wheel stock table",
+        "d": "One line per wheel type with its vehicle type, size, quantity, reorder level and rack location. A line at or below its reorder level is flagged."
+      },
+      {
+        "t": "Requests by vehicle",
+        "d": "The mechanic chooses the vehicle, gives a reason such as a puncture, and can ask for several wheel types in one request."
+      },
+      {
+        "t": "Store issuing",
+        "d": "The store keeper issues a requested wheel with one button. The request is stamped with the time and the person who issued it."
+      },
+      {
+        "t": "Separate permissions",
+        "d": "Mechanics and administrators can raise a request. Only the store keeper or an administrator can mark it issued."
+      },
+      {
+        "t": "Counters and charts",
+        "d": "The page counts pending requests and wheels issued today, and charts requests by status and wheels issued per day over 14 days."
+      },
+      {
+        "t": "Period filter and export",
+        "d": "Requests are filtered by period, and both the stock table and the request table download as spreadsheets."
+      }
+    ],
+    "flow": [
+      {
+        "title": "See what is pending",
+        "text": "The counters show pending requests, wheels issued today and total wheel stock.",
+        "shot": "valle-garage-wheels-overview.jpg"
+      },
+      {
+        "title": "Request the wheels",
+        "text": "A mechanic selects the vehicle, the reason and one or more wheel types with quantities.",
+        "shot": "valle-garage-wheels-request.jpg"
+      },
+      {
+        "title": "Check the stock",
+        "text": "The store keeper sees every wheel type with its size, quantity, reorder level and rack.",
+        "shot": "valle-garage-wheels-stock.jpg"
+      },
+      {
+        "title": "Issue the wheel",
+        "text": "Each waiting request has an issue button, and issued lines show when they left the store.",
+        "shot": "valle-garage-wheels-issue.jpg"
+      },
+      {
+        "title": "Report on the period",
+        "text": "The same table filters by period and exports to a spreadsheet for the store report.",
+        "shot": null
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-garage-wheels-overview.jpg",
+        "caption": "The wheel page opens on pending requests, wheels issued and total stock.",
+        "url": "valle garage / wheel",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-wheels-request.jpg",
+        "caption": "The request form lets one vehicle ask for several wheel types at once.",
+        "url": "valle garage / wheel / request",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-wheels-stock.jpg",
+        "caption": "Wheel stock is kept per type and size with a reorder level and a rack location.",
+        "url": "valle garage / wheel / stock",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-wheels-issue.jpg",
+        "caption": "The request table shows what is waiting and lets the store keeper issue each wheel.",
+        "url": "valle garage / wheel / requests",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Mechanic",
+      "Store keeper",
+      "Administrator"
+    ],
+    "stack": [
+      "React",
+      "Vite",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Recharts",
+      "SheetJS"
+    ],
+    "integrations": [
+      "Vehicle register",
+      "Admin dashboard",
+      "Excel export"
+    ],
+    "quality": [
+      "The API separates who may request a wheel from who may issue it.",
+      "A wheel request only appears in the list once the server has returned the saved row.",
+      "The issue time is set by the server in Mauritius time, not by the device."
+    ],
+    "suitedFor": [
+      "Quad and buggy operator: tracking wheel use across a fleet of off-road vehicles",
+      "Tyre store inside a garage: issuing on request with a record",
+      "Vehicle rental company: knowing which vehicles consume the most wheels",
+      "Farm or estate workshop: keeping wheel stock by size and location"
+    ],
+    "sectors": [
+      "Vehicles and transport",
+      "Shops, stock and sales"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Garage",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-Backend",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-UI-Frontend",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-API-Backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-garage"
+  },
+  {
+    "slug": "valle-garage-fuel",
+    "title": "Fuel station: pump entries, tank reserve, dipstick readings and costing",
+    "short": "Fuel station",
+    "oneLine": "The fuel attendant records each fill on a phone, and the system keeps the tank reserve, the dipstick check and the cost per vehicle.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, garage, parts store and fuel station",
+    "year": "2026",
+    "period": "May 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In daily use",
+    "summary": "Fuel management for an on-site petrol and diesel tank. It records what goes into each vehicle and what the supplier delivers, then compares the book reserve with the daily dipstick reading.",
+    "brief": [
+      "Fuel is the largest running cost of the fleet and the easiest to lose sight of. The pump screen is built for one hand and a queue of vehicles: plate, meter reading, litres, save.",
+      "Behind it, the reserve is checked against a dipstick reading converted through the tank's calibration chart, and each fill is costed at the price in force on its own day."
+    ],
+    "built": [
+      {
+        "t": "Three-step pump entry",
+        "d": "The attendant types the plate, the meter reading and the litres. Quick buttons cover the usual quantities, and the cost shows before saving."
+      },
+      {
+        "t": "The vehicle decides the fuel",
+        "d": "Fuel type and meter unit come from the vehicle record. An entry that contradicts them is refused with a message naming the vehicle."
+      },
+      {
+        "t": "Meter reading guard",
+        "d": "A reading lower than the last one for that vehicle is refused unless the meter is declared replaced or reset."
+      },
+      {
+        "t": "Tanker deliveries",
+        "d": "A refill records the tank, litres, delivery time, supplier and invoice, with an optional photo of the delivery note."
+      },
+      {
+        "t": "Dipstick readings",
+        "d": "The stick reading is typed in centimetres. Litres come from the tank calibration chart, never from the person, and are compared with the book reserve."
+      },
+      {
+        "t": "Reading register",
+        "d": "Every day is listed per tank, including the days when no reading was taken, so a missed dip is visible."
+      },
+      {
+        "t": "Consumption per vehicle",
+        "d": "Litres per hour or per 100 km are measured between two meter readings and compared with what is typical for the vehicle type."
+      },
+      {
+        "t": "Dated prices",
+        "d": "An administrator sets the price per litre for a day. Only the entries that day governs are costed again."
+      },
+      {
+        "t": "Queued when offline",
+        "d": "Fills entered with no signal are kept on the phone and sent in order when the connection returns."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Record a fill",
+        "text": "The attendant picks the vehicle, enters the hour meter and the litres, and sees the cost before saving.",
+        "shot": "valle-garage-fuel-entry.jpg"
+      },
+      {
+        "title": "Use it at the pump",
+        "text": "On a phone the same three steps stack vertically with the save button fixed at the bottom.",
+        "shot": "valle-garage-fuel-entry-phone.jpg"
+      },
+      {
+        "title": "Book a tanker delivery",
+        "text": "A delivery adds litres to the petrol or diesel reserve and keeps the supplier and invoice.",
+        "shot": "valle-garage-fuel-refill.jpg"
+      },
+      {
+        "title": "Dip the tank",
+        "text": "The daily stick reading is converted to litres and set against what the books say should be there.",
+        "shot": "valle-garage-fuel-dip-register.jpg"
+      },
+      {
+        "title": "Read the chart",
+        "text": "The calibration chart converts depth to litres both ways and shows the depth the stick should read.",
+        "shot": "valle-garage-fuel-calibration.jpg"
+      },
+      {
+        "title": "Watch consumption",
+        "text": "Each vehicle type gets a typical figure, and vehicles far above or below it are flagged.",
+        "shot": "valle-garage-fuel-consumption.jpg"
+      },
+      {
+        "title": "Report the period",
+        "text": "The report lists every fill, delivery and reading for the chosen period, with unit price and cost.",
+        "shot": "valle-garage-fuel-reports.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-garage-fuel-entry.jpg",
+        "caption": "The pump entry screen with the reserve of each tank at the top and today's fills on the right.",
+        "url": "valle garage / fuel / entry",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-fuel-entry-phone.jpg",
+        "caption": "The same entry on a phone, as the attendant uses it at the pump.",
+        "url": "valle garage / fuel / entry",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      },
+      {
+        "file": "valle-garage-fuel-refill.jpg",
+        "caption": "A tanker delivery is booked into the petrol or diesel reserve with its supplier and invoice.",
+        "url": "valle garage / fuel / refill",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-fuel-dip-register.jpg",
+        "caption": "The dipstick register sets each day's reading against the book reserve for both tanks.",
+        "url": "valle garage / fuel / dip",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-fuel-calibration.jpg",
+        "caption": "The tank calibration chart on screen, with a converter between stick depth and litres.",
+        "url": "valle garage / fuel / calibration",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-fuel-consumption.jpg",
+        "caption": "Consumption is measured per vehicle and compared with the typical figure for its type.",
+        "url": "valle garage / fuel / consumption",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-fuel-reports.jpg",
+        "caption": "The fuel report lists each fill of the period with meter, litres, unit price and cost.",
+        "url": "valle garage / fuel / reports",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Fuel manager",
+      "Administrator"
+    ],
+    "stack": [
+      "React",
+      "Vite",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Recharts",
+      "SheetJS",
+      "Capacitor"
+    ],
+    "integrations": [
+      "Vehicle register",
+      "Cost per vehicle",
+      "Alerts page",
+      "Audit trail",
+      "Excel export"
+    ],
+    "quality": [
+      "Litres, fuel type and meter readings are validated by the API, and a bad entry gets a readable refusal.",
+      "A fill can be backdated but never dated in the future.",
+      "Unit tests pin the calibration chart, the dated price rule and the fuel type of each kind of vehicle.",
+      "A fill sent twice from a phone is saved once, through a one-time key stored by the server.",
+      "Fuel given, deliveries, readings and price changes are written to the append-only audit trail."
+    ],
+    "suitedFor": [
+      "Fleet with its own fuel tank: reconciling deliveries, issues and dipstick readings",
+      "Adventure park or quarry: fuelling machines by hour meter rather than mileage",
+      "Transport company: finding vehicles with unusual fuel consumption",
+      "Farm or plantation: recording fuel given to each tractor and vehicle",
+      "Construction site: costing fuel per machine at the price of the day"
+    ],
+    "sectors": [
+      "Vehicles and transport",
+      "Shops, stock and sales"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Garage",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-Backend",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-UI-Frontend",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-API-Backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-garage"
+  },
+  {
+    "slug": "valle-garage-vehicles",
+    "title": "Fleet register: vehicle history, trips out and in, cost per vehicle",
+    "short": "Fleet register",
+    "oneLine": "One record per vehicle, with its garage history, each trip out and back, and what it costs to run.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, garage, parts store and fuel station",
+    "year": "2026",
+    "period": "May 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In daily use",
+    "summary": "The vehicle side of the garage system. It holds the fleet register, logs every vehicle leaving and returning with a guide, and adds up fuel, parts and workshop time per vehicle.",
+    "brief": [
+      "Everything else in the garage system hangs off the vehicle: tickets, fuel, wheels and trips all point to a plate. This module is where that plate is defined and where its history is read back.",
+      "It also gives the park an official record of vehicles out on activities, and a monthly cost figure for each vehicle."
+    ],
+    "built": [
+      {
+        "t": "Vehicle register",
+        "d": "Each vehicle has a plate, chassis number, type, model, engine size, ownership and status. The list filters by type and searches by plate."
+      },
+      {
+        "t": "Full garage history",
+        "d": "A vehicle page shows its assessments, repair jobs, issued parts, fuel and trips for any period, and exports to CSV or Excel."
+      },
+      {
+        "t": "Inspection map",
+        "d": "A picture of the vehicle carries numbered points, each explaining what a mechanic should inspect there and the risk it belongs to."
+      },
+      {
+        "t": "Trips out and in",
+        "d": "A trip is prepared with its invoice, guide and activity, then recorded out with the plate and route, and closed when the vehicle returns."
+      },
+      {
+        "t": "Server-side trip rules",
+        "d": "The time out is set by the server. A second trip out while the vehicle is still out is refused."
+      },
+      {
+        "t": "Priced from the pricelist",
+        "d": "A sold activity takes its price, vehicle type and planned duration from the pricelist on the server. Other movements are recorded as internal, with no charge."
+      },
+      {
+        "t": "Cost per vehicle",
+        "d": "Fuel, parts, labour hours and days in the garage are totalled per vehicle and per type. A vehicle at twice its type average is marked."
+      },
+      {
+        "t": "Duplicate plates refused",
+        "d": "Plates are matched without regard to case or spacing, and a duplicate is answered with the existing vehicle."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Find the vehicle",
+        "text": "The register lists the fleet by type with status, ownership and a button to open its history.",
+        "shot": "valle-garage-vehicles-register.jpg"
+      },
+      {
+        "title": "Read its history",
+        "text": "The vehicle page gathers garage visits, fuel, trips and parts cost for the chosen period.",
+        "shot": "valle-garage-vehicles-history.jpg"
+      },
+      {
+        "title": "Inspect by the map",
+        "text": "The inspection map points to each mechanical area and says what to check there.",
+        "shot": "valle-garage-vehicles-inspection-map.jpg"
+      },
+      {
+        "title": "Send a vehicle out",
+        "text": "A prepared trip waits for its plate and route, then is recorded out with the server's time.",
+        "shot": "valle-garage-vehicles-out.jpg"
+      },
+      {
+        "title": "Record it back in",
+        "text": "Vehicles still out are listed with planned and elapsed time until they are recorded in.",
+        "shot": "valle-garage-vehicles-in.jpg"
+      },
+      {
+        "title": "Review the cost",
+        "text": "Running cost is shown per type and per vehicle, and each vehicle has a month-by-month page.",
+        "shot": "valle-garage-vehicles-cost.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-garage-vehicles-register.jpg",
+        "caption": "The fleet register with status counters, type filters and a history link per vehicle.",
+        "url": "valle garage / vehicles",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-vehicles-history.jpg",
+        "caption": "A vehicle's history page with its details, parts cost and export buttons.",
+        "url": "valle garage / vehicles / DEMO 102",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-vehicles-inspection-map.jpg",
+        "caption": "The inspection map marks the areas of the vehicle a mechanic should check.",
+        "url": "valle garage / vehicles / DEMO 102 / inspect",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-vehicles-out.jpg",
+        "caption": "The trips page with a prepared row waiting for its plate and today's confirmed records.",
+        "url": "valle garage / vehicle out",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-vehicles-in.jpg",
+        "caption": "Vehicles currently out, with planned duration and elapsed time, before they are recorded in.",
+        "url": "valle garage / vehicle out / in",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-vehicles-cost.jpg",
+        "caption": "Cost per vehicle adds fuel, parts and labour and compares each type of vehicle.",
+        "url": "valle garage / vehicle costs",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Vehicle manager",
+      "Mechanic",
+      "Administrator"
+    ],
+    "stack": [
+      "React",
+      "Vite",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Recharts",
+      "SheetJS"
+    ],
+    "integrations": [
+      "Workshop tickets",
+      "Fuel station",
+      "Activity pricelist",
+      "Excel export"
+    ],
+    "quality": [
+      "A trigger in the database copies the plate onto each trip, fuel and job row, so history stays correct if a vehicle is edited.",
+      "A partial edit only writes the fields that were sent.",
+      "Trip duration is calculated to the second from server timestamps.",
+      "Retired vehicles are hidden from lists without deleting their history."
+    ],
+    "suitedFor": [
+      "Activity park: logging each quad or buggy out with a guide",
+      "Vehicle rental business: keeping a full history per vehicle",
+      "Fleet manager: comparing running cost between vehicles of the same type",
+      "Tour operator: knowing which vehicles are out and for how long",
+      "Equipment hire company: deciding which machines cost too much to keep"
+    ],
+    "sectors": [
+      "Vehicles and transport",
+      "Shops, stock and sales"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Garage",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-Backend",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-UI-Frontend",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-API-Backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-garage"
+  },
+  {
+    "slug": "valle-garage-checklist",
+    "title": "Pre-use inspections: digital checklists, defects and a tag-out register",
+    "short": "Pre-use inspections",
+    "oneLine": "Staff sign in with a PIN, complete the pre-use inspection on a phone, and an unsafe vehicle or machine is tagged out until cleared.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, garage, parts store and fuel station",
+    "year": "2026",
+    "period": "May 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In daily use",
+    "summary": "The park's paper inspection sheets as a phone app. It covers daily fleet sweeps of quads and buggies and item-by-item checks of machines and lifting equipment, with a register of everything taken out of use.",
+    "brief": [
+      "Before a quad carries a guest or an excavator starts work, somebody has to check it and sign. On paper that signature is hard to find again, and a failed item does not stop anyone using the machine.",
+      "Here a failed safety item fixes the verdict, the unit appears on a tag-out banner, and it stays there until someone records that it was fixed and tested."
+    ],
+    "built": [
+      {
+        "t": "Nine inspection sheets",
+        "d": "Daily quad and buggy sweeps, a workshop vehicle sheet, and pre-use checks for excavator, loader, bulldozer, dumper truck, trolley jack and vehicle lift."
+      },
+      {
+        "t": "Fleet sweep",
+        "d": "The inspector passes the whole fleet with one tap, then flags the bad units with the defective parameters and a severity."
+      },
+      {
+        "t": "Deep check",
+        "d": "One unit is checked item by item as OK, NO or not applicable, with a meter reading and a signed verdict."
+      },
+      {
+        "t": "Safety items lock the verdict",
+        "d": "If an item marked as safety fails, the verdict is NOT SAFE whatever was chosen. The server works this out again from the answers."
+      },
+      {
+        "t": "Tag-out register",
+        "d": "A tagged-out unit is listed with its defect and severity. It is cleared only after the fault is fixed and tested."
+      },
+      {
+        "t": "Compliance board",
+        "d": "Each sheet shows whether it was filed within its daily, weekly or monthly window, by whom and when."
+      },
+      {
+        "t": "Sign in by PIN",
+        "d": "Inspectors tap their name and enter a PIN of 4 to 6 digits set by an administrator. No email address is needed."
+      },
+      {
+        "t": "Wrong PIN pauses",
+        "d": "After five wrong PINs that person's PIN sign-in is paused for 15 minutes, and each further pause is twice as long."
+      },
+      {
+        "t": "Custom sheets",
+        "d": "An administrator can add a sheet or change an existing one without a new release."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Tap your name",
+        "text": "The inspector chooses their name from the list for mechanics, operators or back office and enters a PIN.",
+        "shot": "valle-garage-checklist-pin-sign-in.jpg"
+      },
+      {
+        "title": "Sign in on site",
+        "text": "The same sign-in fits a phone, which is where the checks are done.",
+        "shot": "valle-garage-checklist-pin-sign-in-phone.jpg"
+      },
+      {
+        "title": "Choose the sheet",
+        "text": "Each sheet shows its reference, how often it is due and whether it is a fleet sweep or a deep check.",
+        "shot": "valle-garage-checklist-sheets.jpg"
+      },
+      {
+        "title": "Sweep the fleet",
+        "text": "All units are passed together and the faulty ones are flagged with their defective parameters.",
+        "shot": "valle-garage-checklist-fleet-sweep.jpg"
+      },
+      {
+        "title": "Check one machine",
+        "text": "A machine or lift is checked item by item, and the safety items are marked.",
+        "shot": "valle-garage-checklist-deep-check.jpg"
+      },
+      {
+        "title": "See what was filed",
+        "text": "The compliance board shows every sheet with its last progress, who filed it and its status.",
+        "shot": "valle-garage-checklist-compliance-board.jpg"
+      },
+      {
+        "title": "Clear the tag-out",
+        "text": "The register keeps the unit blocked, with a banner on every page, until it is cleared.",
+        "shot": "valle-garage-checklist-tag-out-register.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-garage-checklist-pin-sign-in.jpg",
+        "caption": "Inspectors sign in by tapping their name and entering a PIN.",
+        "url": "valle garage / login / checklist",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-checklist-pin-sign-in-phone.jpg",
+        "caption": "The PIN sign-in on a phone.",
+        "url": "valle garage / login / checklist",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      },
+      {
+        "file": "valle-garage-checklist-sheets.jpg",
+        "caption": "The inspection sheets available, each with its frequency and type of check.",
+        "url": "valle garage / checklist / new",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-checklist-fleet-sweep.jpg",
+        "caption": "A fleet sweep passes every unit at once and flags the ones with defects.",
+        "url": "valle garage / checklist / buggy sweep",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-checklist-deep-check.jpg",
+        "caption": "A deep check answers each item as OK, NO or not applicable, with safety items marked.",
+        "url": "valle garage / checklist / vehicle lift",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-checklist-compliance-board.jpg",
+        "caption": "The compliance board shows where every checklist stands for its period.",
+        "url": "valle garage / checklist / board",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-checklist-tag-out-register.jpg",
+        "caption": "The tag-out register lists each blocked unit with its defect, severity and note.",
+        "url": "valle garage / checklist / tag-outs",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Mechanic",
+      "Operator",
+      "Checklist administrator",
+      "Store keeper",
+      "Administrator"
+    ],
+    "stack": [
+      "React",
+      "Vite",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Recharts",
+      "SheetJS",
+      "Capacitor"
+    ],
+    "integrations": [
+      "Vehicle register",
+      "User management",
+      "Excel export"
+    ],
+    "quality": [
+      "Item counts, status and verdict are calculated on the server from the submitted answers, so the register cannot disagree with them.",
+      "The PIN pause is counted per person rather than per address, and is covered by unit tests.",
+      "A checklist administrator sees the inspection system only and nothing else in the garage.",
+      "An inspection cannot be saved without the name of the person signing it."
+    ],
+    "suitedFor": [
+      "Adventure or leisure park: checking ride vehicles before guests use them",
+      "Construction company: daily pre-use inspection of plant and machinery",
+      "Workshop with lifting equipment: recording lift and jack inspections",
+      "Fleet operator: blocking an unsafe vehicle until it is repaired",
+      "Health and safety officer: proving which checks were done and by whom"
+    ],
+    "sectors": [
+      "Vehicles and transport",
+      "Shops, stock and sales"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Garage",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-Backend",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-UI-Frontend",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-API-Backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-garage"
+  },
+  {
+    "slug": "valle-garage-admin",
+    "title": "Back office: dashboard, alerts, management reports, audit trail and guest drop-off",
+    "short": "Admin and guest portal",
+    "oneLine": "The administrator's view of the whole garage, with alerts, reports for management, user accounts, and a public form for dropping off a vehicle.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, garage, parts store and fuel station",
+    "year": "2026",
+    "period": "May 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In daily use",
+    "summary": "The control side of the garage system. It brings every module onto one dashboard, raises alerts from live data, produces the reports sent to management, and keeps a record of changes that cannot be edited.",
+    "brief": [
+      "The mechanic, the store keeper and the fuel attendant each see only their own work. Somebody has to see all of it, be told when something is wrong, and answer for the figures. This module is that person's side.",
+      "It also covers the one screen that needs no account: a form for leaving a vehicle at the garage when no mechanic is there."
+    ],
+    "built": [
+      {
+        "t": "One dashboard",
+        "d": "The overview links to each module report and shows the fleet by type, today's garage work, fuel reserve, vehicles out and low stock."
+      },
+      {
+        "t": "Alerts from live data",
+        "d": "Overdue services, low fuel reserve, parts in use at zero, jobs open too long and repeat repairs are checked against current data. An alert goes away when the cause is put right."
+      },
+      {
+        "t": "Management reports",
+        "d": "Fuel, garage and store reports are generated for any period as a PDF on the company letterhead, with a cover email and a list of points to verify."
+      },
+      {
+        "t": "Audit trail",
+        "d": "Changes to stock quantities, prices and fuel records are listed with who and when. The database refuses to update, delete or empty that table."
+      },
+      {
+        "t": "Users and roles",
+        "d": "The administrator creates logins, changes roles, resets passwords and sets inspection PINs. Deactivating a login keeps its history."
+      },
+      {
+        "t": "Backups page",
+        "d": "The page reports the nightly database backup and the monthly test restore, and raises an alert when either is missed."
+      },
+      {
+        "t": "Guest drop-off form",
+        "d": "Anyone can leave a vehicle with a plate, contact and reason, without an account. The time and status are set by the server."
+      },
+      {
+        "t": "Pending drop-offs",
+        "d": "Each drop-off becomes a ticket that a mechanic can view or take."
+      },
+      {
+        "t": "Sign-in protection",
+        "d": "Sign-in attempts are limited per address, and the session is kept in a cookie rather than in page storage."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open the overview",
+        "text": "The dashboard shows what needs attention and links to the report of each module.",
+        "shot": "valle-garage-admin-dashboard.jpg"
+      },
+      {
+        "title": "Deal with alerts",
+        "text": "Each alert names the vehicle or part concerned and links to the page where it is fixed.",
+        "shot": "valle-garage-admin-alerts.jpg"
+      },
+      {
+        "title": "Send the report",
+        "text": "A report is generated for the period, saved as a PDF and sent with its cover email.",
+        "shot": "valle-garage-admin-management-report.jpg"
+      },
+      {
+        "title": "Check who changed what",
+        "text": "The audit trail is searched by person, part, plate or date and exports to a spreadsheet.",
+        "shot": "valle-garage-admin-audit-trail.jpg"
+      },
+      {
+        "title": "Manage the logins",
+        "text": "Users are listed with their role and status, and the access rules are shown beside them.",
+        "shot": "valle-garage-admin-users.jpg"
+      },
+      {
+        "title": "Leave a vehicle",
+        "text": "A driver fills in the public drop-off form on a phone when no mechanic is present.",
+        "shot": "valle-garage-admin-guest-form-phone.jpg"
+      },
+      {
+        "title": "Take the ticket",
+        "text": "The drop-off appears as a pending ticket for the mechanics, with its reason and time.",
+        "shot": "valle-garage-admin-guest-tickets.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-garage-admin-dashboard.jpg",
+        "caption": "The administrator's overview with current alerts, a card per module and the fleet by type.",
+        "url": "valle garage / dashboard",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-admin-alerts.jpg",
+        "caption": "The alerts page counts each kind of problem and lists the vehicles concerned.",
+        "url": "valle garage / alerts",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-admin-management-report.jpg",
+        "caption": "A garage and mechanics report generated for the month, ready to save as PDF or email.",
+        "url": "valle garage / management reports",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-admin-audit-trail.jpg",
+        "caption": "The audit trail lists changes to stock, prices and fuel records and cannot be edited.",
+        "url": "valle garage / audit trail",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-admin-users.jpg",
+        "caption": "User management with roles and status, next to the access rules of the system.",
+        "url": "valle garage / settings",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-admin-guest-form-phone.jpg",
+        "caption": "The public drop-off form on a phone, used when a vehicle is left at the garage.",
+        "url": "valle garage / guest",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      },
+      {
+        "file": "valle-garage-admin-guest-tickets.jpg",
+        "caption": "Pending drop-off tickets, which a mechanic can view or take.",
+        "url": "valle garage / guest pending",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Administrator",
+      "Mechanic",
+      "Guest or driver",
+      "General manager",
+      "Finance team"
+    ],
+    "stack": [
+      "React",
+      "Vite",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Recharts",
+      "SheetJS",
+      "Resend"
+    ],
+    "integrations": [
+      "Email by Resend",
+      "PDF on letterhead",
+      "Excel export",
+      "Nightly database backup",
+      "Android app package"
+    ],
+    "quality": [
+      "The audit table is append-only, enforced by database triggers on update, delete and truncate.",
+      "Every route needs a valid session and passes a role check unless it is marked public.",
+      "Fields on the public drop-off form are capped in length, and its status and time come from the server.",
+      "The build runs unit tests, API tests on a throwaway database and a dependency audit on every push.",
+      "Uploads are limited to images and PDF files of up to 10 MB."
+    ],
+    "suitedFor": [
+      "Garage owner: seeing workshop, store and fuel on one page",
+      "Operations manager: receiving a monthly report without compiling it by hand",
+      "Finance team: checking who changed a stock quantity or a price",
+      "Workshop with walk-in vehicles: taking drop-offs when nobody is at the desk",
+      "Company with several staff roles: giving each person only their own screens"
+    ],
+    "sectors": [
+      "Vehicles and transport",
+      "Shops, stock and sales"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Garage",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-Backend",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-UI-Frontend",
+        "public": false
+      },
+      {
+        "name": "Valle-Garage-API-Backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-garage"
   },
   {
     "slug": "valle-fnb-connect",
@@ -2668,7 +4062,1355 @@
         "name": "Valle-Sales-Planner-Backend-API",
         "public": false
       }
+    ],
+    "modules": [
+      "valle-team-planner-calendar",
+      "valle-team-planner-boards",
+      "valle-team-planner-workload",
+      "valle-team-planner-reports",
+      "valle-team-planner-campaigns",
+      "valle-team-planner-updates",
+      "valle-team-planner-admin"
     ]
+  },
+  {
+    "slug": "valle-team-planner-calendar",
+    "title": "Sales calendar: the whole team plan on one weekly grid",
+    "short": "Sales calendar",
+    "oneLine": "A Monday to Sunday calendar of every call, quote, visit and offer, which staff reschedule by dragging a card to another day.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, marketing and sales teams",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Deployed",
+    "summary": "The calendar is the first screen the sales and reservations team opens. It shows what is due on each day, who owns it and where it stands, and it accepts a whole plan from Excel in one import.",
+    "brief": [
+      "A sales and reservations team plans its week around dates: the call to return on Monday, the quote due on Tuesday, the school group arriving on Wednesday. This module puts all of that on one calendar, coloured by type of work, with public holidays marked.",
+      "People who prefer a table can switch to a list, print it or export it. Team leads who already plan in a spreadsheet can import the file and check every row before anything is created."
+    ],
+    "built": [
+      {
+        "t": "Week and five week views",
+        "d": "Staff switch between one week and five weeks. The calendar opens on the first week that still has work to deliver."
+      },
+      {
+        "t": "Drag to reschedule",
+        "d": "Dragging a card to another day moves the task, and a toast offers to undo it. Only the owner, a collaborator or an admin may move a card."
+      },
+      {
+        "t": "Filters that combine",
+        "d": "The plan can be narrowed by campaign, by person and by type of work. Tasks still waiting for an owner appear with a dashed outline."
+      },
+      {
+        "t": "New task in place",
+        "d": "Double-clicking a day opens the task form with that date filled in: type, owner, priority, campaign, approver, channels, subtasks and an optional weekly or monthly repeat."
+      },
+      {
+        "t": "Import from Excel or CSV",
+        "d": "An admin chooses a spreadsheet or pastes rows. The server reports which rows are ready and which are skipped, and why, before anything is saved."
+      },
+      {
+        "t": "List, print and export",
+        "d": "The same period is available as a table, as a print layout and as a CSV file. Exported cells that look like formulas are neutralised first."
+      },
+      {
+        "t": "Search from anywhere",
+        "d": "Pressing Ctrl+K opens a search over every task, with its type, date, status and owner, and opens the chosen one."
+      },
+      {
+        "t": "Calendar feed",
+        "d": "Each person can create a private address that shows their tasks in Outlook or Google Calendar. The address carries a secret and can be replaced."
+      },
+      {
+        "t": "Start dates follow",
+        "d": "When a task moves to another day its start date moves by the same number of days, so its bar on the timeline keeps its length."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open the calendar",
+        "text": "A team member signs in and lands on the five week calendar, with today marked and holidays shaded.",
+        "shot": "valle-team-planner-calendar-five-weeks.jpg"
+      },
+      {
+        "title": "Focus on this week",
+        "text": "Switching to the week view shows each day in full, with type, status and owner on every card.",
+        "shot": "valle-team-planner-calendar-week.jpg"
+      },
+      {
+        "title": "Add a task",
+        "text": "A double-click on a day opens the form, where the lead sets type, owner, priority, campaign and channels.",
+        "shot": "valle-team-planner-calendar-new-task.jpg"
+      },
+      {
+        "title": "Import a plan",
+        "text": "For a whole plan, the admin pastes or uploads the spreadsheet and reads the check result before confirming.",
+        "shot": "valle-team-planner-calendar-import.jpg"
+      },
+      {
+        "title": "Reschedule by dragging",
+        "text": "When a date changes, the owner drags the card to the new day and can undo the move from the toast.",
+        "shot": null
+      },
+      {
+        "title": "Find any task",
+        "text": "Ctrl+K searches every task by title and opens the one selected.",
+        "shot": "valle-team-planner-calendar-search.jpg"
+      },
+      {
+        "title": "Print or export",
+        "text": "The list view gives the same period as a table that can be printed or exported to CSV.",
+        "shot": "valle-team-planner-calendar-list.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-team-planner-calendar-five-weeks.jpg",
+        "caption": "The five week calendar is where the team sees what is due each day, by type and owner (demonstration data).",
+        "url": "valle planner / calendar",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-calendar-week.jpg",
+        "caption": "The week view shows one week in full so cards can be dragged from day to day (demonstration data).",
+        "url": "valle planner / calendar",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-calendar-new-task.jpg",
+        "caption": "The new task form sets the type, date, owner, priority, campaign and channels of one piece of work (demonstration data).",
+        "url": "valle planner / calendar / new task",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-calendar-import.jpg",
+        "caption": "The import dialog checks a pasted or uploaded plan and lists ready and skipped rows before creating anything (demonstration data).",
+        "url": "valle planner / calendar / import",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-calendar-search.jpg",
+        "caption": "Search opens with Ctrl+K and finds a task from any page (demonstration data).",
+        "url": "valle planner / calendar / search",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-calendar-list.jpg",
+        "caption": "The list view shows the same period as a table for printing or export (demonstration data).",
+        "url": "valle planner / calendar / list",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Admin (team lead)",
+      "Team member",
+      "Leadership (read only)"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Zod"
+    ],
+    "integrations": [
+      "Outlook and Google Calendar (iCalendar feed)",
+      "Excel and CSV import",
+      "CSV export"
+    ],
+    "quality": [
+      "The server checks who may move a task, so a member cannot reschedule work that belongs to someone else.",
+      "The import runs as a dry run first and reports every skipped row with its reason.",
+      "Unit tests cover the CSV parser, including quotes, semicolons and the date formats people paste.",
+      "Browser tests cover dragging a card to another day, undo, the week and five week views and both import paths.",
+      "An edit changes only the fields that were sent, so a partial save never resets the others."
+    ],
+    "suitedFor": [
+      "Sales and reservations teams: planning calls, quotes and follow-ups day by day",
+      "Marketing teams: scheduling posts, shoots and launches on a shared calendar",
+      "Travel agencies: tracking group bookings and supplier deadlines by date",
+      "Event organisers: laying out the tasks that lead up to each event",
+      "Small offices: replacing a shared planning spreadsheet with a live calendar"
+    ],
+    "sectors": [
+      "Marketing and events"
+    ],
+    "repos": [
+      {
+        "name": "Royos-Marketing-Planner-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Royos-Marketing-Planner-Backend-API",
+        "public": false
+      },
+      {
+        "name": "Valle-Sales-Planner-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Sales-Planner-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-team-planner"
+  },
+  {
+    "slug": "valle-team-planner-boards",
+    "title": "Task boards and backlog: assigning, working and approving each task",
+    "short": "Boards and backlog",
+    "oneLine": "One kanban board per person, a backlog of unowned work, and a task panel with checklist, subtasks, files, comments and sign-off.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, marketing and sales teams",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Deployed",
+    "summary": "Every team member has a board with five columns, from to do to blocked. Work without an owner waits in the backlog until the admin assigns it or a member takes it.",
+    "brief": [
+      "The calendar says when work is due. The boards say who is doing it and how far along it is. Each person sees their own board first, anyone can look at a colleague's board, and the whole team can be shown on one board.",
+      "A task opens in a side panel that holds everything about it: status, progress, a checklist, subtasks, attached files, the thread of comments and, where one is named, the approver who must sign it off."
+    ],
+    "built": [
+      {
+        "t": "A board per person",
+        "d": "Cards move between to do, in progress, in review, done and blocked. Each card shows priority, campaign, progress, due date and counts of subtasks, files and comments."
+      },
+      {
+        "t": "Backlog with bulk assign",
+        "d": "The admin assigns unowned tasks one at a time or ticks several and assigns them together. The list shows how many open tasks each person already has."
+      },
+      {
+        "t": "Take a task",
+        "d": "A team member can pick up a task from the backlog, which puts it on their own board."
+      },
+      {
+        "t": "Checklist and subtasks",
+        "d": "Ticking checklist steps moves the progress bar. Subtasks have their own owner and status and are counted on the parent card."
+      },
+      {
+        "t": "Files on the task",
+        "d": "Images, PDF, video, Office files and ZIP archives up to 8 MB each can be attached. Images and PDF files preview in place."
+      },
+      {
+        "t": "Comments with mentions",
+        "d": "Typing @ and a name in a comment notifies that person. Leadership can ask the owner for an update with one button."
+      },
+      {
+        "t": "Approval before done",
+        "d": "With an approver named, the owner cannot close the task. The approver signs it off or sends it back with a reason."
+      },
+      {
+        "t": "Works without dragging",
+        "d": "Every card has a status menu for keyboard and touch use, and the boards stack into one column on a phone."
+      },
+      {
+        "t": "Delete with undo",
+        "d": "A deleted task goes to a recycle bin and the toast offers to undo. Finishing a task releases the tasks that were waiting on it."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Assign from the backlog",
+        "text": "The admin ticks the unowned tasks, chooses a person from the list with their open count and assigns them together.",
+        "shot": "valle-team-planner-boards-backlog.jpg"
+      },
+      {
+        "title": "Open my board",
+        "text": "The team member finds the new cards in the to do column of their own board.",
+        "shot": "valle-team-planner-boards-my-board.jpg"
+      },
+      {
+        "title": "Work the task",
+        "text": "Opening a card shows owner, date, channels and approver, and the member moves status, progress, checklist and subtasks as work advances.",
+        "shot": "valle-team-planner-boards-task.jpg"
+      },
+      {
+        "title": "Attach and discuss",
+        "text": "Drafts are attached to the task and questions go in the thread, with an @mention to reach the right person.",
+        "shot": "valle-team-planner-boards-task-files-updates.jpg"
+      },
+      {
+        "title": "Send for review",
+        "text": "Setting progress to 100% moves the task to in review, not to done.",
+        "shot": null
+      },
+      {
+        "title": "Approve or return",
+        "text": "The named approver opens the task and either approves it or requests changes with a note.",
+        "shot": "valle-team-planner-boards-approval.jpg"
+      },
+      {
+        "title": "See the whole team",
+        "text": "The team board shows every person's cards in the same five columns.",
+        "shot": "valle-team-planner-boards-team-board.jpg"
+      },
+      {
+        "title": "Use it on a phone",
+        "text": "On a phone the columns stack and each card carries its own status menu.",
+        "shot": "valle-team-planner-boards-phone.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-team-planner-boards-backlog.jpg",
+        "caption": "The backlog lists work without an owner so the admin can assign it one by one or in bulk (demonstration data).",
+        "url": "valle planner / backlog",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-boards-my-board.jpg",
+        "caption": "My board shows one person's tasks in five status columns (demonstration data).",
+        "url": "valle planner / task boards",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-boards-task.jpg",
+        "caption": "The task panel holds status, progress, checklist and subtasks for one task (demonstration data).",
+        "url": "valle planner / task boards / task",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-boards-task-files-updates.jpg",
+        "caption": "Lower in the task panel are the attached files and the thread of comments with mentions (demonstration data).",
+        "url": "valle planner / task boards / task",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-boards-approval.jpg",
+        "caption": "A task in review shows the approver the buttons to approve it or request changes (demonstration data).",
+        "url": "valle planner / task boards / approval",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-boards-team-board.jpg",
+        "caption": "The team board puts everyone's cards on one board (demonstration data).",
+        "url": "valle planner / task boards / whole team",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-boards-phone.jpg",
+        "caption": "On a phone the board stacks into one column and each card has a status menu (demonstration data).",
+        "url": "valle planner / task boards",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      }
+    ],
+    "roles": [
+      "Admin (team lead)",
+      "Team member",
+      "Collaborator",
+      "Approver",
+      "Leadership (read only)"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Zod"
+    ],
+    "integrations": [
+      "S3-compatible file storage",
+      "Web Push notifications",
+      "E-mail notifications"
+    ],
+    "quality": [
+      "Only the owner, a collaborator or an admin can change a task, and the server enforces it on every request.",
+      "A task with an approver cannot be closed by its owner, which is covered by an API test and a browser test.",
+      "Uploads are checked for type and size, and a failed upload leaves nothing behind.",
+      "Deleting is reversible until an admin empties the recycle bin.",
+      "Changes made by someone else appear on open boards without a reload, through a server-sent events stream."
+    ],
+    "suitedFor": [
+      "Sales teams: sharing out enquiries and following each one to done",
+      "Marketing teams: moving content from brief to approved and published",
+      "Agencies: giving each person a clear board and managers a sign-off step",
+      "Operations teams: tracking small jobs with checklists and attached files",
+      "Back offices: assigning incoming requests from one shared backlog"
+    ],
+    "sectors": [
+      "Marketing and events"
+    ],
+    "repos": [
+      {
+        "name": "Royos-Marketing-Planner-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Royos-Marketing-Planner-Backend-API",
+        "public": false
+      },
+      {
+        "name": "Valle-Sales-Planner-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Sales-Planner-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-team-planner"
+  },
+  {
+    "slug": "valle-team-planner-workload",
+    "title": "Workload and timeline: who is loaded and what waits on what",
+    "short": "Workload and timeline",
+    "oneLine": "A week by week count of open tasks per person, and a Gantt chart of each campaign with its dependencies.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, marketing and sales teams",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Deployed",
+    "summary": "The workload page shows how many open tasks each person has in each of six weeks and flags a heavy week. The timeline draws a campaign as bars from start date to due date.",
+    "brief": [
+      "A team lead needs two answers before promising a date: whether someone has room, and whether the work can start when planned. The workload grid answers the first and the timeline answers the second.",
+      "Both pages are built from the same tasks as the calendar and the boards, so there is nothing extra to keep up to date."
+    ],
+    "built": [
+      {
+        "t": "Six weeks per person",
+        "d": "Each cell counts a person's open tasks for one week. A task counts in the week it is due and in every week from its start date."
+      },
+      {
+        "t": "Heavy weeks flagged",
+        "d": "Five or more open tasks in one week is marked heavy. The number and the word are always shown, so nothing depends on colour alone."
+      },
+      {
+        "t": "Move work from the grid",
+        "d": "Selecting a cell lists its tasks, and the admin can hand any of them to another person from there."
+      },
+      {
+        "t": "Unowned work in view",
+        "d": "A last row counts the tasks that have no owner yet, week by week."
+      },
+      {
+        "t": "Campaign as a Gantt chart",
+        "d": "Each task is a bar from its start date to its due date. The filled part of the bar is the progress so far."
+      },
+      {
+        "t": "Waits on arrows",
+        "d": "An arrow joins a task to the one it waits on. If the waiting task is planned to start too early, the arrow turns red and a warning counts the clashes."
+      },
+      {
+        "t": "Holidays and today",
+        "d": "Weekends and public holidays are shaded and a line marks today. Long campaigns are drawn with narrower days to reduce scrolling."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open the workload",
+        "text": "The lead sees every person against the next six weeks, with this week highlighted and heavy weeks labelled.",
+        "shot": "valle-team-planner-workload-grid.jpg"
+      },
+      {
+        "title": "Look inside a week",
+        "text": "Selecting a number lists that person's tasks for the week with their status.",
+        "shot": "valle-team-planner-workload-week-detail.jpg"
+      },
+      {
+        "title": "Hand work over",
+        "text": "The admin changes the owner of a task from that list and the counts update.",
+        "shot": null
+      },
+      {
+        "title": "Open the timeline",
+        "text": "Choosing a campaign draws its tasks as bars, with arrows between tasks that depend on each other.",
+        "shot": "valle-team-planner-workload-timeline.jpg"
+      },
+      {
+        "title": "Check another campaign",
+        "text": "The lead switches campaign to see longer work across two months and the tasks still in the backlog.",
+        "shot": "valle-team-planner-workload-timeline-second.jpg"
+      },
+      {
+        "title": "Open a task",
+        "text": "Selecting a bar or a task name opens the same task panel as on the boards.",
+        "shot": null
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-team-planner-workload-grid.jpg",
+        "caption": "The workload grid counts open tasks per person per week and marks heavy weeks (demonstration data).",
+        "url": "valle planner / workload",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-workload-week-detail.jpg",
+        "caption": "Selecting a cell lists the tasks behind the number and lets the admin change their owner (demonstration data).",
+        "url": "valle planner / workload",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-workload-timeline.jpg",
+        "caption": "The timeline draws one campaign as bars with progress, a line for today and a waits-on arrow (demonstration data).",
+        "url": "valle planner / timeline",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-workload-timeline-second.jpg",
+        "caption": "A longer campaign on the timeline, including tasks that have no owner yet (demonstration data).",
+        "url": "valle planner / timeline",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Admin (team lead)",
+      "Team member",
+      "Leadership (read only)"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Zod"
+    ],
+    "integrations": [],
+    "quality": [
+      "Browser tests cover the workload counts and an admin moving a task to someone else.",
+      "Browser tests cover the timeline bars, start dates and waits-on arrows.",
+      "Start dates are validated on the server and move with the due date.",
+      "Heavy weeks and statuses are labelled in words as well as colour."
+    ],
+    "suitedFor": [
+      "Team leads: checking who has room before assigning new work",
+      "Marketing managers: seeing a campaign as one timeline with dependencies",
+      "Project coordinators: spotting tasks planned to start too early",
+      "Small agencies: balancing work across a handful of people each week"
+    ],
+    "sectors": [
+      "Marketing and events"
+    ],
+    "repos": [
+      {
+        "name": "Royos-Marketing-Planner-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Royos-Marketing-Planner-Backend-API",
+        "public": false
+      },
+      {
+        "name": "Valle-Sales-Planner-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Sales-Planner-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-team-planner"
+  },
+  {
+    "slug": "valle-team-planner-reports",
+    "title": "Overview and reports: live progress figures for managers and leadership",
+    "short": "Overview and reports",
+    "oneLine": "A live department overview for the general manager, and a reports page on pace, punctuality, bottlenecks, workload and budget.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, marketing and sales teams",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Deployed",
+    "summary": "Leadership signs in to a single overview of what is done, due, overdue and blocked. The reports page goes further into how fast work is completed and whether each campaign will finish on time.",
+    "brief": [
+      "Managers should not have to ask where things stand. The overview shows it from the same tasks the team works on, and refreshes when anything changes.",
+      "The reports page is for the team lead: average time to complete, share done on time, a burn-down per campaign with a forecast, time spent in each status, the tasks rescheduled most often, and spend against budget."
+    ],
+    "built": [
+      {
+        "t": "Department overview",
+        "d": "Five tiles give the share complete, tasks due in seven days, overdue, waiting for review and without an owner."
+      },
+      {
+        "t": "Campaign and team progress",
+        "d": "Each campaign shows done against total. Each person shows done, active and overdue tasks and when they last posted an update."
+      },
+      {
+        "t": "Pace chart",
+        "d": "Planned and delivered tasks are shown week by week, eight weeks back and four ahead."
+      },
+      {
+        "t": "Burn-down with forecast",
+        "d": "Each campaign shows remaining work against the straight line to its end date, and the date it would finish at the pace so far."
+      },
+      {
+        "t": "Where work waits",
+        "d": "Average days spent in each status come from the recorded status history, so a slow review step is visible."
+      },
+      {
+        "t": "Rescheduling and discipline",
+        "d": "The report lists the tasks whose date moved most often and counts the stand-ups each person posted in the last 14 days."
+      },
+      {
+        "t": "Budget per campaign",
+        "d": "Spend is shown against the budget entered on each campaign."
+      },
+      {
+        "t": "PDF and e-mail",
+        "d": "The report downloads as a PDF and can be e-mailed to leadership on request or on a schedule."
+      },
+      {
+        "t": "One source of figures",
+        "d": "The overview and the e-mailed report are built by the same function, so the screen and the inbox always agree."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Land on the overview",
+        "text": "A leadership account opens on the department overview, with the headline tiles and the status bar.",
+        "shot": "valle-team-planner-reports-overview.jpg"
+      },
+      {
+        "title": "Check the team",
+        "text": "Scrolling down shows each person's done and active tasks, deliveries per week and progress by type of work.",
+        "shot": "valle-team-planner-reports-overview-team.jpg"
+      },
+      {
+        "title": "Ask for an update",
+        "text": "From any task, leadership can ask the owner for a progress update, which notifies them.",
+        "shot": null
+      },
+      {
+        "title": "Open the reports",
+        "text": "The team lead reads time to complete, on-time rate, the pace chart and the burn-down for each campaign.",
+        "shot": "valle-team-planner-reports-pace.jpg"
+      },
+      {
+        "title": "Find the bottleneck",
+        "text": "Time to complete by person and by type, time in each status and the most rescheduled tasks show where work slows.",
+        "shot": "valle-team-planner-reports-time.jpg"
+      },
+      {
+        "title": "Review load and budget",
+        "text": "The six week workload, update discipline and budget panels close the report.",
+        "shot": "valle-team-planner-reports-workload-budget.jpg"
+      },
+      {
+        "title": "Share the report",
+        "text": "The lead downloads the PDF or sends the report to leadership by e-mail.",
+        "shot": null
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-team-planner-reports-overview.jpg",
+        "caption": "The department overview gives leadership the headline figures, campaign progress and what is blocked or due (demonstration data).",
+        "url": "valle planner / overview",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-reports-overview-team.jpg",
+        "caption": "Lower on the overview are the team table, deliveries per week and progress by type of work (demonstration data).",
+        "url": "valle planner / overview",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-reports-pace.jpg",
+        "caption": "The reports page opens with time to complete, on-time rate, pace and a burn-down per campaign (demonstration data).",
+        "url": "valle planner / reports",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-reports-time.jpg",
+        "caption": "These panels show time to complete by person and type, time in each status and the tasks moved most often (demonstration data).",
+        "url": "valle planner / reports",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-reports-workload-budget.jpg",
+        "caption": "The last panels cover the six weeks ahead, update discipline and spend against budget (demonstration data).",
+        "url": "valle planner / reports",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Leadership (general manager, COO)",
+      "Admin (team lead)",
+      "Team member"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "PDFKit"
+    ],
+    "integrations": [
+      "PDF report",
+      "E-mail delivery of the report"
+    ],
+    "quality": [
+      "Leadership accounts can read everything and comment but cannot change a task, and the server enforces it.",
+      "Every figure is computed from tasks and their status history, with no separate data entry.",
+      "Charts print each value beside its bar, so nothing depends on colour or hover.",
+      "A browser test checks that the reports show real figures and that the PDF downloads.",
+      "Rescheduling is counted and written to the audit trail with the date before and after."
+    ],
+    "suitedFor": [
+      "General managers: seeing department progress without asking for a status meeting",
+      "Team leads: finding where work waits and who is overloaded",
+      "Marketing heads: checking whether a campaign will finish by its end date",
+      "Agencies: sending clients or directors a regular progress report",
+      "Owner-managers: following overdue and blocked work across a small team"
+    ],
+    "sectors": [
+      "Marketing and events"
+    ],
+    "repos": [
+      {
+        "name": "Royos-Marketing-Planner-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Royos-Marketing-Planner-Backend-API",
+        "public": false
+      },
+      {
+        "name": "Valle-Sales-Planner-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Sales-Planner-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-team-planner"
+  },
+  {
+    "slug": "valle-team-planner-campaigns",
+    "title": "Campaigns and assets: grouping work, files and budget per campaign",
+    "short": "Campaigns and assets",
+    "oneLine": "Campaigns group tasks under a name, dates, colour and budget, collect every attached file, and can be saved as a template.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, marketing and sales teams",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Deployed",
+    "summary": "A campaign gives a set of tasks a shared name, period and budget, and shows how much of it is delivered. Its structure can be saved and reused for the next launch on new dates.",
+    "brief": [
+      "Most sales and marketing work belongs to something larger: a festive offer, a new season of group rates, a trade fair. Campaigns hold that context, so progress, files and spend can be read per campaign instead of task by task.",
+      "Teams that repeat the same kind of launch save one campaign as a template and create the next from it."
+    ],
+    "built": [
+      {
+        "t": "Campaign cards",
+        "d": "Each card shows the period, a description, percentage delivered, tasks without an owner and spend against budget."
+      },
+      {
+        "t": "Create and edit",
+        "d": "An admin sets name, description, start and end dates, budget, amount spent and colour. The colour marks the campaign across the planner."
+      },
+      {
+        "t": "Archive when finished",
+        "d": "An archived campaign is hidden from the overview but its tasks and files are kept."
+      },
+      {
+        "t": "Asset library",
+        "d": "Every file attached to any task of the campaign is listed in one place, newest first, with a link back to its task."
+      },
+      {
+        "t": "Save as template",
+        "d": "A campaign's tasks, with their types and their spacing in days, are saved under a template name."
+      },
+      {
+        "t": "Reuse on new dates",
+        "d": "Creating a campaign from a template takes a name and a first day, and every task is placed relative to that day."
+      },
+      {
+        "t": "Used everywhere",
+        "d": "The calendar filter, the timeline, the overview and the reports all read the same campaigns."
+      }
+    ],
+    "flow": [
+      {
+        "title": "See the campaigns",
+        "text": "The page lists running campaigns with their delivery percentage and spend.",
+        "shot": "valle-team-planner-campaigns-list.jpg"
+      },
+      {
+        "title": "Set one up",
+        "text": "The admin gives the campaign a name, dates, budget and colour.",
+        "shot": "valle-team-planner-campaigns-edit.jpg"
+      },
+      {
+        "title": "Add the tasks",
+        "text": "Tasks are created or imported with the campaign selected, and then appear on the calendar and timeline under its colour.",
+        "shot": null
+      },
+      {
+        "title": "Collect the files",
+        "text": "As the team attaches drafts to tasks, the asset library of the campaign fills in.",
+        "shot": "valle-team-planner-campaigns-assets.jpg"
+      },
+      {
+        "title": "Save the structure",
+        "text": "When the campaign has worked well, the admin saves it as a template.",
+        "shot": "valle-team-planner-campaigns-templates.jpg"
+      },
+      {
+        "title": "Start the next one",
+        "text": "For the next launch, the admin names the new campaign, picks its first day and creates it from the template.",
+        "shot": "valle-team-planner-campaigns-template-use.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-team-planner-campaigns-list.jpg",
+        "caption": "The campaigns page shows the period, progress, unowned tasks and spend of each campaign (demonstration data).",
+        "url": "valle planner / campaigns",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-campaigns-edit.jpg",
+        "caption": "The campaign form sets the name, dates, budget, spend and colour (demonstration data).",
+        "url": "valle planner / campaigns / edit",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-campaigns-assets.jpg",
+        "caption": "The asset library lists every file attached to tasks of the campaign, with a link to each task (demonstration data).",
+        "url": "valle planner / campaigns / assets",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-campaigns-templates.jpg",
+        "caption": "Templates keep the structure of a campaign for reuse (demonstration data).",
+        "url": "valle planner / settings / templates",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-campaigns-template-use.jpg",
+        "caption": "A new campaign is created from a template by giving it a name and a first day (demonstration data).",
+        "url": "valle planner / settings / templates",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Admin (team lead)",
+      "Team member",
+      "Leadership (read only)"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Zod"
+    ],
+    "integrations": [
+      "S3-compatible file storage"
+    ],
+    "quality": [
+      "Only an admin can create, edit or archive a campaign.",
+      "An API test covers saving a campaign as a template and reusing it on new dates.",
+      "A browser test covers attaching a file, previewing it and finding it in the assets of its campaign.",
+      "Budget and spend are validated as non-negative amounts on the server."
+    ],
+    "suitedFor": [
+      "Marketing teams: running each launch as a campaign with its own files",
+      "Sales teams: grouping the work behind a seasonal offer or rate card",
+      "Event teams: reusing the task plan of last year for this year",
+      "Agencies: keeping the tasks, assets and budget of each client project together"
+    ],
+    "sectors": [
+      "Marketing and events"
+    ],
+    "repos": [
+      {
+        "name": "Royos-Marketing-Planner-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Royos-Marketing-Planner-Backend-API",
+        "public": false
+      },
+      {
+        "name": "Valle-Sales-Planner-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Sales-Planner-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-team-planner"
+  },
+  {
+    "slug": "valle-team-planner-updates",
+    "title": "Updates and e-mail centre: stand-ups, notifications and reports by e-mail",
+    "short": "Updates and e-mail",
+    "oneLine": "A shared feed of daily stand-ups and task activity, in-app notifications, and an e-mail centre for reports and team messages.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, marketing and sales teams",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Deployed",
+    "summary": "The updates feed is the running log of the department: what each person did, what is next and what is blocking them. The e-mail centre sends the progress report or a message to chosen people and records every e-mail.",
+    "brief": [
+      "A plan is only useful if people say where things stand. This module gives the team one place to post a short daily update and to read every comment and attachment on a task.",
+      "Each person chooses how they are told: the bell in the planner, an e-mail as it happens, one digest at 17:00, or push notifications on their phone."
+    ],
+    "built": [
+      {
+        "t": "Daily stand-up",
+        "d": "A team member writes what they did, what is next and what is blocking them. A filter shows stand-ups only."
+      },
+      {
+        "t": "Activity feed",
+        "d": "Comments, progress notes and attached files from every task appear in the same feed, each with a link to its task."
+      },
+      {
+        "t": "Mentions and the bell",
+        "d": "Mentioning someone with @ notifies them. The bell lists unread notifications and opens the task concerned."
+      },
+      {
+        "t": "Personal e-mail settings",
+        "d": "Each person picks instant e-mail, a daily digest or none, and which events count: assignment, mention or every comment."
+      },
+      {
+        "t": "Progress report by e-mail",
+        "d": "The admin or leadership sends the progress report to chosen people, with a note on top and the PDF attached. A preview shows the exact e-mail."
+      },
+      {
+        "t": "Message to the team",
+        "d": "A free message with a subject goes to the selected people, and each receives their own copy."
+      },
+      {
+        "t": "Sent log",
+        "d": "The centre lists the latest 100 e-mails the planner tried to send, with recipient, kind and whether each one went out."
+      },
+      {
+        "t": "Morning reminders",
+        "d": "With scheduled jobs switched on, each person gets one reminder on weekday mornings listing what is due today, tomorrow or overdue."
+      },
+      {
+        "t": "Installable with push",
+        "d": "The planner can be installed as an app and can send push notifications to a phone or browser that has switched them on."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Read the feed",
+        "text": "A team member opens updates and reads the latest stand-ups, comments and attachments.",
+        "shot": "valle-team-planner-updates-feed.jpg"
+      },
+      {
+        "title": "Post a stand-up",
+        "text": "They write their own daily update and share it with the team.",
+        "shot": "valle-team-planner-updates-stand-ups.jpg"
+      },
+      {
+        "title": "Get notified",
+        "text": "A mention or a comment on their task appears under the bell.",
+        "shot": "valle-team-planner-updates-notifications.jpg"
+      },
+      {
+        "title": "Choose how to be told",
+        "text": "In their settings each person picks instant e-mail, a daily digest or none, and can install the app.",
+        "shot": "valle-team-planner-updates-my-settings.jpg"
+      },
+      {
+        "title": "Send the report",
+        "text": "The admin opens the e-mail centre, checks the preview and sends the progress report to leadership.",
+        "shot": "valle-team-planner-updates-email-report.jpg"
+      },
+      {
+        "title": "Message the team",
+        "text": "For an announcement, the admin selects recipients, writes a subject and message and sends it.",
+        "shot": "valle-team-planner-updates-email-message.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-team-planner-updates-feed.jpg",
+        "caption": "The updates feed shows stand-ups, comments and attachments from the whole team (demonstration data).",
+        "url": "valle planner / updates",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-updates-stand-ups.jpg",
+        "caption": "A daily update being written above the stand-ups filter (demonstration data).",
+        "url": "valle planner / updates",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-updates-notifications.jpg",
+        "caption": "The bell lists mentions and comments addressed to the signed-in person (demonstration data).",
+        "url": "valle planner / updates / notifications",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-updates-my-settings.jpg",
+        "caption": "My settings holds e-mail preferences, appearance, the calendar feed and how to install the planner as an app (demonstration data).",
+        "url": "valle planner / my settings",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-updates-email-report.jpg",
+        "caption": "The e-mail centre sends the progress report to chosen people and previews it on the right (demonstration data, e-mail switched off on this local copy).",
+        "url": "valle planner / email centre",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-updates-email-message.jpg",
+        "caption": "A message to the team with its recipients, subject and text (demonstration data).",
+        "url": "valle planner / email centre / message",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Admin (team lead)",
+      "Team member",
+      "Leadership (general manager, COO)"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Zod"
+    ],
+    "integrations": [
+      "Resend (e-mail)",
+      "Web Push",
+      "WhatsApp through 360dialog (optional)",
+      "Outgoing webhooks"
+    ],
+    "quality": [
+      "A notification never goes to the person who caused it.",
+      "E-mail respects the setting of each person, which is covered by unit tests.",
+      "Every e-mail attempt is logged with its status, so the admin can see what went out.",
+      "Tests check that a mention notifies the person named and ignores look-alike names.",
+      "Webhooks may only call public https addresses and each call is signed."
+    ],
+    "suitedFor": [
+      "Distributed teams: replacing the morning status call with written stand-ups",
+      "Sales teams: keeping managers informed without separate report writing",
+      "Marketing teams: discussing drafts on the task they belong to",
+      "Small companies: sending a weekly progress e-mail to directors"
+    ],
+    "sectors": [
+      "Marketing and events"
+    ],
+    "repos": [
+      {
+        "name": "Royos-Marketing-Planner-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Royos-Marketing-Planner-Backend-API",
+        "public": false
+      },
+      {
+        "name": "Valle-Sales-Planner-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Sales-Planner-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-team-planner"
+  },
+  {
+    "slug": "valle-team-planner-admin",
+    "title": "Team and settings: people, roles, audit trail and scheduled reports",
+    "short": "Team and settings",
+    "oneLine": "The admin area for inviting people, setting roles, reading the audit log, restoring deleted tasks and scheduling reports.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, marketing and sales teams",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Deployed",
+    "summary": "An admin invites people, sets what each may do and deactivates accounts. Settings holds the audit log, the recycle bin, report schedules, public holidays and a data export.",
+    "brief": [
+      "Day-to-day planning is kept apart from administration. Only an admin can reach these pages, and they cover the questions that come up in any shared system: who has access, who changed what, and how to get something back.",
+      "Three roles exist. An admin can do everything. A team member works their own tasks. A leadership account sees everything and can comment, but cannot change tasks."
+    ],
+    "built": [
+      {
+        "t": "Invite and manage people",
+        "d": "An admin adds a person with a role, job title and colour. They receive a link to choose a password, valid for seven days, or the admin sets one."
+      },
+      {
+        "t": "Reset and deactivate",
+        "d": "An admin can send a reset link or deactivate an account. A new password signs out every session opened with the old one."
+      },
+      {
+        "t": "Assistant view",
+        "d": "A person can be set to see every task of someone else. They join the same tasks as a collaborator, so there are never two copies."
+      },
+      {
+        "t": "Audit log",
+        "d": "Sign-ins, task changes, uploads and deletions are listed with who and when. The log filters by action, person, date and text and exports to CSV."
+      },
+      {
+        "t": "Recycle bin",
+        "d": "Deleted tasks wait in the bin, where an admin restores them or deletes them for good."
+      },
+      {
+        "t": "Scheduled reports",
+        "d": "A schedule sends the progress report weekly or monthly, at a chosen day and hour, to selected people, with the PDF attached."
+      },
+      {
+        "t": "Public holidays",
+        "d": "Fixed Mauritius holidays are preloaded and the admin adds the ones that move each year. They are shaded on the calendar and timeline."
+      },
+      {
+        "t": "Backup and export",
+        "d": "An admin downloads people, campaigns, tasks, updates and status history as one file. Passwords and keys are never included."
+      },
+      {
+        "t": "Keys for other systems",
+        "d": "An admin can create API keys, which act with the role of their owner, and signed webhooks. These tools stay hidden until asked for."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Review the team",
+        "text": "The admin sees every account with its role, open tasks and last sign-in.",
+        "shot": "valle-team-planner-admin-team.jpg"
+      },
+      {
+        "title": "Invite someone",
+        "text": "A new person is added with a name, work e-mail, role and job title.",
+        "shot": "valle-team-planner-admin-invite.jpg"
+      },
+      {
+        "title": "Check what changed",
+        "text": "The audit log answers who created, moved or deleted a task, with details of each change.",
+        "shot": "valle-team-planner-admin-audit-log.jpg"
+      },
+      {
+        "title": "Restore a task",
+        "text": "A task deleted by mistake is brought back from the recycle bin.",
+        "shot": "valle-team-planner-admin-recycle-bin.jpg"
+      },
+      {
+        "title": "Schedule the report",
+        "text": "The admin sets the day, hour and recipients of the weekly report once.",
+        "shot": "valle-team-planner-admin-scheduled-reports.jpg"
+      },
+      {
+        "title": "Keep holidays current",
+        "text": "New public holidays are added so the calendar marks them.",
+        "shot": "valle-team-planner-admin-holidays.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-team-planner-admin-team.jpg",
+        "caption": "The team page lists every account with role, open tasks and last sign-in (demonstration data).",
+        "url": "valle planner / team",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-admin-invite.jpg",
+        "caption": "The invitation form sets the role and job title of a person and whose tasks they also see (demonstration data).",
+        "url": "valle planner / team / invite",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-admin-audit-log.jpg",
+        "caption": "The audit log records sign-ins and every change, with filters and CSV export (demonstration data).",
+        "url": "valle planner / settings / audit log",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-admin-recycle-bin.jpg",
+        "caption": "The recycle bin keeps deleted tasks until an admin restores or removes them (demonstration data).",
+        "url": "valle planner / settings / recycle bin",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-admin-scheduled-reports.jpg",
+        "caption": "A report schedule sets frequency, day, hour and recipients (demonstration data).",
+        "url": "valle planner / settings / scheduled reports",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-admin-holidays.jpg",
+        "caption": "Public holidays are listed here and shown on the calendar.",
+        "url": "valle planner / settings / holidays",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Admin",
+      "Team member",
+      "Leadership (general manager, COO)"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Zod"
+    ],
+    "integrations": [
+      "API keys",
+      "Signed webhooks",
+      "MCP server for AI agents",
+      "OpenAPI description",
+      "S3-compatible storage for backups"
+    ],
+    "quality": [
+      "Sign-in is rate limited per address and per account, and every attempt is on the sign-in history.",
+      "Invitation and reset links are stored only as a hash, so the database alone never holds a usable link.",
+      "API keys are shown once and stored hashed, and stop working when revoked.",
+      "A member cannot reach admin pages or change the task of someone else, which browser tests check.",
+      "Unexpected errors, on the server or in a browser, are e-mailed to the admins at most once an hour.",
+      "The API has 23 API tests and 9 unit tests, and the web app has browser tests on desktop and phone sizes."
+    ],
+    "suitedFor": [
+      "Team leads: adding and removing people without calling a developer",
+      "Regulated offices: keeping a record of who changed what and when",
+      "Managers: receiving the same progress report every Monday morning",
+      "Companies with assistants: letting one person follow the tasks of another",
+      "IT staff: connecting other systems through keys and webhooks"
+    ],
+    "sectors": [
+      "Marketing and events"
+    ],
+    "repos": [
+      {
+        "name": "Royos-Marketing-Planner-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Royos-Marketing-Planner-Backend-API",
+        "public": false
+      },
+      {
+        "name": "Valle-Sales-Planner-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Sales-Planner-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-team-planner"
   },
   {
     "slug": "valle-connect",
@@ -3993,7 +6735,582 @@
         "name": "Valle-Transport-Planner-Backend-API",
         "public": false
       }
+    ],
+    "modules": [
+      "valle-transport-planner-request",
+      "valle-transport-planner-desk",
+      "valle-transport-planner-fleet"
     ]
+  },
+  {
+    "slug": "valle-transport-planner-request",
+    "title": "Transport request: staff book a vehicle and follow it online",
+    "short": "Request and tracking",
+    "oneLine": "A public form where any employee asks for a vehicle, then follows, or cancels, the request from a private tracking link.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, transport desk",
+    "year": "2026",
+    "period": "December 2026",
+    "role": "Design, development and deployment",
+    "status": "Completed",
+    "summary": "The request form replaces a paper transport slip. An employee fills it in from a phone or a desk, receives a reference and a tracking link at once, and sees the vehicle and driver as soon as the desk confirms.",
+    "brief": [
+      "Staff at a leisure park need transport for airport runs, deliveries, clinic visits and errands, and they used to ask on paper or by phone. This module gives them one form that needs no account and no training.",
+      "The form keeps the layout of the company quality record, so the heads of department who approve transport recognise it."
+    ],
+    "built": [
+      {
+        "t": "Form without an account",
+        "d": "Anyone in the company opens the page and fills in name, employee code, department, work location, phone and the purpose of the trip. No sign-in is needed."
+      },
+      {
+        "t": "Place picker",
+        "d": "Typing a few letters suggests towns, hospitals and streets across Mauritius, plus the places the desk has saved. A place that is not listed can be typed freely."
+      },
+      {
+        "t": "Return trip",
+        "d": "Ticking the return box adds a return date and time, so one request covers the way out and the way back."
+      },
+      {
+        "t": "Head of department approval",
+        "d": "The requester names the head of department and ticks that the trip is approved. The desk sees both on the request."
+      },
+      {
+        "t": "Reference and tracking link",
+        "d": "Sending the form returns a reference such as TR-2612-0023 and a private link that can be copied or opened straight away."
+      },
+      {
+        "t": "Status page",
+        "d": "The link shows pending, confirmed, declined, cancelled or done. Once confirmed it lists the vehicle, its plate, the driver and a number to call."
+      },
+      {
+        "t": "Reason when declined",
+        "d": "If the desk cannot do the trip, the requester reads the reason on the same page. The internal note of the desk is never shown."
+      },
+      {
+        "t": "Cancel from the link",
+        "d": "The requester can cancel a pending or confirmed trip, with an optional reason, and the desk sees the change immediately."
+      },
+      {
+        "t": "Protection against abuse",
+        "d": "A hidden field catches automated senders and the server limits how many requests one address can send in an hour."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open the form",
+        "text": "An employee opens the page and enters name, employee code, department, work location and phone.",
+        "shot": "valle-transport-planner-request-form.jpg"
+      },
+      {
+        "title": "Choose the destination",
+        "text": "Typing part of a name lists matching towns, hospitals and streets, and one key press picks the place.",
+        "shot": "valle-transport-planner-request-places.jpg"
+      },
+      {
+        "title": "Set time and people",
+        "text": "The employee sets the date, time and number of people, adds a return trip if needed and names the approving head of department.",
+        "shot": null
+      },
+      {
+        "title": "Send and keep the link",
+        "text": "The confirmation shows the reference and a private tracking link to copy or follow.",
+        "shot": "valle-transport-planner-request-sent.jpg"
+      },
+      {
+        "title": "See the confirmation",
+        "text": "When the desk confirms, the tracking page lists the vehicle, the driver and a phone number.",
+        "shot": "valle-transport-planner-request-tracking.jpg"
+      },
+      {
+        "title": "Read a decline",
+        "text": "If the trip cannot be done, the page shows the reason written by the desk.",
+        "shot": "valle-transport-planner-request-declined.jpg"
+      },
+      {
+        "title": "Cancel if plans change",
+        "text": "The requester cancels from the same link and may say why.",
+        "shot": "valle-transport-planner-request-cancel.jpg"
+      },
+      {
+        "title": "Use it on a phone",
+        "text": "The same form fits a phone screen, which is how most staff on site fill it in.",
+        "shot": "valle-transport-planner-request-phone.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-transport-planner-request-form.jpg",
+        "caption": "The transport request form is where an employee enters who is travelling, where and when (demonstration data).",
+        "url": "valle transport / request",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-transport-planner-request-places.jpg",
+        "caption": "The place picker suggests towns, hospitals and streets as the employee types a destination (demonstration data).",
+        "url": "valle transport / request",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-transport-planner-request-sent.jpg",
+        "caption": "The confirmation gives the reference of the request and a private tracking link running on a local test server (demonstration data).",
+        "url": "valle transport / request sent",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-transport-planner-request-tracking.jpg",
+        "caption": "The tracking page shows a confirmed trip with its vehicle, driver and return time (demonstration data).",
+        "url": "valle transport / track",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-transport-planner-request-declined.jpg",
+        "caption": "A declined request shows the requester the reason given by the transport desk (demonstration data).",
+        "url": "valle transport / track",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-transport-planner-request-cancel.jpg",
+        "caption": "The requester can cancel a pending request from the tracking link and add a reason (demonstration data).",
+        "url": "valle transport / track",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-transport-planner-request-phone.jpg",
+        "caption": "The request form on a phone, where most staff on site fill it in (demonstration data).",
+        "url": "valle transport / request",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      }
+    ],
+    "roles": [
+      "Employee (no account)",
+      "Head of department",
+      "Transport desk"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Zod"
+    ],
+    "integrations": [
+      "OpenStreetMap street names (bundled)",
+      "WhatsApp and phone links",
+      "Server-sent events for live status"
+    ],
+    "quality": [
+      "The server limits one address to 20 requests an hour and 240 place searches a minute.",
+      "Every field is validated on the server, and a hidden field turns away automated senders.",
+      "A tracking link carries a random secret, and the page behind it never shows the internal desk note.",
+      "Dates and times are handled in Mauritius time, whatever the settings of the phone.",
+      "Browser tests cover sending a request and following it, at desktop and phone sizes."
+    ],
+    "suitedFor": [
+      "Companies with a staff shuttle: replacing paper transport slips",
+      "Hotels and resorts: booking airport runs for guests and staff",
+      "Schools: collecting trip requests from teachers",
+      "Clinics: arranging patient transport with a clear confirmation",
+      "Facilities teams: taking requests from people without an account"
+    ],
+    "sectors": [
+      "Vehicles and transport"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Transport-Planner-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Transport-Planner-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-transport-planner"
+  },
+  {
+    "slug": "valle-transport-planner-desk",
+    "title": "Dispatch desk: plan every trip with a vehicle and driver",
+    "short": "Dispatch desk",
+    "oneLine": "The back office where the transport desk reviews requests, assigns a vehicle and driver, confirms or declines, and prints the run sheet of the day.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, transport desk",
+    "year": "2026",
+    "period": "December 2026",
+    "role": "Design, development and deployment",
+    "status": "Completed",
+    "summary": "The desk opens on what needs attention today and what is still waiting. Each request is planned in a side panel that warns before a vehicle or driver is booked twice, and the month is visible on one calendar.",
+    "brief": [
+      "One transport officer was matching paper requests to four vehicles and a few drivers from memory. This module lists every request in order, shows who is free and keeps the decision, with its reason, on the request itself.",
+      "Drivers get a printed run sheet each morning, and the requester sees the outcome on the tracking link."
+    ],
+    "built": [
+      {
+        "t": "Overview of the day",
+        "d": "The first screen counts trips today, requests waiting, the next seven days and people moved this month, with the waiting list and the trips of today side by side."
+      },
+      {
+        "t": "Request list",
+        "d": "All requests for a period can be filtered by status and searched by name, place, reference or phone, then exported to CSV for Excel."
+      },
+      {
+        "t": "Planning panel",
+        "d": "Opening a request shows who asked, the head of department, the contact number and the note, with fields for vehicle, driver, date, time, duration and people."
+      },
+      {
+        "t": "Double booking warning",
+        "d": "When the chosen vehicle or driver is already on another trip at an overlapping time, the panel names the other trip before the officer confirms."
+      },
+      {
+        "t": "Confirm, decline or cancel",
+        "d": "Confirming needs a vehicle or a driver and declining needs a reason the requester will read. A trip can also be marked done or reopened."
+      },
+      {
+        "t": "Private desk note",
+        "d": "The officer can keep a note on a request that only the back office sees."
+      },
+      {
+        "t": "Month calendar",
+        "d": "Every trip of the month sits on one calendar, coloured by status, with filters for status, purpose, vehicle and driver."
+      },
+      {
+        "t": "Printable run sheet",
+        "d": "Clicking a day lists its trips in time order with route, passenger, contact, vehicle and driver, ready to print for the drivers."
+      },
+      {
+        "t": "Live updates",
+        "d": "A new request or a cancellation appears on the open screens of the desk without a refresh."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Start with the overview",
+        "text": "The officer signs in and sees the trips of today and the requests still waiting for the desk.",
+        "shot": "valle-transport-planner-desk-overview.jpg"
+      },
+      {
+        "title": "Review the list",
+        "text": "The request list shows each trip with its reference, route, requester, vehicle and status.",
+        "shot": "valle-transport-planner-desk-requests.jpg"
+      },
+      {
+        "title": "Open a request",
+        "text": "A click opens the planning panel, which warns that the chosen minibus and driver are already booked at that time.",
+        "shot": "valle-transport-planner-desk-plan.jpg"
+      },
+      {
+        "title": "Assign and confirm",
+        "text": "The officer picks another vehicle or time, adds a note if needed and confirms, declines or cancels.",
+        "shot": "valle-transport-planner-desk-plan-2.jpg"
+      },
+      {
+        "title": "Check the month",
+        "text": "The calendar shows every trip of the month by status and can be filtered by vehicle or driver.",
+        "shot": "valle-transport-planner-desk-calendar.jpg"
+      },
+      {
+        "title": "Print the run sheet",
+        "text": "Clicking a day opens its run sheet, which the officer prints for the drivers.",
+        "shot": "valle-transport-planner-desk-run-sheet.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-transport-planner-desk-overview.jpg",
+        "caption": "The overview shows the trips of today beside the requests still waiting for the desk (demonstration data).",
+        "url": "valle transport / office / overview",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-transport-planner-desk-requests.jpg",
+        "caption": "The request list covers a chosen period and can be searched, filtered and exported (demonstration data).",
+        "url": "valle transport / office / requests",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-transport-planner-desk-plan.jpg",
+        "caption": "The planning panel warns that the vehicle and driver are already booked on another trip (demonstration data).",
+        "url": "valle transport / office / requests / plan",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-transport-planner-desk-plan-2.jpg",
+        "caption": "The lower part of the panel sets vehicle, driver, time and notes, then confirms or declines (demonstration data).",
+        "url": "valle transport / office / requests / plan",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-transport-planner-desk-calendar.jpg",
+        "caption": "The month calendar shows every trip coloured by status, with the busiest week in view (demonstration data).",
+        "url": "valle transport / office / calendar",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-transport-planner-desk-run-sheet.jpg",
+        "caption": "The run sheet lists the trips of one day in time order, ready to print for the drivers (demonstration data).",
+        "url": "valle transport / office / calendar / run sheet",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Admin",
+      "Dispatcher",
+      "Viewer (read only)",
+      "Driver (printed run sheet)"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Zod"
+    ],
+    "integrations": [
+      "CSV export for Excel",
+      "Server-sent events for live updates",
+      "WhatsApp and phone links",
+      "Print layout for run sheets"
+    ],
+    "quality": [
+      "The overlap check runs on the server and names the conflicting trip each time a request is saved.",
+      "A viewer account can read every screen and change nothing, which the API enforces.",
+      "Sign-in is limited to 30 attempts in 15 minutes per address.",
+      "Seven API tests cover requests, planning and permissions, and browser tests cover the planning flow.",
+      "Every confirmation, decline and cancellation is written to the audit record with the name of the officer."
+    ],
+    "suitedFor": [
+      "Fleet coordinators: assigning a few vehicles across many daily requests",
+      "Hotels: planning airport transfers with a printed sheet for drivers",
+      "Event teams: moving staff and equipment on a tight schedule",
+      "Facilities managers: seeing a month of bookings on one page",
+      "Small transport firms: keeping decisions and reasons on each booking"
+    ],
+    "sectors": [
+      "Vehicles and transport"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Transport-Planner-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Transport-Planner-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-transport-planner"
+  },
+  {
+    "slug": "valle-transport-planner-fleet",
+    "title": "Fleet, access and audit: who drives, who decides, what changed",
+    "short": "Fleet and access",
+    "oneLine": "The setup side of the planner: vehicles, drivers and saved places, staff accounts with roles, a read-only link for managers, and an audit record.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, transport desk",
+    "year": "2026",
+    "period": "December 2026",
+    "role": "Design, development and deployment",
+    "status": "Completed",
+    "summary": "An admin keeps the list of vehicles, drivers and common places up to date and decides who may plan trips. Managers follow bookings through a link without an account, and every change is recorded with a name and a time.",
+    "brief": [
+      "A planner is only as good as its lists. This module lets the desk change a vehicle, mark a driver as away or add a pick-up place in seconds, without a developer.",
+      "It also answers the questions a manager asks later: who approved this trip, who removed it, and when."
+    ],
+    "built": [
+      {
+        "t": "Vehicle list",
+        "d": "Each vehicle has a name, plate, number of seats and kind, and can be taken out of use without being deleted."
+      },
+      {
+        "t": "Driver list",
+        "d": "Each driver has a phone number and a note, such as mornings only, and a tick that removes them from planning while on leave."
+      },
+      {
+        "t": "Saved places",
+        "d": "Places the company uses often, with an address detail and district, are offered first in the request form."
+      },
+      {
+        "t": "Accounts and roles",
+        "d": "An admin adds people as admin, dispatcher or read-only viewer, switches an account off and resets a password."
+      },
+      {
+        "t": "Manager link",
+        "d": "The general manager and heads of department open the back office through one private link, with no account, in read-only mode."
+      },
+      {
+        "t": "Approve or remove",
+        "d": "From that link a manager can approve a request or remove it, after typing a name and, for a removal, a reason the requester will see."
+      },
+      {
+        "t": "Audit record",
+        "d": "Every creation, confirmation, decline, cancellation and settings change is listed with the person, the reference and what changed."
+      },
+      {
+        "t": "Audit search",
+        "d": "The record can be searched by reference, person or text, which gives the full history of one request in two lines."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Keep the lists current",
+        "text": "The admin edits vehicles, drivers and saved places in place, and unticks a driver who is on leave.",
+        "shot": "valle-transport-planner-fleet-vehicles-drivers.jpg"
+      },
+      {
+        "title": "Give access",
+        "text": "On the team page the admin adds an officer, chooses a role and can copy the manager link.",
+        "shot": null
+      },
+      {
+        "title": "Managers look in",
+        "text": "A manager opens the link and sees the same requests and calendar, marked read only.",
+        "shot": "valle-transport-planner-fleet-read-only.jpg"
+      },
+      {
+        "title": "Approve or remove",
+        "text": "The manager opens a request, types a name and approves it, or removes it with a reason.",
+        "shot": "valle-transport-planner-fleet-approve.jpg"
+      },
+      {
+        "title": "Read the audit",
+        "text": "The audit page lists every change, newest first, with the person and the reference.",
+        "shot": "valle-transport-planner-fleet-audit.jpg"
+      },
+      {
+        "title": "Trace one request",
+        "text": "Searching a reference shows who created the request and who declined it, with the reason.",
+        "shot": "valle-transport-planner-fleet-audit-search.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-transport-planner-fleet-vehicles-drivers.jpg",
+        "caption": "Vehicles, drivers and saved places are edited in place on one page (demonstration data).",
+        "url": "valle transport / office / vehicles and drivers",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-transport-planner-fleet-read-only.jpg",
+        "caption": "The manager link opens the back office in read-only mode, without an account (demonstration data).",
+        "url": "valle transport / manager link / requests",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-transport-planner-fleet-approve.jpg",
+        "caption": "A manager approves or removes a request after typing a name (demonstration data).",
+        "url": "valle transport / manager link / overview",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-transport-planner-fleet-audit.jpg",
+        "caption": "The audit page records every change with the person, the action and the reference (demonstration data).",
+        "url": "valle transport / office / audit",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-transport-planner-fleet-audit-search.jpg",
+        "caption": "Searching the audit by reference gives the history of one request (demonstration data).",
+        "url": "valle transport / office / audit",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Admin",
+      "Dispatcher",
+      "Viewer (read only)",
+      "General manager",
+      "Head of department"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Zod"
+    ],
+    "integrations": [
+      "Private manager link",
+      "Server-sent events for live updates"
+    ],
+    "quality": [
+      "The team and audit pages exist only for admins, and the API refuses the same requests from other roles.",
+      "The manager link works only when the server holds a secret of at least 32 characters, and changing the secret ends the link.",
+      "Changing a password signs out every older session of that account.",
+      "A manager acting through the link must give a name, which is stored on the audit record.",
+      "Passwords are stored hashed and sign-in attempts are rate limited."
+    ],
+    "suitedFor": [
+      "Operations managers: seeing who approved or removed a booking",
+      "Small fleets: updating vehicles and drivers without a developer",
+      "Companies with auditors: keeping a searchable record of changes",
+      "Department heads: approving requests without another password",
+      "Admin teams: giving read-only access to people who only look"
+    ],
+    "sectors": [
+      "Vehicles and transport"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Transport-Planner-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Transport-Planner-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-transport-planner"
   },
   {
     "slug": "valle-project-controls",
