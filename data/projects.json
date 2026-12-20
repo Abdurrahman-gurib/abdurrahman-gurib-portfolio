@@ -3691,7 +3691,1842 @@
         "name": "valle-web-backend",
         "public": false
       }
+    ],
+    "modules": [
+      "valle-park-website-public-site",
+      "valle-park-website-booking",
+      "valle-park-website-ticket-gate",
+      "valle-park-website-back-office",
+      "valle-park-website-live-chat",
+      "valle-park-website-careers",
+      "valle-park-website-le-chamouze",
+      "valle-park-website-la-bigarade",
+      "valle-park-website-le-palmiste",
+      "valle-park-website-kazmael"
     ]
+  },
+  {
+    "slug": "valle-park-website-public-site",
+    "title": "Public site: experiences, dining and prices in eight languages",
+    "short": "Public park site",
+    "oneLine": "The visitor side of the park website: 26 activities, five dining venues, resident and visitor prices, and eight languages including Arabic.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, sales, front office, marketing and HR",
+    "year": "2026",
+    "period": "September 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Completed",
+    "summary": "The public pages present every activity, restaurant and package with its price list. A visitor picks the resident or visitor rate once and every price on the site follows it.",
+    "brief": [
+      "This is the part of the park website that guests see before they book. It lists the activities, the dining venues and the packages, with prices that depend on whether the guest lives in Mauritius or is visiting.",
+      "All content comes from the database through one catalogue request, and a bundled copy keeps the pages readable if the server cannot be reached."
+    ],
+    "built": [
+      {
+        "t": "Rate question first",
+        "d": "On the first visit the site asks whether the guest lives in Mauritius or is visiting. The answer is remembered in the browser and every price changes at once."
+      },
+      {
+        "t": "Activity catalogue",
+        "d": "Twenty-six activities in four categories, filtered by age of the youngest guest, pace and thrill level. Each has its own page with gallery, facts and a full price list."
+      },
+      {
+        "t": "Dining pages",
+        "d": "Five dining venues with opening hours, menus and a table request form for lunch. The reservations desk confirms or declines each request."
+      },
+      {
+        "t": "Packages and group quotes",
+        "d": "Package pages for residents, students, seniors, companies and photo shoots, plus a quote form for groups that lands in the back office."
+      },
+      {
+        "t": "Eight languages",
+        "d": "English, French, German, Italian, Arabic, Russian, Spanish and Hindi. Each language has its own address prefix, and Arabic pages switch to right to left."
+      },
+      {
+        "t": "Fifteen display currencies",
+        "d": "Prices are charged in rupees and can be shown in 15 currencies as a guide, using exchange rates refreshed every hour with a stored fallback."
+      },
+      {
+        "t": "Weather and park status",
+        "d": "A forecast for the valley and a status banner that staff set to open, partly open or closed, with paused activities named."
+      },
+      {
+        "t": "Found by search engines",
+        "d": "Pages are prerendered to static HTML with titles, descriptions and structured data, and the server publishes one sitemap per language."
+      },
+      {
+        "t": "Installable and cached",
+        "d": "The site installs as an app. A service worker caches the shell, pages and media, and never caches staff screens, bookings, waivers or chat."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Choose a rate",
+        "text": "On the first visit the guest chooses the resident or the visitor rate, or carries on with visitor prices.",
+        "shot": "valle-park-website-public-site-rate-gate.jpg"
+      },
+      {
+        "title": "Land on home",
+        "text": "The home page opens with the hero slides, a search box and a button to book the day.",
+        "shot": "valle-park-website-public-site-home.jpg"
+      },
+      {
+        "title": "Filter the activities",
+        "text": "On the explore page the guest filters the 26 activities by age group, pace, category and thrill level.",
+        "shot": "valle-park-website-public-site-explore.jpg"
+      },
+      {
+        "title": "Read the price list",
+        "text": "An activity page shows the description, the minimum age and every option with its price at the chosen rate.",
+        "shot": "valle-park-website-public-site-pricelist.jpg"
+      },
+      {
+        "title": "Look at dining",
+        "text": "A restaurant page gives the cuisine, hours and menu, and takes a table request for lunch.",
+        "shot": "valle-park-website-public-site-dining.jpg"
+      },
+      {
+        "title": "Switch language",
+        "text": "The language picker reloads the same page in another language, and Arabic mirrors the whole layout.",
+        "shot": "valle-park-website-public-site-arabic.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-park-website-public-site-rate-gate.jpg",
+        "caption": "The first visit question that sets resident or visitor prices for the whole site.",
+        "url": "valle park / home",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-public-site-home.jpg",
+        "caption": "The home page with the hero, the site search and the button to book a day.",
+        "url": "valle park / home",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-public-site-explore.jpg",
+        "caption": "The explore page, where a guest filters activities by age, pace, category and thrill level.",
+        "url": "valle park / explore",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-public-site-pricelist.jpg",
+        "caption": "An activity page with its description and the price of every route at the chosen rate.",
+        "url": "valle park / activities / zipline",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-public-site-dining.jpg",
+        "caption": "A restaurant page with its photo, cuisine, opening hours and prices.",
+        "url": "valle park / dine / citronelle",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-public-site-arabic.jpg",
+        "caption": "The explore page in Arabic, laid out right to left.",
+        "url": "valle park / ar / explore",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Visitor",
+      "Mauritian resident",
+      "Group organiser"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "NestJS",
+      "TypeORM",
+      "PostgreSQL",
+      "nginx",
+      "Docker"
+    ],
+    "integrations": [
+      "Bank of Mauritius exchange rates",
+      "Open-Meteo weather",
+      "Plausible analytics",
+      "Google Ads tag after consent"
+    ],
+    "quality": [
+      "Automated accessibility checks run the public pages against WCAG A and AA rules and fail on any serious violation.",
+      "A test fails the build when any of the seven translated languages is missing a text key.",
+      "Browser tests cover the prerendered pages, the service worker, the currency display and the language switch on desktop, tablet and phone sizes.",
+      "Only the advertising tag waits for cookie consent, and no tracking runs on staff, ticket or waiver pages.",
+      "Every public form that writes to the server has its own request limit per address."
+    ],
+    "suitedFor": [
+      "Leisure parks: a catalogue of activities with age limits and prices",
+      "Hotels and resorts: resident and visitor rates on one site",
+      "Tour operators: excursions presented in several languages and currencies",
+      "Restaurants with several outlets: menus, hours and table requests per venue",
+      "Museums and attractions: prerendered pages that search engines can read"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "valle-web-workspace",
+        "public": false
+      },
+      {
+        "name": "valle-web-frontend",
+        "public": false
+      },
+      {
+        "name": "valle-web-backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-park-website"
+  },
+  {
+    "slug": "valle-park-website-booking",
+    "title": "My Day and booking: plan a visit and reserve it",
+    "short": "Day planner, booking",
+    "oneLine": "Guests collect activities into My Day, pick a date and arrival slot, and receive a reference code with pricing checked by the server.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, sales, front office, marketing and HR",
+    "year": "2026",
+    "period": "September 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Completed",
+    "summary": "A guest builds a day from the activities, chooses when to arrive and confirms with contact details. The server prices the booking again from the database, checks capacity and issues the reference.",
+    "brief": [
+      "This module turns browsing into a reservation. My Day is the basket: activities with adult and child counts and a running total. The booking page then takes the date, the arrival slot and the guest details in five short steps.",
+      "By default guests pay on arrival. A card payment gateway is built in and stays switched off until merchant details are configured."
+    ],
+    "built": [
+      {
+        "t": "My Day basket",
+        "d": "Guests add activities from any page, set adults and children per activity and see the total. The basket is kept in the browser between visits."
+      },
+      {
+        "t": "Automatic Explorer Pass",
+        "d": "Three or more different adventure activities take 15 percent off those activities, and the page says how much one more activity would save."
+      },
+      {
+        "t": "Date and arrival slot",
+        "d": "Fourteen days are shown with morning and afternoon marked quiet, busy, very busy or full, and any later date can be picked from a calendar."
+      },
+      {
+        "t": "Places held",
+        "d": "While the guest fills in the form the chosen places are held for ten minutes, so the slot cannot fill up under them."
+      },
+      {
+        "t": "Save for later",
+        "d": "A guest who is not ready can have a link e-mailed that reopens the same day plan for 14 days."
+      },
+      {
+        "t": "Promo codes",
+        "d": "Codes give a percentage, a fixed amount, free entry or a free booking, with a validity period and a maximum number of uses."
+      },
+      {
+        "t": "Server-side pricing",
+        "d": "The server ignores totals sent by the browser and prices each line from the database, including child prices, rate, discounts and age limits."
+      },
+      {
+        "t": "No double bookings",
+        "d": "Each attempt carries a unique key, so a repeated click or a retry on a weak connection returns the booking already written."
+      },
+      {
+        "t": "Prefilled links",
+        "d": "A link can open the booking page with activities, party, date and rate already set, which staff can send from a chat or an e-mail."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Add to My Day",
+        "text": "From an activity page the guest adds an option and My Day opens with the party and the running total.",
+        "shot": "valle-park-website-booking-my-day.jpg"
+      },
+      {
+        "title": "Build the day",
+        "text": "On the booking page the guest taps more activities and sees the Explorer Pass hint above the tiles.",
+        "shot": "valle-park-website-booking-build.jpg"
+      },
+      {
+        "title": "Check the plan",
+        "text": "The day at a glance lists the activities with their durations, above the date strip and the arrival slots.",
+        "shot": "valle-park-website-booking-plan.jpg"
+      },
+      {
+        "title": "Enter the details",
+        "text": "The guest picks the day and slot, then gives a name, phone number and e-mail address.",
+        "shot": "valle-park-website-booking-details.jpg"
+      },
+      {
+        "title": "Server confirms",
+        "text": "The server prices the booking again, checks capacity for the slot and writes it with a new reference code.",
+        "shot": null
+      },
+      {
+        "title": "See the confirmation",
+        "text": "The page confirms the date, slot and party and says where the receipt was sent.",
+        "shot": "valle-park-website-booking-confirmation.jpg"
+      },
+      {
+        "title": "Keep the gate pass",
+        "text": "The gate pass shows the QR code, the reference, each priced line, the discount and the total to pay on arrival.",
+        "shot": "valle-park-website-booking-gate-pass.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-park-website-booking-my-day.jpg",
+        "caption": "The My Day panel, where a guest sets adults and children per activity and sees the total.",
+        "url": "valle park / my day",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-booking-build.jpg",
+        "caption": "Step one and two of the booking page: tap activities and adjust the party.",
+        "url": "valle park / booking",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-booking-plan.jpg",
+        "caption": "The day at a glance with extras, followed by the date strip and arrival slots (demonstration data).",
+        "url": "valle park / booking",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-booking-details.jpg",
+        "caption": "Date, arrival slot and guest details, with the total in the confirm bar (demonstration data).",
+        "url": "valle park / booking",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-booking-confirmation.jpg",
+        "caption": "The confirmation a guest sees straight after booking (demonstration data).",
+        "url": "valle park / booking / confirmed",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-booking-gate-pass.jpg",
+        "caption": "The gate pass with QR code, priced lines, Explorer Pass discount and total (demonstration data).",
+        "url": "valle park / booking / confirmed",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Guest",
+      "Group leader",
+      "Reservations agent"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "NestJS",
+      "TypeORM",
+      "PostgreSQL",
+      "class-validator",
+      "Vitest",
+      "Jest"
+    ],
+    "integrations": [
+      "E-mail over SMTP",
+      "Mastercard hosted checkout, off by default",
+      "WhatsApp templates, off until configured"
+    ],
+    "quality": [
+      "Unit tests cover the pricing rules, slot capacity, holds and party rules on the server, and the matching price logic in the browser.",
+      "Booking requests are limited to ten per ten minutes per address, and holds to three live holds per address.",
+      "Every field of a booking request is validated on the server, and unknown or duplicate items are refused.",
+      "There is no public lookup by reference code, so a guessed code cannot reveal contact details.",
+      "A promo code use is counted inside the same database transaction as the booking."
+    ],
+    "suitedFor": [
+      "Adventure parks: guests reserve activities and an arrival slot before travelling",
+      "Tour operators: day trips with adult and child prices per activity",
+      "Event venues: timed entry with a cap on guests per slot",
+      "Spas and wellness centres: treatments combined into one priced visit",
+      "Hotels: paid activities reserved by guests and settled on arrival"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "valle-web-workspace",
+        "public": false
+      },
+      {
+        "name": "valle-web-frontend",
+        "public": false
+      },
+      {
+        "name": "valle-web-backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-park-website"
+  },
+  {
+    "slug": "valle-park-website-ticket-gate",
+    "title": "Ticket, waiver and gate: QR pass, signed waivers and gate check-in",
+    "short": "Ticket and gate",
+    "oneLine": "Each booking has a signed ticket link with a QR gate pass, online safety waivers per participant, and a staff screen to check guests in.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, sales, front office, marketing and HR",
+    "year": "2026",
+    "period": "September 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Completed",
+    "summary": "After booking, the guest opens a ticket page on the phone, signs the safety waivers and shows the QR code on arrival. Gate staff scan it, see what is missing and check the party in.",
+    "brief": [
+      "This module covers the day of the visit. The ticket page is the guest side: gate pass, weather, what to bring, waivers and the option to change or cancel. The gate screen is the staff side, built for a phone or tablet at the entrance."
+    ],
+    "built": [
+      {
+        "t": "Scan or look up",
+        "d": "Gate staff scan the QR code with the device camera or type a reference, name, phone number or e-mail address to find the booking."
+      },
+      {
+        "t": "Check in with reasons",
+        "d": "Check-in is stopped when waivers are missing, an activity limit is broken or the booking is for another day. Staff can override with a reason, which is recorded."
+      },
+      {
+        "t": "Arrivals for the day",
+        "d": "One list shows every booking due today with arrival slot, waivers signed, amount to pay and status."
+      },
+      {
+        "t": "Waiver per participant",
+        "d": "Each participant gives name, birth date, height, weight, phone and emergency contact, ticks three confirmations and signs with a finger or mouse."
+      },
+      {
+        "t": "Minors and groups",
+        "d": "A guardian is required for anyone under 18 on the visit date, and a group leader can sign for a list of named participants."
+      },
+      {
+        "t": "Guest changes",
+        "d": "From the ticket page a guest can change the date, slot, party or activities, or cancel. The server prices it again and rechecks capacity."
+      },
+      {
+        "t": "Signed links",
+        "d": "Ticket, waiver, receipt and QR links carry a signature made with a server secret, so a guessed reference code opens nothing."
+      },
+      {
+        "t": "PDF and pass image",
+        "d": "The server produces the receipt and each signed waiver as a PDF, and the gate pass as an image with Arabic and Hindi lettering."
+      },
+      {
+        "t": "Messages in eight languages",
+        "d": "The ticket, an evening-before reminder and a waiver reminder are written in the language the guest booked in."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open the ticket",
+        "text": "The guest opens the ticket link on a phone and sees the QR gate pass with the lines and total.",
+        "shot": "valle-park-website-ticket-gate-ticket-phone.jpg"
+      },
+      {
+        "title": "Read the day",
+        "text": "Below the pass are the forecast, a list of what to bring and a prompt showing how many waivers are signed.",
+        "shot": "valle-park-website-ticket-gate-ticket-day.jpg"
+      },
+      {
+        "title": "Fill in the waiver",
+        "text": "Each participant enters personal details, height and weight, and an emergency contact.",
+        "shot": "valle-park-website-ticket-gate-waiver-form.jpg"
+      },
+      {
+        "title": "Tick and sign",
+        "text": "The participant ticks the three confirmations and signs in the box before submitting.",
+        "shot": "valle-park-website-ticket-gate-waiver-sign.jpg"
+      },
+      {
+        "title": "Scan at the gate",
+        "text": "Staff scan the code or type the reference and see who has signed and what is left to pay.",
+        "shot": "valle-park-website-ticket-gate-lookup.jpg"
+      },
+      {
+        "title": "Check the party in",
+        "text": "With waivers complete staff check the guest in, and the arrivals list updates for the whole desk.",
+        "shot": "valle-park-website-ticket-gate-arrivals.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-park-website-ticket-gate-ticket-phone.jpg",
+        "caption": "The ticket page on a phone with the QR gate pass, lines and total (demonstration data).",
+        "url": "valle park / ticket",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      },
+      {
+        "file": "valle-park-website-ticket-gate-ticket-day.jpg",
+        "caption": "The lower part of the ticket: forecast, what to bring and the waiver prompt (demonstration data).",
+        "url": "valle park / ticket",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-ticket-gate-waiver-form.jpg",
+        "caption": "The participant section of the safety waiver (demonstration data).",
+        "url": "valle park / waiver",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-ticket-gate-waiver-sign.jpg",
+        "caption": "Confirmations and the signature box at the end of the waiver (demonstration data).",
+        "url": "valle park / waiver",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-ticket-gate-lookup.jpg",
+        "caption": "The gate screen after a lookup, showing one of three waivers signed and the amount to collect (demonstration data).",
+        "url": "valle staff / gate",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-ticket-gate-arrivals.jpg",
+        "caption": "The arrivals list for the day with waiver counts, amounts to pay and status (demonstration data).",
+        "url": "valle staff / gate",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Guest",
+      "Parent or guardian",
+      "Group leader",
+      "Gate staff",
+      "Reservations manager"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "NestJS",
+      "PostgreSQL",
+      "PDFKit",
+      "node-canvas",
+      "jsQR",
+      "qrcode"
+    ],
+    "integrations": [
+      "Device camera for QR scanning",
+      "E-mail over SMTP",
+      "WhatsApp templates, off until configured",
+      "SMS for local numbers, off until configured"
+    ],
+    "quality": [
+      "Link signatures use HMAC SHA-256 with a constant-time comparison, and the server refuses to start in production without a signing secret of 32 characters or more.",
+      "A previous signing secret can still verify old links after the secret is rotated.",
+      "Signing a waiver again replaces the earlier one and keeps the history.",
+      "Every check-in and every override is written to the booking audit trail.",
+      "Waiver submissions and guest changes are limited to 30 per ten minutes per address.",
+      "Bookings and waivers are anonymised by a daily job seven years after the visit."
+    ],
+    "suitedFor": [
+      "Adventure and activity parks: safety waivers signed before guests reach the gate",
+      "Gyms and climbing walls: liability forms tied to each visit",
+      "Event organisers: QR tickets scanned at the entrance with a phone",
+      "Equipment rental shops: signed terms per rider before handover",
+      "Schools and clubs: one leader signing for a list of participants"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "valle-web-workspace",
+        "public": false
+      },
+      {
+        "name": "valle-web-frontend",
+        "public": false
+      },
+      {
+        "name": "valle-web-backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-park-website"
+  },
+  {
+    "slug": "valle-park-website-back-office",
+    "title": "Reservations back office: one place for bookings, payments, reports and capacity",
+    "short": "Reservations back office",
+    "oneLine": "The staff side of the park website: bookings with an audit trail, desk sales, payments, reports, daily reconciliation, forecast and slot capacity.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, sales, front office, marketing and HR",
+    "year": "2026",
+    "period": "September 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Completed",
+    "summary": "Reservations staff work from one signed-in area with a tab for each job. New website bookings appear live, and every change to a booking is recorded with who made it.",
+    "brief": [
+      "This is where the reservations team runs the day. It lists every booking from the website, the desk and the phone, and gives each one a detail panel for payment, changes and check-in.",
+      "Managers get extra screens for discount codes, capacity, closed days, staff accounts and backups."
+    ],
+    "built": [
+      {
+        "t": "Bookings list",
+        "d": "Staff filter by status, visit dates, slot, payment, rate and country, or search by reference, name, e-mail or phone. A month can be exported."
+      },
+      {
+        "t": "Booking detail",
+        "d": "One panel shows the guest, the priced lines and waiver count, with buttons to edit, record a payment, postpone for weather, mark arrived or cancel."
+      },
+      {
+        "t": "Desk and phone bookings",
+        "d": "Staff take a booking for a walk-in or a caller with the same pricing rules, and can record the payment in the same step."
+      },
+      {
+        "t": "Sales reports",
+        "d": "Revenue, bookings, guests and average ticket for a chosen period, broken down by payment, rate, slot, status, nationality and activity, with CSV exports."
+      },
+      {
+        "t": "Daily reconciliation",
+        "d": "For one day the screen sets cash and card recorded against what was expected at the gate, what is still to collect and who has not arrived."
+      },
+      {
+        "t": "Forecast of visits",
+        "d": "Guests and revenue already booked for the coming days are compared with the usual level for the same weekday over the previous eight weeks."
+      },
+      {
+        "t": "Capacity and closed days",
+        "d": "A manager sets guests per arrival slot, limits per activity and closed or private days. The public date picker follows these figures."
+      },
+      {
+        "t": "Roles and accounts",
+        "d": "Agent, manager and careers roles are enforced by the server. Managers add staff, send password resets and deactivate accounts."
+      },
+      {
+        "t": "Sign-in security",
+        "d": "Sessions use an httpOnly cookie that lasts eight hours. Staff can add two-step sign-in with an authenticator app and recovery codes."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Sign in",
+        "text": "A staff member signs in once and lands on the area their role covers.",
+        "shot": null
+      },
+      {
+        "title": "Scan the bookings",
+        "text": "The bookings tab shows the figures for the day above a filterable list of every reservation.",
+        "shot": "valle-park-website-back-office-bookings.jpg"
+      },
+      {
+        "title": "Open a booking",
+        "text": "A row opens the detail panel with contact buttons, priced lines and the actions for that booking.",
+        "shot": "valle-park-website-back-office-booking-detail.jpg"
+      },
+      {
+        "title": "Take a desk booking",
+        "text": "For a walk-in or a caller, staff enter the guest, the party and the activities and confirm.",
+        "shot": "valle-park-website-back-office-desk-booking.jpg"
+      },
+      {
+        "title": "Read the sales",
+        "text": "The reports tab shows revenue by day and the breakdowns for the chosen period.",
+        "shot": "valle-park-website-back-office-reports.jpg"
+      },
+      {
+        "title": "Close the day",
+        "text": "Reconciliation compares money recorded with bookings expected and lists who has arrived.",
+        "shot": "valle-park-website-back-office-reconciliation.jpg"
+      },
+      {
+        "title": "Set capacity",
+        "text": "A manager sets places per slot and per activity and marks closed days on the calendar tab.",
+        "shot": "valle-park-website-back-office-calendar.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-park-website-back-office-bookings.jpg",
+        "caption": "The bookings tab with the figures for the day, filters and the list of reservations (demonstration data).",
+        "url": "valle staff / bookings",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-back-office-booking-detail.jpg",
+        "caption": "A booking opened in the detail panel with its lines and actions (demonstration data).",
+        "url": "valle staff / bookings",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-back-office-desk-booking.jpg",
+        "caption": "The form staff use to take a booking for a walk-in or a phone caller.",
+        "url": "valle staff / new booking",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-back-office-reports.jpg",
+        "caption": "Sales and reports for the month, with revenue by day (demonstration data).",
+        "url": "valle staff / reports",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-back-office-reconciliation.jpg",
+        "caption": "One day reconciled: money recorded against bookings expected (demonstration data).",
+        "url": "valle staff / reconciliation",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-back-office-calendar.jpg",
+        "caption": "The calendar tab where a manager sets places per slot and per activity.",
+        "url": "valle staff / calendar",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Reservations agent",
+      "Reservations manager",
+      "Gate staff",
+      "Careers officer"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Recharts",
+      "NestJS",
+      "TypeORM",
+      "PostgreSQL",
+      "socket.io",
+      "JWT",
+      "bcrypt"
+    ],
+    "integrations": [
+      "E-mail over SMTP",
+      "Authenticator apps for two-step sign-in",
+      "Optional off-site backup storage",
+      "CSV exports for spreadsheets"
+    ],
+    "quality": [
+      "Every change to a booking is written to an audit trail with the staff member and the time.",
+      "Sign-in is limited to ten attempts per minute per address and account, and a failed attempt never says whether the account exists.",
+      "Password resets and deactivations end the open sessions of that account.",
+      "The server refuses to start in production with a missing signing key, an open cross-origin policy or an unencrypted database connection.",
+      "Unit tests cover booking edits, reports and reconciliation, and browser tests sign in and walk the staff screens.",
+      "A nightly database backup and a monthly restore test are tracked on a manager screen."
+    ],
+    "suitedFor": [
+      "Attractions and parks: one desk screen for web, phone and walk-in bookings",
+      "Activity centres: daily cash and card reconciliation against bookings",
+      "Tour desks: capacity per time slot with closed days",
+      "Leisure businesses with several staff: roles, audit trail and two-step sign-in",
+      "Seasonal venues: forecast of guests already booked for coming days"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "valle-web-workspace",
+        "public": false
+      },
+      {
+        "name": "valle-web-frontend",
+        "public": false
+      },
+      {
+        "name": "valle-web-backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-park-website"
+  },
+  {
+    "slug": "valle-park-website-live-chat",
+    "title": "Live chat: visitors write, the reservations desk answers",
+    "short": "Website live chat",
+    "oneLine": "A chat panel on every public page connected in real time to a console in the back office, with attachments and typing indicators.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, sales, front office, marketing and HR",
+    "year": "2026",
+    "period": "September 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Completed",
+    "summary": "Visitors ask questions from any page without signing in, and reservations staff answer from one console. Messages travel over a live connection, with a fallback so nothing is lost if it drops.",
+    "brief": [
+      "The chat gives a visitor a direct line to the reservations desk while they are still deciding. Staff see every open conversation in one list, with unread counts, and reply from the same back office they use for bookings.",
+      "An automatic assistant that answers from the park catalogue is included but stays off unless an API key is configured."
+    ],
+    "built": [
+      {
+        "t": "Chat on every page",
+        "d": "A launcher opens a panel where the visitor types, attaches a file or records a voice note. It stays out of the way on booking and waiver forms on phones."
+      },
+      {
+        "t": "Conversation returns",
+        "d": "The visitor is recognised by a key kept in the browser, so the same thread reopens on the next visit without an account."
+      },
+      {
+        "t": "Staff console",
+        "d": "Open and closed conversations sit in one searchable list with unread badges. Staff pick a thread, reply and close it when done."
+      },
+      {
+        "t": "Live both ways",
+        "d": "New messages and typing indicators appear at once on both sides, and the count of chats waiting shows on the bookings tab."
+      },
+      {
+        "t": "Files and voice notes",
+        "d": "Images, audio, PDF and office documents up to 8 MB each, with at most 20 per conversation and a daily storage cap."
+      },
+      {
+        "t": "Works when disconnected",
+        "d": "If the live connection drops, the page falls back to polling and staff can still reply and close threads."
+      },
+      {
+        "t": "Assistant switch",
+        "d": "When the assistant is enabled, staff can take a conversation over or hand it back. With no key it stays silent and people answer."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Visitor asks",
+        "text": "A visitor opens the chat panel on any page and sends a question.",
+        "shot": "valle-park-website-live-chat-widget.jpg"
+      },
+      {
+        "title": "Desk sees it",
+        "text": "The conversation appears in the staff console with an unread badge and the latest message.",
+        "shot": "valle-park-website-live-chat-console.jpg"
+      },
+      {
+        "title": "Agent replies",
+        "text": "An agent opens the thread, reads the messages and types an answer.",
+        "shot": "valle-park-website-live-chat-reply.jpg"
+      },
+      {
+        "title": "Thread updates",
+        "text": "The reply is added to the thread with the sender and time, and the conversation moves to the top.",
+        "shot": "valle-park-website-live-chat-thread.jpg"
+      },
+      {
+        "title": "Visitor reads",
+        "text": "The answer appears in the panel on the visitor side without a page reload.",
+        "shot": "valle-park-website-live-chat-widget-reply.jpg"
+      },
+      {
+        "title": "Close the chat",
+        "text": "When the question is settled the agent closes the conversation, and it moves to the closed list.",
+        "shot": null
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-park-website-live-chat-widget.jpg",
+        "caption": "The chat panel open on an activity page with two questions from a visitor (demonstration data).",
+        "url": "valle park / activities / zipline",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-live-chat-console.jpg",
+        "caption": "The staff chat console listing open conversations with unread badges (demonstration data).",
+        "url": "valle staff / chat",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-live-chat-reply.jpg",
+        "caption": "An agent typing a reply in the selected thread (demonstration data).",
+        "url": "valle staff / chat",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-live-chat-thread.jpg",
+        "caption": "The thread after the reply is sent, with the conversation moved to the top (demonstration data).",
+        "url": "valle staff / chat",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-live-chat-widget-reply.jpg",
+        "caption": "The visitor panel showing the answer from the reservations desk (demonstration data).",
+        "url": "valle park / activities / zipline",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Website visitor",
+      "Reservations agent",
+      "Reservations manager"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "socket.io",
+      "NestJS",
+      "TypeORM",
+      "PostgreSQL"
+    ],
+    "integrations": [
+      "Anthropic API for the optional assistant, off by default"
+    ],
+    "quality": [
+      "Message sending is limited per connection and per address, and a message can be at most 2,000 characters.",
+      "Starting a chat session is limited to ten per ten minutes per address.",
+      "The staff side of the chat requires a signed-in session, and a deactivated account loses access.",
+      "The assistant has a monthly reply cap and a limit per conversation, and it stays silent when it fails.",
+      "Browser tests cover a visitor message reaching the staff console."
+    ],
+    "suitedFor": [
+      "Attractions and parks: questions answered while guests are still choosing",
+      "Hotels and guest houses: a direct line to the front desk",
+      "Travel agencies: enquiries with attached documents kept in one thread",
+      "Online shops: pre-sale questions handled by a small team",
+      "Clinics and service desks: first contact without making callers wait"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "valle-web-workspace",
+        "public": false
+      },
+      {
+        "name": "valle-web-frontend",
+        "public": false
+      },
+      {
+        "name": "valle-web-backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-park-website"
+  },
+  {
+    "slug": "valle-park-website-careers",
+    "title": "Careers and hiring: vacancies on the site, applicants tracked",
+    "short": "Careers and hiring",
+    "oneLine": "A careers section listing open roles with an application form, and a hiring area where the people team posts jobs and tracks applicants.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, sales, front office, marketing and HR",
+    "year": "2026",
+    "period": "September 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Completed",
+    "summary": "The people team publishes vacancies without touching the website code, and candidates apply from the role page. Each application is tracked through hiring stages with a private note.",
+    "brief": [
+      "This module handles recruitment on the same site and sign-in as the rest of the back office. The public side lists open roles and takes applications. The staff side is limited to the careers role and managers."
+    ],
+    "built": [
+      {
+        "t": "Post and edit vacancies",
+        "d": "Staff write the title, department, location, employment type, summary, description, requirements, benefits, optional salary range and closing date."
+      },
+      {
+        "t": "Draft, publish, close",
+        "d": "A role stays internal as a draft, appears on the site when published and stops taking applications when closed or past its closing date."
+      },
+      {
+        "t": "Applicant list",
+        "d": "Everyone who applied is listed with role, experience and status. Staff search by name or e-mail and filter by role or status."
+      },
+      {
+        "t": "Hiring stages",
+        "d": "An application moves through new, reviewing, shortlisted, interviewed, offered, hired or rejected, with an internal note the applicant never sees."
+      },
+      {
+        "t": "Export to CSV",
+        "d": "The applicant list can be downloaded as a spreadsheet file."
+      },
+      {
+        "t": "Simple application form",
+        "d": "Candidates give name, e-mail, optional phone, years of experience, a cover note and a link to their CV. No file uploads are accepted."
+      },
+      {
+        "t": "Kept history",
+        "d": "A vacancy that has received applications cannot be deleted, only closed, so the applicant record stays intact."
+      },
+      {
+        "t": "Alert to the team",
+        "d": "A new application notifies the hiring mailbox by e-mail when mail is configured."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Browse open roles",
+        "text": "A candidate opens the careers page and sees each open role with department and employment type.",
+        "shot": "valle-park-website-careers-roles.jpg"
+      },
+      {
+        "title": "Read and apply",
+        "text": "The role page describes the job and its requirements beside the application form.",
+        "shot": "valle-park-website-careers-apply.jpg"
+      },
+      {
+        "title": "Team is told",
+        "text": "The application is stored against the vacancy and the hiring mailbox is notified.",
+        "shot": null
+      },
+      {
+        "title": "Manage vacancies",
+        "text": "In the hiring area staff see open roles, drafts and new applications at a glance.",
+        "shot": "valle-park-website-careers-hr-vacancies.jpg"
+      },
+      {
+        "title": "Post a job",
+        "text": "Staff fill in the advert, keep it as a draft or publish it straight to the site.",
+        "shot": "valle-park-website-careers-hr-new-job.jpg"
+      },
+      {
+        "title": "Review applicants",
+        "text": "The applicants tab lists every application with its role, experience and current stage.",
+        "shot": "valle-park-website-careers-hr-applicants.jpg"
+      },
+      {
+        "title": "Move a candidate",
+        "text": "Opening an applicant shows the cover note and CV link, with the stage and an internal note to update.",
+        "shot": "valle-park-website-careers-hr-applicant.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-park-website-careers-roles.jpg",
+        "caption": "The open roles on the public careers page.",
+        "url": "valle park / vacancies",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-careers-apply.jpg",
+        "caption": "A role page with the job description and the application form (demonstration data).",
+        "url": "valle park / vacancies / zipline-guide",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-careers-hr-vacancies.jpg",
+        "caption": "The hiring area with open roles and the number of applicants for each (demonstration data).",
+        "url": "valle staff / careers",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-careers-hr-new-job.jpg",
+        "caption": "The form for posting a new job as a draft or published.",
+        "url": "valle staff / careers / new job",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-careers-hr-applicants.jpg",
+        "caption": "The applicants list with role, experience and hiring stage (demonstration data).",
+        "url": "valle staff / careers / applicants",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-careers-hr-applicant.jpg",
+        "caption": "One applicant opened, with cover note, stage selector and internal note (demonstration data).",
+        "url": "valle staff / careers / applicants",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Job applicant",
+      "Careers officer",
+      "Manager"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "NestJS",
+      "TypeORM",
+      "PostgreSQL",
+      "class-validator"
+    ],
+    "integrations": [
+      "E-mail over SMTP"
+    ],
+    "quality": [
+      "Applications are limited to five per ten minutes per address.",
+      "The CV field accepts only http or https links, and every form field has a length limit checked on the server.",
+      "The hiring screens are refused by the server for any role other than careers or manager.",
+      "Only published roles that have not closed are returned to the public site."
+    ],
+    "suitedFor": [
+      "Hospitality businesses: seasonal and permanent roles posted without a developer",
+      "Retail chains: applicants tracked by stage for each shop vacancy",
+      "Schools and training centres: teaching vacancies with a clear closing date",
+      "Small companies: one applicant list instead of a shared mailbox"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "valle-web-workspace",
+        "public": false
+      },
+      {
+        "name": "valle-web-frontend",
+        "public": false
+      },
+      {
+        "name": "valle-web-backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-park-website"
+  },
+  {
+    "slug": "valle-park-website-le-chamouze",
+    "title": "Le Chamouzé restaurant page: menu board, allergens and table requests",
+    "short": "Le Chamouzé page",
+    "oneLine": "The page for the waterfall restaurant: a twelve-section menu board with allergen tags, a table request form with pre-order, and a desk screen to confirm.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, sales, front office, marketing and HR",
+    "year": "2026",
+    "period": "September 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Completed",
+    "summary": "Guests read the full menu with prices, fade out dishes that contain an allergen and ask for a lunch table. The reservations desk sees each request in the back office and confirms or declines it.",
+    "brief": [
+      "Le Chamouzé is the park restaurant beside the waterfall. Its page has to do two jobs: show the whole menu clearly on any screen, and let a guest ask for a table without phoning.",
+      "Designed and developed by Abdurrahman for Vallé Advenature Park. Logos and photographs belong to the park."
+    ],
+    "built": [
+      {
+        "t": "Menu board",
+        "d": "Twelve menu sections, from package menus and stone cooking to desserts and a kids menu, each beside a photo of that food or an icon. Chips jump to a section."
+      },
+      {
+        "t": "Allergen tags and filter",
+        "d": "Dishes carry short allergen codes with a legend. A guest taps gluten, lactose, seafood, nuts, citrus, mustard or spices and matching dishes fade."
+      },
+      {
+        "t": "Table request",
+        "d": "The form takes date, a half-hour lunch time, party size up to 60, a name and an e-mail address or phone number, with room for a note."
+      },
+      {
+        "t": "Pre-order from the menu",
+        "d": "A guest can add dishes and quantities to the request, so the kitchen knows what a group wants before it arrives."
+      },
+      {
+        "t": "Desk confirmation",
+        "d": "Each request appears in the back office with guest, party, pre-order and notes. Staff confirm or decline, and the guest is e-mailed when mail is configured."
+      },
+      {
+        "t": "Facts and directions",
+        "d": "A panel gives cuisine, hours, prices, setting, the halal and no alcohol note, the address, a Google Maps link and a call button."
+      },
+      {
+        "t": "Gallery with video",
+        "d": "A photo carousel with keyboard arrows and a short film of the restaurant sit above the menu."
+      },
+      {
+        "t": "Content in the database",
+        "d": "The restaurant text, gallery, menu sections and dishes live in four database tables and are updated through numbered migration scripts."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open the page",
+        "text": "A guest opens the restaurant from the dining menu or the park map and reads the description and the facts panel.",
+        "shot": "valle-park-website-le-chamouze-page.jpg"
+      },
+      {
+        "title": "Read the menu",
+        "text": "The menu board lists every section with prices and allergen tags, each beside a photo of the food.",
+        "shot": "valle-park-website-le-chamouze-menu.jpg"
+      },
+      {
+        "title": "Fade an allergen",
+        "text": "Tapping an allergen fades every dish that contains it, and the legend under the card explains the codes.",
+        "shot": "valle-park-website-le-chamouze-allergens.jpg"
+      },
+      {
+        "title": "Ask for a table",
+        "text": "The guest opens the form in the facts panel and enters date, time, party and contact details.",
+        "shot": "valle-park-website-le-chamouze-reserve.jpg"
+      },
+      {
+        "title": "Request recorded",
+        "text": "The page confirms the request and says the team will confirm by e-mail or phone.",
+        "shot": "valle-park-website-le-chamouze-requested.jpg"
+      },
+      {
+        "title": "Desk confirms",
+        "text": "In the back office the request waits under restaurant tables until staff confirm or decline it.",
+        "shot": "valle-park-website-le-chamouze-desk.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-park-website-le-chamouze-page.jpg",
+        "caption": "The restaurant description beside the facts panel with the reserve button.",
+        "url": "valle park / dine / chamouze",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-le-chamouze-menu.jpg",
+        "caption": "The starters and grill sections of the menu board, each dish with its price and allergen tags.",
+        "url": "valle park / dine / chamouze / menu",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-le-chamouze-allergens.jpg",
+        "caption": "The dessert section with gluten selected, so the dishes that contain it are faded.",
+        "url": "valle park / dine / chamouze / menu",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-le-chamouze-reserve.jpg",
+        "caption": "The table request form filled in for a party of four (demonstration data).",
+        "url": "valle park / dine / chamouze",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-le-chamouze-requested.jpg",
+        "caption": "The message a guest sees once the table request is recorded (demonstration data).",
+        "url": "valle park / dine / chamouze",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-le-chamouze-desk.jpg",
+        "caption": "The back office list of table requests waiting to be confirmed (demonstration data).",
+        "url": "valle staff / quotes",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Restaurant guest",
+      "Group organiser",
+      "Reservations agent"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "NestJS",
+      "TypeORM",
+      "PostgreSQL"
+    ],
+    "integrations": [
+      "E-mail over SMTP",
+      "Google Maps directions link",
+      "PDF menu download"
+    ],
+    "quality": [
+      "Table requests are limited to eight per ten minutes per address, and a request needs an e-mail address or a phone number.",
+      "A test checks that every menu section has a photo or an icon and that each photo file exists.",
+      "Browser tests request a table with a pre-order and confirm it at the desk, and check the allergen filter.",
+      "The page publishes restaurant structured data with cuisine, price range, hours, address and the menu link."
+    ],
+    "suitedFor": [
+      "Restaurants: a full menu with prices and allergens on one page",
+      "Hotel restaurants: lunch table requests confirmed by the front desk",
+      "Caterers: set menus per person with a pre-order before the event",
+      "Venues with group lunches: dishes chosen in advance for large parties"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "valle-web-workspace",
+        "public": false
+      },
+      {
+        "name": "valle-web-frontend",
+        "public": false
+      },
+      {
+        "name": "valle-web-backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-park-website"
+  },
+  {
+    "slug": "valle-park-website-la-bigarade",
+    "title": "La Bigarade restaurant page: Indian menu, buffet and event venue",
+    "short": "La Bigarade page",
+    "oneLine": "The page for the riverside restaurant: thali, curry, pasta and buffet prices, a table request with pre-order, and an event hall for 400 guests.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, sales, front office, marketing and HR",
+    "year": "2026",
+    "period": "September 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Completed",
+    "summary": "La Bigarade serves Indian and Mauritian dishes and doubles as the event hall of the park. The page shows the menu in five sections and takes table requests that the reservations desk confirms.",
+    "brief": [
+      "This page presents the riverside restaurant near the park entrance. It is not open every day, so the page states the hours plainly, lists the à la carte menu and buffet, and points weddings and company events to the sales team.",
+      "Designed and developed by Abdurrahman for Vallé Advenature Park. Logos and photographs belong to the park."
+    ],
+    "built": [
+      {
+        "t": "Five menu sections",
+        "d": "Thali, Indian and Mauritian corner, pasta, desserts and drinks, and the intercontinental buffet, each with its own photo and prices."
+      },
+      {
+        "t": "Couple and child prices",
+        "d": "A dish can show more than one price on the same line, such as a thali for one or for a couple, or the buffet for adults and children."
+      },
+      {
+        "t": "Table request with pre-order",
+        "d": "Guests choose date, time and party size, then add thalis, curries or fried rice by quantity before sending the request."
+      },
+      {
+        "t": "Event venue details",
+        "d": "The page describes the hall and lawn for receptions of up to 400 guests and says that quotes come from the sales team."
+      },
+      {
+        "t": "Facts panel",
+        "d": "Cuisine, opening hours with the note that it is not open every day, starting price, setting, address, directions and a call button."
+      },
+      {
+        "t": "Pin on the park map",
+        "d": "The interactive park map has a pin for the restaurant with a short description and a button that opens this page."
+      },
+      {
+        "t": "Eight languages",
+        "d": "The page text, menu section titles and the form are translated, and confirmation e-mails follow the language the guest used."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open the page",
+        "text": "The guest lands on the hero with the restaurant name, the events badge and the first lines of the description.",
+        "shot": "valle-park-website-la-bigarade-page.jpg"
+      },
+      {
+        "title": "Check the details",
+        "text": "The description and the facts panel give cuisine, hours, prices and where the restaurant sits in the park.",
+        "shot": "valle-park-website-la-bigarade-details.jpg"
+      },
+      {
+        "title": "Read the menu",
+        "text": "The menu board opens on the thali section, with the other sections one tap away.",
+        "shot": "valle-park-website-la-bigarade-menu.jpg"
+      },
+      {
+        "title": "Pre-order dishes",
+        "text": "In the table request the guest opens the pre-order list and sets a quantity per dish.",
+        "shot": "valle-park-website-la-bigarade-preorder.jpg"
+      },
+      {
+        "title": "Request recorded",
+        "text": "The page confirms the table request with the party, date and time.",
+        "shot": "valle-park-website-la-bigarade-requested.jpg"
+      },
+      {
+        "title": "Desk answers",
+        "text": "Reservations staff confirm or decline the request in the back office, and the guest is told by e-mail.",
+        "shot": null
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-park-website-la-bigarade-page.jpg",
+        "caption": "The top of the La Bigarade page with the hall, the badge and the start of the facts panel.",
+        "url": "valle park / dine / citronelle",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-la-bigarade-details.jpg",
+        "caption": "The description of the restaurant and event venue beside the facts panel.",
+        "url": "valle park / dine / citronelle",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-la-bigarade-menu.jpg",
+        "caption": "The menu board on the thali section, with chips for the other four sections.",
+        "url": "valle park / dine / citronelle / menu",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-la-bigarade-preorder.jpg",
+        "caption": "The table request with the pre-order list open (demonstration data).",
+        "url": "valle park / dine / citronelle",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-la-bigarade-requested.jpg",
+        "caption": "The confirmation that a table for six was requested (demonstration data).",
+        "url": "valle park / dine / citronelle",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Restaurant guest",
+      "Event organiser",
+      "Reservations agent",
+      "Sales team"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "NestJS",
+      "TypeORM",
+      "PostgreSQL"
+    ],
+    "integrations": [
+      "E-mail over SMTP",
+      "Google Maps directions link",
+      "PDF menu download"
+    ],
+    "quality": [
+      "Table requests are validated on the server: a real calendar date, a time, a party of 1 to 60 and at most 30 pre-order lines.",
+      "Requests are limited to eight per ten minutes per address.",
+      "A browser test opens the first restaurant page and follows the link to La Bigarade.",
+      "The page publishes restaurant structured data for search engines."
+    ],
+    "suitedFor": [
+      "Indian and family restaurants: thali, curry and buffet prices on one board",
+      "Banquet halls: restaurant menu and event enquiries on the same page",
+      "Restaurants open on selected days: hours stated before guests travel",
+      "Group caterers: dishes pre-ordered by quantity with the table"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "valle-web-workspace",
+        "public": false
+      },
+      {
+        "name": "valle-web-frontend",
+        "public": false
+      },
+      {
+        "name": "valle-web-backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-park-website"
+  },
+  {
+    "slug": "valle-park-website-le-palmiste",
+    "title": "Le Palmiste café page: coffee, pastries and quick bites menu",
+    "short": "Le Palmiste café",
+    "oneLine": "The page for the park café: a seven-section drinks and quick bites menu with prices, opening hours and a clear walk-in message.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, sales, front office, marketing and HR",
+    "year": "2026",
+    "period": "September 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Completed",
+    "summary": "Le Palmiste is a counter-service café, so its page shows the menu and hours and skips table booking. Guests see what a coffee or a sandwich costs before they walk in.",
+    "brief": [
+      "The café serves coffee, pastries, cakes and sandwiches on a terrace inside the park. The page describes it, shows photos and a short film, and prices the drinks and quick bites. Pastries and cakes are described in the text; the priced board covers drinks and quick bites.",
+      "Designed and developed by Abdurrahman for Vallé Advenature Park. Logos and photographs belong to the park."
+    ],
+    "built": [
+      {
+        "t": "Seven menu sections",
+        "d": "Quick bites, coffee, Arabian coffee, hot drinks and tea, bubble tea, iced drinks and milkshakes, and fresh juices, each with prices in rupees."
+      },
+      {
+        "t": "Photo or icon per section",
+        "d": "Sections with a photograph show it beside the list. The others use an icon from the park icon set, so the board never has a gap."
+      },
+      {
+        "t": "Counter service wording",
+        "d": "The page knows this outlet takes no bookings. It hides the table form and shows a walk in and order at the counter note."
+      },
+      {
+        "t": "Facts and directions",
+        "d": "Cuisine, daily hours from 09:00 to 17:30, starting price, setting, address, a Google Maps link and a call button."
+      },
+      {
+        "t": "Gallery and film",
+        "d": "A carousel of café photographs and a short clip sit under the title Inside the café."
+      },
+      {
+        "t": "Translated menu",
+        "d": "Section titles and page text change with the language, while dish names and prices stay as printed on the menu."
+      },
+      {
+        "t": "Café structured data",
+        "d": "Search engines receive the page as a café with its cuisine, price range, opening hours, address and menu link."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open the café page",
+        "text": "The guest sees the hero with the coffee and pastries badge and the start of the description.",
+        "shot": "valle-park-website-le-palmiste-page.jpg"
+      },
+      {
+        "title": "Check hours and place",
+        "text": "The facts panel gives the daily hours, the starting price and the walk-in note.",
+        "shot": "valle-park-website-le-palmiste-details.jpg"
+      },
+      {
+        "title": "Read the menu",
+        "text": "The menu board starts with quick bites and coffee, with chips for the other sections.",
+        "shot": "valle-park-website-le-palmiste-menu.jpg"
+      },
+      {
+        "title": "Scroll the drinks",
+        "text": "Further down are the Arabian coffee by the pot and the hot drinks and teas.",
+        "shot": "valle-park-website-le-palmiste-drinks.jpg"
+      },
+      {
+        "title": "Switch language",
+        "text": "In French the headings, section titles and buttons change and the prices stay the same.",
+        "shot": "valle-park-website-le-palmiste-french.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-park-website-le-palmiste-page.jpg",
+        "caption": "The top of the café page with the badge, the tagline and the facts panel.",
+        "url": "valle park / dine / palmiste",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-le-palmiste-details.jpg",
+        "caption": "The café description beside the facts panel with the walk-in note.",
+        "url": "valle park / dine / palmiste",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-le-palmiste-menu.jpg",
+        "caption": "The menu board with quick bites and coffee prices.",
+        "url": "valle park / dine / palmiste / menu",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-le-palmiste-drinks.jpg",
+        "caption": "The Arabian coffee and hot drinks sections of the menu.",
+        "url": "valle park / dine / palmiste / menu",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-le-palmiste-french.jpg",
+        "caption": "The same menu in French.",
+        "url": "valle park / fr / dine / palmiste",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Café guest",
+      "Park visitor"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "NestJS",
+      "TypeORM",
+      "PostgreSQL"
+    ],
+    "integrations": [
+      "Google Maps directions link",
+      "PDF menu download"
+    ],
+    "quality": [
+      "A test checks that every menu section of every outlet has a photo or an icon and that the photo files exist.",
+      "A browser test checks that a drink typed into the site search finds the outlets that serve it.",
+      "Accessibility tests run on the public pages and fail on any serious violation."
+    ],
+    "suitedFor": [
+      "Cafés and coffee shops: a priced drinks board that reads well on phones",
+      "Pastry shops and bakeries: counter menu, hours and photographs on one page",
+      "Bubble tea and snack bars: sections for each drink family",
+      "Museum and park kiosks: walk-in outlets that take no bookings"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "valle-web-workspace",
+        "public": false
+      },
+      {
+        "name": "valle-web-frontend",
+        "public": false
+      },
+      {
+        "name": "valle-web-backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-park-website"
+  },
+  {
+    "slug": "valle-park-website-kazmael",
+    "title": "Kazmaël juice bar page: alcohol-free drinks menu, hours and hilltop viewpoint",
+    "short": "Kazmaël juice bar",
+    "oneLine": "The page for the hilltop juice point: eight sections of juices, lemonades, coladas, teas and cold brews, with hours, seats and how to pay.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, sales, front office, marketing and HR",
+    "year": "2026",
+    "period": "September 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Completed",
+    "summary": "Kazmaël is an open pavilion that serves fresh juices and alcohol-free drinks. Its page prices every drink, shows the view and tells guests to walk in and order at the counter.",
+    "brief": [
+      "The juice point sits on a hill inside the park, above the koi pond. The page gives its hours, the 60 seats, the payment methods and the whole drinks list, and reads the same on a phone as on a desktop.",
+      "Designed and developed by Abdurrahman for Vallé Advenature Park. Logos and photographs belong to the park."
+    ],
+    "built": [
+      {
+        "t": "Eight menu sections",
+        "d": "Signature creations, punches and coladas, fresh juices and smoothies, the Mauritian tea-time, coffee and tea, cold brews, soft drinks and an unlimited drinks offer."
+      },
+      {
+        "t": "Ingredients under each drink",
+        "d": "Signature drinks list what goes into them under the name, and alcohol-free versions of classic cocktails are marked as such."
+      },
+      {
+        "t": "Facts panel",
+        "d": "Juice point, daily hours from 09:00 to 17:30, menu from Rs 125, the hilltop setting, the address, directions and a call button."
+      },
+      {
+        "t": "How to pay",
+        "d": "A highlighted line states the seats and that guests pay by cash, Juice or bank transfer at the counter."
+      },
+      {
+        "t": "The drinks and the view",
+        "d": "A photo carousel shows the pavilion, the counter and the drinks under its own heading for this outlet."
+      },
+      {
+        "t": "Right to left Arabic",
+        "d": "In Arabic the whole page mirrors, with the facts panel on the other side and prices in Western digits."
+      },
+      {
+        "t": "Phone layout",
+        "d": "On a phone the section chips wrap into rows and each menu card stacks its photo above the list."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open the page",
+        "text": "The guest reads what Kazmaël serves and checks hours, starting price and setting in the facts panel.",
+        "shot": "valle-park-website-kazmael-details.jpg"
+      },
+      {
+        "title": "See the place",
+        "text": "The gallery shows the pavilion and the view before the menu begins.",
+        "shot": "valle-park-website-kazmael-gallery.jpg"
+      },
+      {
+        "title": "Read the signatures",
+        "text": "The menu opens on the signature creations with their ingredients and prices.",
+        "shot": "valle-park-website-kazmael-menu.jpg"
+      },
+      {
+        "title": "Compare the juices",
+        "text": "Punches, lemonades, coladas, fresh juices and smoothies follow in their own cards.",
+        "shot": "valle-park-website-kazmael-juices.jpg"
+      },
+      {
+        "title": "Read it in Arabic",
+        "text": "An Arabic speaker gets the same page laid out right to left.",
+        "shot": "valle-park-website-kazmael-arabic.jpg"
+      },
+      {
+        "title": "Use it on a phone",
+        "text": "On a phone the guest taps a section chip and scrolls one card at a time.",
+        "shot": "valle-park-website-kazmael-phone.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-park-website-kazmael-details.jpg",
+        "caption": "The Kazmaël description beside the facts panel and the payment note.",
+        "url": "valle park / dine / kazmael",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-kazmael-gallery.jpg",
+        "caption": "The photo carousel of the pavilion above the start of the menu.",
+        "url": "valle park / dine / kazmael",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-kazmael-menu.jpg",
+        "caption": "The menu board on the signature creations, with chips for all eight sections.",
+        "url": "valle park / dine / kazmael / menu",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-kazmael-juices.jpg",
+        "caption": "The punches, coladas, fresh juices and smoothies with their prices.",
+        "url": "valle park / dine / kazmael / menu",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-kazmael-arabic.jpg",
+        "caption": "The Kazmaël page in Arabic, laid out right to left.",
+        "url": "valle park / ar / dine / kazmael",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-kazmael-phone.jpg",
+        "caption": "The menu on a phone, with section chips and the first menu card.",
+        "url": "valle park / dine / kazmael / menu",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      }
+    ],
+    "roles": [
+      "Juice bar guest",
+      "Park visitor"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "NestJS",
+      "TypeORM",
+      "PostgreSQL"
+    ],
+    "integrations": [
+      "Google Maps directions link",
+      "PDF menu download"
+    ],
+    "quality": [
+      "The outlet and its menu were added by a migration script that is safe to run on every deployment.",
+      "A test checks that every menu section has a photo or an icon and that the photo files exist.",
+      "A translation test fails when any of the seven translated languages is missing a text used on the page."
+    ],
+    "suitedFor": [
+      "Juice bars and smoothie shops: every drink priced with its ingredients",
+      "Beach and pool bars: alcohol-free menu readable on a phone",
+      "Tea rooms: a tea-time offer explained beside the drinks list",
+      "Kiosks at attractions: hours, seats and payment methods stated up front"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "valle-web-workspace",
+        "public": false
+      },
+      {
+        "name": "valle-web-frontend",
+        "public": false
+      },
+      {
+        "name": "valle-web-backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-park-website"
   },
   {
     "slug": "valle-qr-vouchers",
