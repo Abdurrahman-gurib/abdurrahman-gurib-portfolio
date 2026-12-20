@@ -1,0 +1,28 @@
+{
+  "name": "abdurrahman-gurib-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Client portfolio of Abdurrahman Noor-Ul-Haqq Gurib, software engineer in Mauritius",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node scripts/check-content.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "compression": "^1.8.2",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4"
+  }
+}

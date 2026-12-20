@@ -1,0 +1,20 @@
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <strong><%= profile.name %></strong>
+      <p><%= profile.role %>. <%= profile.location %>.</p>
+      <p>Designed, written and deployed by me. The source of this site is public on <a href="<%= profile.repoUrl %>">GitHub</a>.</p>
+    </div>
+    <ul>
+      <li><a href="mailto:<%= profile.email %>"><%= profile.email %></a></li>
+      <li><a href="<%= profile.whatsappUrl %>">WhatsApp <%= profile.phone %></a></li>
+      <li><a href="<%= profile.github %>">github.com/<%= profile.githubLogin %></a></li>
+      <li><a href="/files/Abdurrahman-Gurib-CV.pdf">Curriculum vitae (PDF)</a></li>
+      <li><a href="/contact.vcf">Save my contact card</a></li>
+    </ul>
+    <a href="/qr.png" title="Open the QR code for this portfolio"><img src="/qr.svg" alt="QR code that opens this portfolio" width="84" height="84"></a>
+  </div>
+</footer>
+</body>
+</html>

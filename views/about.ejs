@@ -1,0 +1,63 @@
+<%- include('partials/head') %>
+<section class="page-top">
+  <div class="wrap">
+    <h1><%= profile.aboutHeading %></h1>
+    <p><%= profile.aboutIntro %></p>
+  </div>
+</section>
+<div class="wrap about">
+  <div>
+    <h2>Experience</h2>
+    <% profile.experience.forEach(function (j) { %>
+    <div class="job">
+      <time><%= j.period %></time>
+      <div>
+        <h3><%= j.title %> <span>at <%= j.org %></span></h3>
+        <ul><% j.points.forEach(function (pt) { %><li><%= pt %></li><% }) %></ul>
+      </div>
+    </div>
+    <% }) %>
+
+    <h2>Education</h2>
+    <% profile.education.forEach(function (e) { %>
+    <div class="job">
+      <time><%= e.period %></time>
+      <div><h3><%= e.title %> <span>at <%= e.org %></span></h3><% if (e.note) { %><p><%= e.note %></p><% } %></div>
+    </div>
+    <% }) %>
+
+    <h2>Recognition</h2>
+    <% profile.recognition.forEach(function (r) { %>
+    <div class="job"><time><%= r.year %></time><div><h3><%= r.title %></h3><% if (r.note) { %><p><%= r.note %></p><% } %></div></div>
+    <% }) %>
+  </div>
+  <aside class="aside">
+    <img class="portrait" src="/img/abdurrahman-gurib.jpg" alt="Portrait of <%= profile.name %>" width="460" height="460">
+    <section>
+      <h2>certifications</h2>
+      <ul><% profile.certifications.forEach(function (c) { %><li><%= c %></li><% }) %></ul>
+    </section>
+    <% profile.capabilities.forEach(function (c) { %>
+    <section><h2><%= c.label %></h2><ul class="tags"><% c.items.forEach(function (i) { %><li><%= i %></li><% }) %></ul></section>
+    <% }) %>
+    <section>
+      <h2>languages</h2>
+      <ul><% profile.languages.forEach(function (c) { %><li><%= c %></li><% }) %></ul>
+    </section>
+    <section>
+      <h2>documents</h2>
+      <ul>
+        <li><a href="/files/Abdurrahman-Gurib-CV.pdf">Curriculum vitae (PDF)</a></li>
+        <li><a href="/contact.vcf">Contact card (vCard)</a></li>
+        <% (profile.links || []).forEach(function (l) { %><li><a href="<%= l.url %>" rel="noopener"><%= l.label %></a></li><% }) %>
+      </ul>
+    </section>
+  </aside>
+</div>
+<section class="ask">
+  <div class="wrap">
+    <div><h2>The work says more than the CV does.</h2><p>Every entry in the register explains what was built and how it runs.</p></div>
+    <a class="btn" href="/work">Open the work register</a>
+  </div>
+</section>
+<%- include('partials/foot') %>

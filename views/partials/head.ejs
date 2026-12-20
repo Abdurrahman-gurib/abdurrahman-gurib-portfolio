@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title ? title + ' | ' + profile.shortName : profile.shortName + ', software engineer in Mauritius' %></title>
+<meta name="description" content="<%= description || profile.metaDescription %>">
+<meta name="author" content="<%= profile.name %>">
+<meta property="og:type" content="website">
+<meta property="og:title" content="<%= title ? title + ' | ' + profile.shortName : profile.shortName + ', software engineer in Mauritius' %>">
+<meta property="og:description" content="<%= description || profile.metaDescription %>">
+<meta property="og:url" content="<%= site + path %>">
+<meta property="og:image" content="<%= site %>/img/abdurrahman-gurib.jpg">
+<link rel="canonical" href="<%= site + path %>">
+<link rel="icon" href="/img/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap">
+    <a class="mast-name" href="/"><%= profile.shortName %><span><%= profile.tagline %></span></a>
+    <nav aria-label="Main">
+      <a href="/work"<%- path.startsWith('/work') ? ' aria-current="page"' : '' %>>Work</a>
+      <a href="/about"<%- path === '/about' ? ' aria-current="page"' : '' %>>About</a>
+      <a href="/archive"<%- path === '/archive' ? ' aria-current="page"' : '' %>>Archive</a>
+      <a href="/contact"<%- path === '/contact' ? ' aria-current="page"' : '' %>>Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">

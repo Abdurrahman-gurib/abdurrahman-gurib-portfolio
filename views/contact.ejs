@@ -1,0 +1,83 @@
+<%- include('partials/head') %>
+<section class="page-top">
+  <div class="wrap">
+    <h1>Tell me what you need built</h1>
+    <p>A few plain lines are enough: what your business does, what is slow or painful today, and when you need it. I read every message myself.</p>
+  </div>
+</section>
+<div class="wrap contact">
+  <div>
+    <% if (sent) { %>
+      <div class="notice" role="status"><p><strong>Thank you, your message is with me.</strong> I will reply by email, usually within a working day. If it is urgent, WhatsApp is quickest.</p></div>
+    <% } %>
+    <% if (errors.form) { %><div class="notice bad" role="alert"><p><%= errors.form %></p></div><% } %>
+    <% if (!dbReady && !sent) { %><div class="notice bad"><p>The form is resting for a moment. Please use email or WhatsApp on this page instead.</p></div><% } %>
+    <form class="enquiry" method="post" action="/contact" novalidate>
+      <input type="hidden" name="stamp" value="<%= stamp %>">
+      <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <div>
+        <label for="name">Your name</label>
+        <input id="name" name="name" autocomplete="name" required value="<%= form.name || '' %>">
+        <% if (errors.name) { %><p class="err"><%= errors.name %></p><% } %>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required value="<%= form.email || '' %>">
+        <% if (errors.email) { %><p class="err"><%= errors.email %></p><% } %>
+      </div>
+      <div>
+        <label for="company">Business or organisation <small>optional</small></label>
+        <input id="company" name="company" autocomplete="organization" value="<%= form.company || '' %>">
+      </div>
+      <div>
+        <label for="phone">Phone or WhatsApp <small>optional</small></label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" value="<%= form.phone || '' %>">
+      </div>
+      <div>
+        <label for="business_type">Line of business</label>
+        <select id="business_type" name="business_type">
+          <option value="">Choose one</option>
+          <% profile.sectors.forEach(function (s) { %><option<%= form.business_type === s.key ? ' selected' : '' %>><%= s.key %></option><% }) %>
+          <option<%= form.business_type === 'Something else' ? ' selected' : '' %>>Something else</option>
+        </select>
+      </div>
+      <div>
+        <label for="need">What you need</label>
+        <select id="need" name="need">
+          <option value="">Choose one</option>
+          <% profile.needs.forEach(function (n) { %><option<%= form.need === n ? ' selected' : '' %>><%= n %></option><% }) %>
+        </select>
+      </div>
+      <div class="full">
+        <label for="project_slug">Is it close to something in my register? <small>optional</small></label>
+        <select id="project_slug" name="project_slug">
+          <option value="">Not sure, or something new</option>
+          <% projects.forEach(function (p) { %><option value="<%= p.slug %>"<%= form.project_slug === p.slug ? ' selected' : '' %>><%= p.title %></option><% }) %>
+        </select>
+      </div>
+      <div class="full">
+        <label for="message">Your message</label>
+        <textarea id="message" name="message" required><%= form.message || '' %></textarea>
+        <% if (errors.message) { %><p class="err"><%= errors.message %></p><% } %>
+      </div>
+      <div class="full"><button class="btn" type="submit">Send to Abdurrahman</button></div>
+    </form>
+  </div>
+  <aside class="card" aria-label="Direct contact">
+    <div class="card-top">
+      <img src="/img/abdurrahman-gurib.jpg" alt="Portrait of <%= profile.name %>" width="84" height="84">
+      <div><strong><%= profile.name %></strong><span><%= profile.location %></span></div>
+    </div>
+    <dl>
+      <div><dt>email</dt><dd><a href="mailto:<%= profile.email %>"><%= profile.email %></a></dd></div>
+      <div><dt>whatsapp</dt><dd><a href="<%= profile.whatsappUrl %>"><%= profile.phone %></a></dd></div>
+      <div><dt>github</dt><dd><a href="<%= profile.github %>"><%= profile.githubLogin %></a></dd></div>
+      <div><dt>hours</dt><dd><%= profile.hours %></dd></div>
+    </dl>
+    <div class="card-qr">
+      <img src="/qr/card.svg" alt="QR code that saves my contact card" width="112" height="112">
+      <p>Scan to save my contact details straight to your phone.<br><a href="/contact.vcf">Download the card</a></p>
+    </div>
+  </aside>
+</div>
+<%- include('partials/foot') %>

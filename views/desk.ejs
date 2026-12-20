@@ -1,0 +1,25 @@
+<%- include('partials/head') %>
+<section class="page-top"><div class="wrap"><h1>Enquiries</h1><p>Private. Database: <%= dbStatus.ready ? 'connected' : 'not connected (' + dbStatus.error + ')' %>.</p></div></section>
+<section><div class="wrap desk">
+  <table class="repos">
+    <thead><tr><th>When</th><th>From</th><th>Business</th><th>Message</th><th></th></tr></thead>
+    <tbody>
+    <% if (!enquiries.length) { %><tr><td colspan="5">No enquiries yet.</td></tr><% } %>
+    <% enquiries.forEach(function (e) { %>
+      <tr>
+        <td class="m"><%= new Date(e.created_at).toISOString().slice(0, 16).replace('T', ' ') %></td>
+        <td><%= e.name %><br><a href="mailto:<%= e.email %>"><%= e.email %></a><br><span class="soft"><%= e.phone || '' %></span></td>
+        <td class="d"><%= e.company || '' %><br><%= e.business_type || '' %><br><%= e.need || '' %><br><%= e.project_slug || '' %></td>
+        <td class="msg"><%= e.message %></td>
+        <td><form method="post" action="/desk/enquiries/<%= e.id %>"><input type="hidden" name="handled" value="<%= e.handled ? '0' : '1' %>"><button><%= e.handled ? 'Reopen' : 'Mark handled' %></button></form></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+  <table class="register"><caption>Pages people opened<small>Last 90 days, people only.</small></caption></table>
+  <table class="repos">
+    <thead><tr><th>Page</th><th>Views</th><th>Last seen</th><th></th></tr></thead>
+    <tbody><% visits.forEach(function (v) { %><tr><td><%= v.path %></td><td class="m"><%= v.hits %></td><td class="m"><%= new Date(v.last_day).toISOString().slice(0, 10) %></td><td></td></tr><% }) %></tbody>
+  </table>
+</div></section>
+<%- include('partials/foot') %>

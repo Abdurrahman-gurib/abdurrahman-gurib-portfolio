@@ -1,0 +1,17 @@
+<% groups.forEach(function (g) { %>
+<table class="register">
+  <caption><%= g.label %><small><%= g.blurb %></small></caption>
+  <thead><tr><th scope="col">Ref</th><th scope="col">Project</th><th scope="col">Built for</th><th scope="col">Year</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+  <% g.items.forEach(function (p) { %>
+    <tr>
+      <td class="ref"><%= p.ref %></td>
+      <td class="name"><a href="/work/<%= p.slug %>"><%= p.title %></a><span><%= p.oneLine %></span></td>
+      <td class="for"><%= p.client %></td>
+      <td class="when"><%= p.year %></td>
+      <td class="state"><span class="<%= p.liveUrl ? 'live' : '' %>"><%= p.status %></span></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+<% }) %>

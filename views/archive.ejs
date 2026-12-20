@@ -1,0 +1,31 @@
+<%- include('partials/head') %>
+<section class="page-top">
+  <div class="wrap">
+    <h1>Repository archive</h1>
+    <p><%= archive.intro %></p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <% archive.groups.forEach(function (g) { var rows = archive.repos.filter(function (r) { return r.group === g.key; }); if (!rows.length) return; %>
+    <table class="register">
+      <caption><%= g.label %><small><%= rows.length %> <%= rows.length === 1 ? 'repository' : 'repositories' %>. <%= g.note || '' %></small></caption>
+    </table>
+    <table class="repos">
+      <thead><tr><th scope="col">Repository</th><th scope="col">Language</th><th scope="col">Updated</th><th scope="col">What it is</th></tr></thead>
+      <tbody>
+      <% rows.forEach(function (r) { %>
+        <tr>
+          <td><% if (r.public) { %><a href="https://github.com/<%= r.owner || profile.githubLogin %>/<%= r.name %>" rel="noopener"><%= r.name %></a><% } else { %><%= r.name %><% } %><% if (r.case) { %> <a class="mono" href="/work/<%= r.case %>">case study</a><% } %></td>
+          <td class="m"><%= r.language || '' %></td>
+          <td class="m"><%= r.updated %><%= r.public ? '' : ' private' %></td>
+          <td class="d"><%= r.about || '' %></td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+    <% }) %>
+  </div>
+</section>
+<section class="band"><div class="wrap"><p class="soft"><%= archive.footnote %></p></div></section>
+<%- include('partials/foot') %>

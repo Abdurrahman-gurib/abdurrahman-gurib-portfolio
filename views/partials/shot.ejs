@@ -1,0 +1,8 @@
+<% /* expects: shot {file, caption, url, phone} */ %>
+<figure<%- shot.wide ? ' class="wide"' : '' %>>
+  <a class="frame<%= shot.phone ? ' phone' : '' %>" href="/img/shots/<%= shot.file %>">
+    <span class="frame-bar"><i></i><%= shot.url || '' %></span>
+    <img src="/img/shots/<%= shot.file %>" alt="<%= shot.caption %>" loading="lazy" width="<%= shot.w || 1440 %>" height="<%= shot.h || 900 %>">
+  </a>
+  <figcaption><%= shot.caption %></figcaption>
+</figure>

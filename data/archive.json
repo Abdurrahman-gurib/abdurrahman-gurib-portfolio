@@ -1,0 +1,958 @@
+{
+  "intro": "Every repository behind the work on this site, public and private. Private ones belong to a business or contain its data, so they are listed by name only; I can open them on a call.",
+  "footnote": "Left out on purpose: empty repositories, backups, personal projects, and client test suites that are not mine to publish.",
+  "groups": [
+    {
+      "key": "client",
+      "label": "Freelance builds"
+    },
+    {
+      "key": "valle",
+      "label": "Vallé Advenature Park",
+      "note": "All private."
+    },
+    {
+      "key": "demo",
+      "label": "Security and compliance"
+    },
+    {
+      "key": "ai",
+      "label": "AI, data and 3D"
+    },
+    {
+      "key": "earlier",
+      "label": "Hackathons and earlier work"
+    },
+    {
+      "key": "practice",
+      "label": "Training, labs and practice",
+      "note": "Kept because they show how the skills were built."
+    },
+    {
+      "key": "contrib",
+      "label": "Organisations and team repositories",
+      "note": "Owned by an organisation or a teammate."
+    }
+  ],
+  "repos": [
+    {
+      "name": "fayyaz-autos-api",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "client",
+      "about": "Showroom website with 190 cars, finance calculator, nine kinds of customer request and a back office for staff.",
+      "case": "fayyaz-autos"
+    },
+    {
+      "name": "fayyaz-autos-web",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "client",
+      "about": "Showroom website with 190 cars, finance calculator, nine kinds of customer request and a back office for staff.",
+      "case": "fayyaz-autos"
+    },
+    {
+      "name": "Bello-Backend-API",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "client",
+      "about": "Website with the real menu board, takeaway ordering, table booking and a back office with a till for the counter.",
+      "case": "bello-grill-burgers"
+    },
+    {
+      "name": "Bello-Frontend-UI",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "client",
+      "about": "Website with the real menu board, takeaway ordering, table booking and a back office with a till for the counter.",
+      "case": "bello-grill-burgers"
+    },
+    {
+      "name": "Volcan-Backend-API",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "client",
+      "about": "Guest website in eight languages, reservations with QR passes, table ordering and a staff dashboard that closes the till every night.",
+      "case": "volcan-restaurant"
+    },
+    {
+      "name": "Volcan-Frontend-UI",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "client",
+      "about": "Guest website in eight languages, reservations with QR passes, table ordering and a staff dashboard that closes the till every night.",
+      "case": "volcan-restaurant"
+    },
+    {
+      "name": "Prototype-UI-SouthGateTravel",
+      "public": false,
+      "language": "JavaScript",
+      "updated": "2026-09",
+      "group": "client",
+      "about": "Working prototype in English, French and Creole: packages, a three-step booking flow and an assistant that drafts quotations for staff.",
+      "case": "south-gate-travel"
+    },
+    {
+      "name": "valle-iot-photo-workspace",
+      "public": false,
+      "language": "Python",
+      "updated": "2026-12",
+      "group": "valle",
+      "about": "A box at each photo spot reads the card and uploads over 4G, so photographers stop walking back to the office.",
+      "case": "valle-iot-photo-upload"
+    },
+    {
+      "name": "Valle-RnD-Connect-Frontend-UI",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-12",
+      "group": "valle",
+      "about": "Imports the schedule, draws a live Gantt and S-curve, checks schedule health and runs the site registers: RFIs, submittals, inspections.",
+      "case": "valle-project-controls"
+    },
+    {
+      "name": "valle-iot-photo-frontend",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-12",
+      "group": "valle",
+      "about": "A box at each photo spot reads the card and uploads over 4G, so photographers stop walking back to the office.",
+      "case": "valle-iot-photo-upload"
+    },
+    {
+      "name": "valle-iot-photo-backend",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-12",
+      "group": "valle",
+      "about": "A box at each photo spot reads the card and uploads over 4G, so photographers stop walking back to the office.",
+      "case": "valle-iot-photo-upload"
+    },
+    {
+      "name": "Valle-RnD-Connect-Backend-API",
+      "public": false,
+      "language": "JavaScript",
+      "updated": "2026-12",
+      "group": "valle",
+      "about": "Imports the schedule, draws a live Gantt and S-curve, checks schedule health and runs the site registers: RFIs, submittals, inspections.",
+      "case": "valle-project-controls"
+    },
+    {
+      "name": "Valle-Sales-Planner-Backend-API",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-12",
+      "group": "valle",
+      "about": "Built once for marketing and again for sales: calendar, boards per person, workload, campaign timelines and scheduled PDF reports.",
+      "case": "valle-team-planner"
+    },
+    {
+      "name": "Valle-Sales-Planner-Frontend-UI",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-12",
+      "group": "valle",
+      "about": "Built once for marketing and again for sales: calendar, boards per person, workload, campaign timelines and scheduled PDF reports.",
+      "case": "valle-team-planner"
+    },
+    {
+      "name": "Valle-Transport-Planner-Backend-API",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-12",
+      "group": "valle",
+      "about": "Public request form with a private tracking link, and a dispatch desk with calendar, fleet, approvals and audit log.",
+      "case": "valle-transport-planner"
+    },
+    {
+      "name": "Valle-Transport-Planner-Frontend-UI",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-12",
+      "group": "valle",
+      "about": "Public request form with a private tracking link, and a dispatch desk with calendar, fleet, approvals and audit log.",
+      "case": "valle-transport-planner"
+    },
+    {
+      "name": "Valle-Garage",
+      "public": false,
+      "language": "JavaScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Vehicle intake, mechanic assessments, parts issuing, wheels, fuel stock, vehicle out and in, inspection checklists and reports.",
+      "case": "valle-garage"
+    },
+    {
+      "name": "Valle-Garage-Frontend-UI",
+      "public": false,
+      "language": "JavaScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Vehicle intake, mechanic assessments, parts issuing, wheels, fuel stock, vehicle out and in, inspection checklists and reports.",
+      "case": "valle-garage"
+    },
+    {
+      "name": "Valle-Garage-Backend",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Vehicle intake, mechanic assessments, parts issuing, wheels, fuel stock, vehicle out and in, inspection checklists and reports.",
+      "case": "valle-garage"
+    },
+    {
+      "name": "Valle-Whatsapp-Concierge-Bot",
+      "public": false,
+      "language": "JavaScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "A QR scan opens WhatsApp; guests get answers by text or voice note, and the bot steps aside the moment a colleague replies.",
+      "case": "valle-whatsapp-concierge"
+    },
+    {
+      "name": "WTM-London-Backend",
+      "public": false,
+      "language": "JavaScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "A QR scan opens WhatsApp; guests get answers by text or voice note, and the bot steps aside the moment a colleague replies.",
+      "case": "valle-whatsapp-concierge"
+    },
+    {
+      "name": "WTM-London-Frontend",
+      "public": false,
+      "language": "JavaScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "A QR scan opens WhatsApp; guests get answers by text or voice note, and the bot steps aside the moment a colleague replies.",
+      "case": "valle-whatsapp-concierge"
+    },
+    {
+      "name": "valle-banana-backend",
+      "public": false,
+      "language": "JavaScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Farm website with ordering, order tracking by code and phone, and a staff page for orders, varieties and prices.",
+      "case": "valle-banana-plantation"
+    },
+    {
+      "name": "valle-banana-frontend",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Farm website with ordering, order tracking by code and phone, and a staff page for orders, varieties and prices.",
+      "case": "valle-banana-plantation"
+    },
+    {
+      "name": "Front-Office-QR-Whatsapp-Frontend-UI",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Sales register the guest, the cashier takes payment, the pass arrives on WhatsApp, and the front office scans it weeks later, even offline.",
+      "case": "valle-expo-qr"
+    },
+    {
+      "name": "Valle-Company-Profile-Frontend-UI",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "A scroll-driven ride through the park drawn in particles with three.js, followed by 17 profile sections and an enquiry form.",
+      "case": "valle-company-profile"
+    },
+    {
+      "name": "Valle-Ecosystem-Map",
+      "public": false,
+      "language": "JavaScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "An interactive map of 15 in-house systems that also produces an A3 poster and a management slide deck from the same data.",
+      "case": "valle-ecosystem-map"
+    },
+    {
+      "name": "Valle-Garage-API-Backend",
+      "public": false,
+      "language": "PLpgSQL",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Vehicle intake, mechanic assessments, parts issuing, wheels, fuel stock, vehicle out and in, inspection checklists and reports.",
+      "case": "valle-garage"
+    },
+    {
+      "name": "Valle-Garage-UI-Frontend",
+      "public": false,
+      "language": "JavaScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Vehicle intake, mechanic assessments, parts issuing, wheels, fuel stock, vehicle out and in, inspection checklists and reports.",
+      "case": "valle-garage"
+    },
+    {
+      "name": "Marketing-Connect-Vouchers-Frontend-UI",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "A media partner enters the day's winner, the voucher arrives on WhatsApp and email, and the cashier redeems it once.",
+      "case": "valle-qr-vouchers"
+    },
+    {
+      "name": "Valle-FnB-Connect-Frontend-UI",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Browser till, shifts and Z reports, outlet requisitions to a main store, recipes that consume stock, and food cost reports.",
+      "case": "valle-fnb-connect"
+    },
+    {
+      "name": "Valle-Company-Profile-Backend-API",
+      "public": false,
+      "language": "JavaScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "A scroll-driven ride through the park drawn in particles with three.js, followed by 17 profile sections and an enquiry form.",
+      "case": "valle-company-profile"
+    },
+    {
+      "name": "valle-academy-induction",
+      "public": false,
+      "language": "JavaScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Missions in order, quizzes, a numbered certificate, sign-off by the head of department and clearance by HR.",
+      "case": "valle-basecamp"
+    },
+    {
+      "name": "Marketing-Connect-Vouchers-Backend-API",
+      "public": false,
+      "language": "JavaScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "A media partner enters the day's winner, the voucher arrives on WhatsApp and email, and the cashier redeems it once.",
+      "case": "valle-qr-vouchers"
+    },
+    {
+      "name": "Front-Office-QR-Whatsapp-Backend-API",
+      "public": false,
+      "language": "JavaScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Sales register the guest, the cashier takes payment, the pass arrives on WhatsApp, and the front office scans it weeks later, even offline.",
+      "case": "valle-expo-qr"
+    },
+    {
+      "name": "Royos-Marketing-Planner-Backend-API",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Built once for marketing and again for sales: calendar, boards per person, workload, campaign timelines and scheduled PDF reports.",
+      "case": "valle-team-planner"
+    },
+    {
+      "name": "Royos-Marketing-Planner-Frontend-UI",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Built once for marketing and again for sales: calendar, boards per person, workload, campaign timelines and scheduled PDF reports.",
+      "case": "valle-team-planner"
+    },
+    {
+      "name": "valle-face-recognition-backend",
+      "public": false,
+      "language": "Python",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Face detection and matching over each day's activity photos, with a training pipeline and calibrated thresholds.",
+      "case": "valle-photo-finder"
+    },
+    {
+      "name": "valle-face-recognition-frontend",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Face detection and matching over each day's activity photos, with a training pipeline and calibrated thresholds.",
+      "case": "valle-photo-finder"
+    },
+    {
+      "name": "Valle-Connect-Backend",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "The staff platform: IT service desk, HR forms, health and safety incidents, board room booking and a company wall.",
+      "case": "valle-connect"
+    },
+    {
+      "name": "Valle-Connect-Frontend",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "The staff platform: IT service desk, HR forms, health and safety incidents, board room booking and a company wall.",
+      "case": "valle-connect"
+    },
+    {
+      "name": "Valle-Credit-Desk-Frontend-UI",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Replaced a shared spreadsheet with credit entries, day locking, monthly statements per operator and a commission workflow.",
+      "case": "valle-finance-connect"
+    },
+    {
+      "name": "Valle-Wave-Frontend-UI",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Public site and step by step booking with QR boarding passes, plus back office, skipper view and a tour operator portal.",
+      "case": "valle-wave"
+    },
+    {
+      "name": "Valle-Credit-Desk-Backend-API",
+      "public": false,
+      "language": "JavaScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Replaced a shared spreadsheet with credit entries, day locking, monthly statements per operator and a commission workflow.",
+      "case": "valle-finance-connect"
+    },
+    {
+      "name": "valle-web-workspace",
+      "public": false,
+      "language": "PowerShell",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Twenty-one experiences, resident and visitor pricing, a day planner, QR gate passes, digital waivers and eight languages.",
+      "case": "valle-park-website"
+    },
+    {
+      "name": "Valle-FnB-Connect-Backend-API",
+      "public": false,
+      "language": "JavaScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Browser till, shifts and Z reports, outlet requisitions to a main store, recipes that consume stock, and food cost reports.",
+      "case": "valle-fnb-connect"
+    },
+    {
+      "name": "valle-web-frontend",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Twenty-one experiences, resident and visitor pricing, a day planner, QR gate passes, digital waivers and eight languages.",
+      "case": "valle-park-website"
+    },
+    {
+      "name": "valle-web-backend",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Twenty-one experiences, resident and visitor pricing, a day planner, QR gate passes, digital waivers and eight languages.",
+      "case": "valle-park-website"
+    },
+    {
+      "name": "Valle-Wave-Backend-API",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Public site and step by step booking with QR boarding passes, plus back office, skipper view and a tour operator portal.",
+      "case": "valle-wave"
+    },
+    {
+      "name": "Valle-Park-Management-Backend-API",
+      "public": false,
+      "language": "JavaScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Booking, digital waivers, QR check-in, RFID bracelets, cashier, dispatch to activity zones and a live command centre.",
+      "case": "valle-park-management"
+    },
+    {
+      "name": "Valle-Park-Management-Frontend-UI",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "valle",
+      "about": "Booking, digital waivers, QR check-in, RFID bracelets, cashier, dispatch to activity zones and a live command centre.",
+      "case": "valle-park-management"
+    },
+    {
+      "name": "evidenceledger-frontend",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "demo",
+      "about": "Evidence register with SHA-256 integrity checks, malware scanning before release and custody transfers the recipient must accept.",
+      "case": "evidenceledger"
+    },
+    {
+      "name": "risklens-frontend",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "demo",
+      "about": "Rules and an anomaly model rank transactions for review; people record every decision and a second person authorises referrals.",
+      "case": "risklens"
+    },
+    {
+      "name": "casedesk-frontend",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "demo",
+      "about": "Case intake to closure with need-to-know access decided on the server, supervised closure and an append-only audit trail.",
+      "case": "casedesk"
+    },
+    {
+      "name": "evidenceledger-backend",
+      "public": false,
+      "language": "C#",
+      "updated": "2026-11",
+      "group": "demo",
+      "about": "Evidence register with SHA-256 integrity checks, malware scanning before release and custody transfers the recipient must accept.",
+      "case": "evidenceledger"
+    },
+    {
+      "name": "risklens-backend",
+      "public": false,
+      "language": "C#",
+      "updated": "2026-11",
+      "group": "demo",
+      "about": "Rules and an anomaly model rank transactions for review; people record every decision and a second person authorises referrals.",
+      "case": "risklens"
+    },
+    {
+      "name": "casedesk-backend",
+      "public": false,
+      "language": "C#",
+      "updated": "2026-11",
+      "group": "demo",
+      "about": "Case intake to closure with need-to-know access decided on the server, supervised closure and an append-only audit trail.",
+      "case": "casedesk"
+    },
+    {
+      "name": "CyberGuard-AI-Frontend-UI",
+      "public": true,
+      "language": "TypeScript",
+      "updated": "2026-09",
+      "group": "demo",
+      "about": "One model drafts the analysis, a second critiques it claim by claim, and scoring and approval stay with rules and people.",
+      "case": "cyberguard-ai"
+    },
+    {
+      "name": "CyberGuard-AI-Backend-API",
+      "public": true,
+      "language": "TypeScript",
+      "updated": "2026-09",
+      "group": "demo",
+      "about": "One model drafts the analysis, a second critiques it claim by claim, and scoring and approval stay with rules and people.",
+      "case": "cyberguard-ai"
+    },
+    {
+      "name": "Backend-Web-Vulnerability-Scanner",
+      "public": true,
+      "language": "Python",
+      "updated": "2026-08",
+      "group": "demo",
+      "about": "Five modules behind one API: passive scanner, crawler, fuzzer, static file analyzer and reports with a 0 to 100 score.",
+      "case": "web-vulnerability-scanner"
+    },
+    {
+      "name": "Frontend-Web-Vulnerability-Scanner",
+      "public": true,
+      "language": "JavaScript",
+      "updated": "2026-08",
+      "group": "demo",
+      "about": "Five modules behind one API: passive scanner, crawler, fuzzer, static file analyzer and reports with a 0 to 100 score.",
+      "case": "web-vulnerability-scanner"
+    },
+    {
+      "name": "purchase-intention-ml-study",
+      "public": true,
+      "language": "Jupyter Notebook",
+      "updated": "2026-12",
+      "group": "ai",
+      "about": "Logistic regression, random forest and a neural network on 12,330 shopping sessions, with a web app that explains the study and scores a session.",
+      "case": "purchase-intention-study"
+    },
+    {
+      "name": "SepsisTrust",
+      "public": false,
+      "language": "Jupyter Notebook",
+      "updated": "2026-12",
+      "group": "ai",
+      "about": "Early sepsis prediction on 40,000 patient records, measuring what missing data does to reliability and whether abstaining reduces errors.",
+      "case": "sepsistrust"
+    },
+    {
+      "name": "ai-principles-test-warrior",
+      "public": true,
+      "language": "CSS",
+      "updated": "2026-11",
+      "group": "ai",
+      "about": "Theory, more than 1,200 multiple choice questions with instant feedback, timed mock tests and step by step calculators.",
+      "case": "msc-learning-labs"
+    },
+    {
+      "name": "sis6116-learning-lab",
+      "public": true,
+      "language": "HTML",
+      "updated": "2026-11",
+      "group": "ai",
+      "about": "Theory, more than 1,200 multiple choice questions with instant feedback, timed mock tests and step by step calculators.",
+      "case": "msc-learning-labs"
+    },
+    {
+      "name": "sis6118-learning-lab",
+      "public": true,
+      "language": "CSS",
+      "updated": "2026-11",
+      "group": "ai",
+      "about": "Theory, more than 1,200 multiple choice questions with instant feedback, timed mock tests and step by step calculators.",
+      "case": "msc-learning-labs"
+    },
+    {
+      "name": "sis6117-learning-lab",
+      "public": true,
+      "language": "CSS",
+      "updated": "2026-11",
+      "group": "ai",
+      "about": "Theory, more than 1,200 multiple choice questions with instant feedback, timed mock tests and step by step calculators.",
+      "case": "msc-learning-labs"
+    },
+    {
+      "name": "dilowatch-backend",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "ai",
+      "about": "An AI-assisted case flow for a municipality: structured intake, reasoning about who is responsible, a work order filed by a bot, and a full audit trail.",
+      "case": "dilowatch"
+    },
+    {
+      "name": "dilowatch-frontend",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2026-11",
+      "group": "ai",
+      "about": "An AI-assisted case flow for a municipality: structured intake, reasoning about who is responsible, a work order filed by a bot, and a full audit trail.",
+      "case": "dilowatch"
+    },
+    {
+      "name": "AI-Travel-Planner",
+      "public": true,
+      "language": "HTML",
+      "updated": "2026-04",
+      "group": "ai",
+      "about": "Java and Spring Boot application that generates and stores a day by day itinerary with a budget breakdown.",
+      "case": "ai-travel-planner"
+    },
+    {
+      "name": "Moushaifah-Bank---Java-Web-Banking-Application",
+      "public": true,
+      "language": "Java",
+      "updated": "2026-05",
+      "group": "earlier",
+      "about": "Register, log in, reset a password and view balance and transactions, built with Servlets, JSP and Hibernate.",
+      "case": "java-web-banking-demo"
+    },
+    {
+      "name": "Quraan-in-Creole-Full-Translation",
+      "public": true,
+      "language": "HTML",
+      "updated": "2026-04",
+      "group": "earlier",
+      "about": "A personal project begun on 1 January 2025: the Creole translation set beside the Arabic, verse by verse.",
+      "case": "quraan-in-creole"
+    },
+    {
+      "name": "Student-Information-System",
+      "public": true,
+      "language": "C#",
+      "updated": "2026-04",
+      "group": "earlier",
+      "about": "Desktop application for students, courses, enrolments, grades and documents, with student and admin dashboards.",
+      "case": "student-information-system"
+    },
+    {
+      "name": "Secure-Access-Control",
+      "public": true,
+      "language": "PHP",
+      "updated": "2025-09",
+      "group": "earlier",
+      "about": "Diploma capstone: an e-voting web application with a security test suite run against the deployed site.",
+      "case": "muvote-e-voting"
+    },
+    {
+      "name": "MCB-Backend-Assignment",
+      "public": true,
+      "language": "C#",
+      "updated": "2025-02",
+      "group": "earlier",
+      "about": "Normalised a legacy order table, migrated the data with stored procedures, then built an API and Angular front end on top.",
+      "case": "supplier-order-invoice-system"
+    },
+    {
+      "name": "MCB-Assignment-2025",
+      "public": true,
+      "language": "C#",
+      "updated": "2025-02",
+      "group": "earlier",
+      "about": "Normalised a legacy order table, migrated the data with stored procedures, then built an API and Angular front end on top.",
+      "case": "supplier-order-invoice-system"
+    },
+    {
+      "name": "AI-Edu-Spark",
+      "public": false,
+      "language": "Dart",
+      "updated": "2024-07",
+      "group": "earlier",
+      "about": "Flutter app with school subjects, life skills, a chatbot, a maths solver that reads a photo and a quiz generator.",
+      "case": "ai-edu-spark"
+    },
+    {
+      "name": "SD-Worx-Hackathon-2024-AI-Dev-X-Team",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2024-04",
+      "group": "earlier",
+      "about": "Angular interface for an internal hackathon concept: AI help for developers working on large codebases.",
+      "case": null
+    },
+    {
+      "name": "Fintech-Youth-Summit-2023-",
+      "public": true,
+      "language": "HTML",
+      "updated": "2023-11",
+      "group": "earlier",
+      "about": "Public site for a two-day student fintech event: themes, speakers, schedule, downloads and registration, updated daily during the event.",
+      "case": "fintech-youth-summit"
+    },
+    {
+      "name": "Google-Solution-Challenge-2023",
+      "public": true,
+      "language": "Dart",
+      "updated": "2023-09",
+      "group": "earlier",
+      "about": "Flutter app that searches the public USGS earthquake feed by date range and magnitude.",
+      "case": "earthquake-alert-app"
+    },
+    {
+      "name": "Yemen-PFM-Hackathon-2023",
+      "public": false,
+      "language": "Dart",
+      "updated": "2023-09",
+      "group": "earlier",
+      "about": "Solution design and app prototype: field staff fill forms on a phone, data is encrypted and travels by SMS to the ministry.",
+      "case": "yemen-pfm-hackathon"
+    },
+    {
+      "name": "Transport-Reservation-System",
+      "public": true,
+      "language": "CSS",
+      "updated": "2023-09",
+      "group": "earlier",
+      "about": "A passenger books a pickup and gets a reference; an admin sees what is due in the next two hours and assigns a taxi.",
+      "case": "taxi-booking-innoved"
+    },
+    {
+      "name": "UNESCO-India-Africa-Hackathon-2022",
+      "public": false,
+      "language": "Python",
+      "updated": "2022-12",
+      "group": "earlier",
+      "about": "A photo of soil returns its type, estimated organic matter, predicted pH, likely deficiencies and suitable crops.",
+      "case": "agrosmart"
+    },
+    {
+      "name": "Smart-Garbage-Segregator",
+      "public": true,
+      "language": "",
+      "updated": "2022-04",
+      "group": "earlier",
+      "about": "An IoT bin concept that separates plastic from metal cans and reports fill level and weight to a dashboard, with sensor code notes for an IR sensor, load cell and servo motor.",
+      "case": null
+    },
+    {
+      "name": "The-Coding-Alchemist",
+      "public": true,
+      "language": "",
+      "updated": "2022-03",
+      "group": "earlier",
+      "about": "A PHP and MySQL web platform under the theme Good Health and Well-being, built after the COVID-19 lockdowns in Mauritius: workout videos, diet plans based on BMI, symptom checking, doctor booking and a donation section, ",
+      "case": null
+    },
+    {
+      "name": "Abdurrahman-Portfolio-Backend-API",
+      "public": true,
+      "language": "TypeScript",
+      "updated": "2026-09",
+      "group": "practice",
+      "about": "Enquiries API for the earlier portfolio.",
+      "case": null
+    },
+    {
+      "name": "Abdurrahman-Portfolio-Frontend-UI",
+      "public": true,
+      "language": "TypeScript",
+      "updated": "2026-09",
+      "group": "practice",
+      "about": "An earlier version of this portfolio.",
+      "case": null
+    },
+    {
+      "name": "LLM-Projects",
+      "public": true,
+      "language": "Python",
+      "updated": "2026-04",
+      "group": "practice",
+      "about": "Short scripts running pre-trained language models locally with Hugging Face Transformers.",
+      "case": null
+    },
+    {
+      "name": "React-JS---Recipe-Sharing-Platform",
+      "public": true,
+      "language": "JavaScript",
+      "updated": "2024-11",
+      "group": "practice",
+      "about": "A React practice app with a recipe list, recipe details, add and edit recipe pages and favourites.",
+      "case": null
+    },
+    {
+      "name": "Redux-To-Do-List-Project-in-React",
+      "public": true,
+      "language": "JavaScript",
+      "updated": "2024-11",
+      "group": "practice",
+      "about": "A small to-do list that demonstrates Redux actions, reducers and store with React.",
+      "case": null
+    },
+    {
+      "name": "Uom-Secure-Library-Management-System-2024",
+      "public": true,
+      "language": "Java",
+      "updated": "2024-09",
+      "group": "practice",
+      "about": "University of Mauritius Data Security assignment: a Java console program that records students, books and loans in CSV files with AES encryption of names, SHA-256 file checksums, file permission settings, input validatio",
+      "case": null
+    },
+    {
+      "name": "Gurib-Data-Security-Labs",
+      "public": true,
+      "language": "Java",
+      "updated": "2024-09",
+      "group": "practice",
+      "about": "Java lab exercises from the BSc (Hons) Cybersecurity programme: letter frequency analysis, file analysis, letter hash analysis, a Caesar cipher and RSA encryption.",
+      "case": null
+    },
+    {
+      "name": "Python-Login-page-with-Django-and-Flask",
+      "public": true,
+      "language": "Python",
+      "updated": "2024-02",
+      "group": "practice",
+      "about": "A minimal Django project with a login form, a success page and a SQLite database.",
+      "case": null
+    },
+    {
+      "name": "Snake-Game",
+      "public": true,
+      "language": "C#",
+      "updated": "2023-11",
+      "group": "practice",
+      "about": "The classic Snake game as a C# console program with arrow key control, growth on eating food, collision detection and scoring.",
+      "case": null
+    },
+    {
+      "name": "CI-CD-Azure-DevOps-Training",
+      "public": true,
+      "language": "C#",
+      "updated": "2023-11",
+      "group": "practice",
+      "about": "Step-by-step notes for creating an Azure resource group and App Service and wiring an Azure DevOps release pipeline for a .NET 8 web app, with small C# practice projects.",
+      "case": null
+    },
+    {
+      "name": "Backend-ASP-.NET-and-C-Training",
+      "public": true,
+      "language": "C#",
+      "updated": "2023-11",
+      "group": "practice",
+      "about": "Structured notes and practice from a .NET training track: C# basics, SQL (PostgreSQL and SQL Server sample databases), MVC, DevOps, web services, Angular and microservices, plus a small HelloWorld console project.",
+      "case": null
+    },
+    {
+      "name": "Tic-Tac-Toe-OX-Game-",
+      "public": true,
+      "language": "C#",
+      "updated": "2023-10",
+      "group": "practice",
+      "about": "A two-player command-line Tic-Tac-Toe game in C# with win and draw detection.",
+      "case": null
+    },
+    {
+      "name": "Reactjs-Frontend-Webpage",
+      "public": true,
+      "language": "JavaScript",
+      "updated": "2023-09",
+      "group": "practice",
+      "about": "A Create React App project with routed Home, About and Contact pages.",
+      "case": null
+    },
+    {
+      "name": "yemen_pfm_hackathon",
+      "owner": "ChawerKamanga",
+      "public": false,
+      "language": "Dart",
+      "updated": "2024-07",
+      "group": "contrib",
+      "about": "Team repository for the Yemen public financial management hackathon.",
+      "case": "yemen-pfm-hackathon"
+    },
+    {
+      "name": "Abdurrahman-Typescript-Sandbox",
+      "owner": "it-grad-sd-worx-2023",
+      "public": false,
+      "language": "TypeScript",
+      "updated": "2023-11",
+      "group": "contrib",
+      "about": "Front end training work during the SD Worx graduate programme."
+    },
+    {
+      "name": "GuineaBissauMoF_Frontend",
+      "owner": "PFM-Coders",
+      "public": false,
+      "language": "JavaScript",
+      "updated": "2023-09",
+      "group": "contrib",
+      "about": "Front end for the same public finance work."
+    },
+    {
+      "name": "GuineaBissauMoF_Web",
+      "owner": "PFM-Coders",
+      "public": false,
+      "language": "JavaScript",
+      "updated": "2023-09",
+      "group": "contrib",
+      "about": "Web application from the public finance work for the Ministry of Finance of Guinea-Bissau."
+    }
+  ]
+}

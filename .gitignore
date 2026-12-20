@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+# the original CV file; the site serves the copy in public/files
+/Abdurrahman Gurib CV*.pdf

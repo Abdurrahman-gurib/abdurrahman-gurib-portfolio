@@ -1,0 +1,30 @@
+<%- include('partials/head') %>
+<section class="page-top">
+  <div class="wrap">
+    <h1>The work register</h1>
+    <p>Every project I can stand behind, entered like a ledger. Open any entry for the brief, what I built, the flow and who it suits.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="filters">
+      <b>type of work</b>
+      <a href="/work<%= active.sector ? '?sector=' + encodeURIComponent(active.sector) : '' %>" aria-current="<%= !active.category %>">All</a>
+      <% categories.forEach(function (c) { %>
+        <a href="/work?type=<%= c.key %><%= active.sector ? '&sector=' + encodeURIComponent(active.sector) : '' %>" aria-current="<%= active.category === c.key %>"><%= c.label %></a>
+      <% }) %>
+    </div>
+    <div class="filters">
+      <b>line of business</b>
+      <a href="/work<%= active.category ? '?type=' + active.category : '' %>" aria-current="<%= !active.sector %>">Any</a>
+      <% sectors.forEach(function (s) { %>
+        <a href="/work?<%= active.category ? 'type=' + active.category + '&' : '' %>sector=<%= encodeURIComponent(s) %>" aria-current="<%= active.sector === s %>"><%= s %></a>
+      <% }) %>
+    </div>
+    <p class="mono soft">Showing <%= count %> of <%= total %> entries</p>
+    <% if (!count) { %><p>No entries match both filters. <a href="/work">Show everything</a>.</p><% } %>
+    <%- include('partials/register', { groups: groups }) %>
+  </div>
+</section>
+<section class="band"><div class="wrap"><p class="soft">Looking for a specific repository? The <a href="/archive">archive</a> lists all of them, including training and coursework.</p></div></section>
+<%- include('partials/foot') %>

@@ -1,0 +1,156 @@
+{
+  "name": "Abdurrahman Noor-Ul-Haqq Gurib",
+  "shortName": "Abdurrahman Gurib",
+  "tagline": "software engineer, Mauritius",
+  "role": "Lead Software Engineer",
+  "location": "Surinam, Savanne, Mauritius",
+  "email": "abdurrahmangurib@gmail.com",
+  "phone": "+230 5908 6131",
+  "whatsappUrl": "https://wa.me/23059086131",
+  "github": "https://github.com/Abdurrahman-gurib",
+  "githubLogin": "Abdurrahman-gurib",
+  "repoUrl": "https://github.com/Abdurrahman-gurib/abdurrahman-gurib-portfolio",
+  "hours": "Mauritius time, GMT+4",
+  "languagesShort": "English, French, Creole, Arabic",
+  "metaDescription": "Abdurrahman Noor-Ul-Haqq Gurib builds booking systems, tills, stock and payment software for businesses in Mauritius and abroad. Every project explained: what was built, how it flows and who it suits.",
+  "vcard": { "family": "Gurib", "given": "Abdurrahman Noor-Ul-Haqq", "locality": "Surinam, Savanne", "country": "Mauritius" },
+
+  "lede": "I am Abdurrahman, a software engineer from Surinam in the south of Mauritius. For more than seven years I have built booking systems, tills, stock rooms, payment flows and the reports behind them, from a grill in my own village to a bank regulated by the Bank of Mauritius.",
+  "ledeSecond": "This site is my work register. Each entry says what the business needed, what I built, how it flows from one screen to the next, and which kinds of business it would suit. Where a system is live, you can open it yourself.",
+
+  "process": [
+    { "title": "A conversation about your business", "text": "You tell me how things run today and where the time and money leak. I ask about the people who will use the system before I say anything about technology." },
+    { "title": "Scope on paper", "text": "You get a written proposal in plain language: what is included, what is not, and what it costs. Nothing starts until you are happy with it." },
+    { "title": "Something real to try, early", "text": "I build on a private link you can open on your own phone. You react to a working system with your menu, your stock or your prices in it, and I adjust." },
+    { "title": "Launch with your staff", "text": "I walk the people who will use it through their own screens, stay close during the first days of real use and write down how everything works." }
+  ],
+  "afterLaunch": [
+    { "title": "Backups that are tested", "text": "On the systems I host, the database is backed up every night and I check that a backup can actually be restored, not only that a file exists." },
+    { "title": "Checks before every change", "text": "Automated tests run before a release goes out, and each release is tagged so it can be rolled back if something is wrong." },
+    { "title": "You stay in control of the content", "text": "Menus, prices, photos, stock and staff accounts are edited from a back office by your own team. You do not need me for daily changes." },
+    { "title": "Your data and your code", "text": "Reports export to CSV or Excel at any time. The source lives in a private repository that can be handed over to you." }
+  ],
+
+  "sectors": [
+    { "key": "Restaurants and food" },
+    { "key": "Tourism and attractions" },
+    { "key": "Shops, stock and sales" },
+    { "key": "Vehicles and transport" },
+    { "key": "Finance and banking" },
+    { "key": "Public sector and compliance" },
+    { "key": "Health" },
+    { "key": "Education and training" },
+    { "key": "Marketing and events" },
+    { "key": "Farming and environment" }
+  ],
+  "needs": [
+    "A new website",
+    "Online booking or ordering",
+    "A till, stock or back office system",
+    "An internal system for my team",
+    "WhatsApp or AI automation",
+    "Someone to take over or fix an existing system",
+    "A security review",
+    "Not sure yet"
+  ],
+
+  "aboutHeading": "Seven years, from ministries of finance to a village grill",
+  "aboutIntro": "I started as a freelancer in 2016, built public finance systems with the International Monetary Fund for three ministries of finance, worked on payroll and core banking, and now lead software at Vallé Advenature Park. I hold a BSc in Cyber Security and I am reading for an MSc in Artificial Intelligence at the University of Mauritius.",
+
+  "experience": [
+    {
+      "period": "Jan 2026 to present",
+      "title": "Lead Software Engineer",
+      "org": "Vallé Advenature Park",
+      "points": [
+        "Lead the design and delivery of the park's web and mobile systems, from requirements to release, training and support.",
+        "Built and support Vallé Garage: mechanics, spare parts, wheels, fuel, vehicle entry and exit, with administrator and guest portals.",
+        "Build reservation, point of sale and payment workflows that connect customer transactions to the back office, including payment gateway work with Finance.",
+        "Build AI agents and automations with Python, large language models and n8n, including WhatsApp and QR customer journeys.",
+        "Run the delivery pipeline: Azure DevOps, Docker, CI/CD, PostgreSQL and MySQL administration, backups and recovery.",
+        "Carry out vulnerability assessments and penetration tests of the park's own applications and coordinate the fixes.",
+        "Look after network and identity: FortiGate firewalls, Cisco switches, IP cameras and Microsoft domain services.",
+        "Produce Power BI dashboards and reconciliation reports with Finance and management."
+      ]
+    },
+    {
+      "period": "Mar 2025 to Dec 2025",
+      "title": "Senior Software Engineer",
+      "org": "MCB Group",
+      "points": [
+        "Delivered Temenos T24 R24 core banking and payment changes in a Bank of Mauritius regulated environment, using Java, jBASE, Oracle SQL and JBoss.",
+        "Built and supported MACSS, SWIFT MT102, MT103 and MT202, remittances, funds transfers, direct debits, cheques and ERP interfaces.",
+        "Owned change and run tickets and supported deployments, incidents, audits, disaster recovery and database security."
+      ]
+    },
+    {
+      "period": "Oct 2023 to Feb 2025",
+      "title": "Senior Full-Stack Engineer",
+      "org": "SD Worx Mauritius",
+      "points": [
+        "Delivered UK payroll, HR and banking features with Angular 17, TypeScript, ASP.NET Core, C# and SQL.",
+        "Managed Git and Azure DevOps workflows, CI/CD, testing and releases; led code reviews and knowledge transfer during legacy modernisation."
+      ]
+    },
+    {
+      "period": "Mar 2023 to Sep 2023",
+      "title": "Software Engineer",
+      "org": "RAPP Indian Ocean",
+      "points": [
+        "Worked across development, QA, DevOps and business analysis for global brands including Volkswagen, BMW UK, Mercedes and Nissan.",
+        "Automated functional, regression, performance and security testing with Cypress, Selenium, Postman and Swagger."
+      ]
+    },
+    {
+      "period": "Oct 2022 to Mar 2023",
+      "title": "Application Analyst",
+      "org": "Ceridian Dayforce Mauritius",
+      "points": [
+        "Supported Dayforce Talent Management for UK HR clients, resolving incidents within SLA using VB Classic, SQL and XML."
+      ]
+    },
+    {
+      "period": "Jan 2020 to Sep 2022",
+      "title": "Software Engineer",
+      "org": "International Monetary Fund",
+      "points": [
+        "Led development of public finance and cross-border financial applications for the Ministries of Finance of Guinea-Bissau, Lesotho and Yemen.",
+        "Implemented document authentication and secure financial data transmission using OAuth 2.0, AES-256 and RSA encryption."
+      ]
+    },
+    {
+      "period": "Jan 2016 to Jan 2020",
+      "title": "Software Engineer, web and mobile",
+      "org": "Freelance",
+      "points": [
+        "Built web and mobile applications for a FinTech startup, accounting firms and small businesses, with payments, authentication and real-time dashboards."
+      ]
+    }
+  ],
+  "education": [
+    { "period": "2026 to 2028", "title": "MSc Artificial Intelligence", "org": "University of Mauritius", "note": "In progress." },
+    { "period": "2024 to 2025", "title": "BSc Cyber Security", "org": "University of Mauritius", "note": "Dissertation: Web Vulnerability Scanner." },
+    { "period": "2020 to 2023", "title": "Diploma in IT and Cyber Security", "org": "UNIMY and Polytechnics Mauritius", "note": "GPA 4.0, Best Performer Student Award. Capstone: Blockchain E-Voting Mauritius. Founder of the Google Developer Student Club and the IEEE Club." }
+  ],
+  "recognition": [
+    { "year": "2024", "title": "Bank of Mauritius Cyber Security CTF Hackathon", "note": "Represented the University of Mauritius." },
+    { "year": "2023", "title": "Runner-up team lead, IMF Hackathons in Lesotho and Yemen" },
+    { "year": "2023", "title": "Future Fintech Champion", "note": "Sponsored by MCB." },
+    { "year": "2022", "title": "Runner-up team lead, UNESCO India-Africa Hackathon" }
+  ],
+  "certifications": [
+    "Google Project Management",
+    "Microsoft Azure Developer Associate (AZ-204)",
+    "Microsoft Azure Fundamentals (AZ-900)",
+    "IBM Cybersecurity Analyst",
+    "Veracode Secure Coding Training"
+  ],
+  "capabilities": [
+    { "label": "building", "items": ["React", "Angular", "NestJS", "Node.js", "ASP.NET Core", "Python", "PostgreSQL", "SQL Server", "Oracle SQL", "REST APIs"] },
+    { "label": "shipping", "items": ["Azure", "Azure DevOps", "Docker", "CI/CD", "Git", "OpenShift", "database migration", "backups"] },
+    { "label": "banking", "items": ["Temenos T24 R24", "MACSS", "SWIFT", "funds transfer"] },
+    { "label": "security and quality", "items": ["penetration testing", "secure coding", "access control", "test automation", "code review"] }
+  ],
+  "languages": ["English, full professional", "French, full professional", "Arabic, proficient", "Mauritian Creole, native"],
+  "links": []
+}

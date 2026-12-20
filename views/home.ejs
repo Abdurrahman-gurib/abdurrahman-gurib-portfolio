@@ -1,0 +1,135 @@
+<%- include('partials/head') %>
+
+<section class="opening">
+  <div class="wrap">
+    <div>
+      <h1>I build the software a business <em>runs on.</em></h1>
+      <p class="lede"><%= profile.lede %></p>
+      <p><%= profile.ledeSecond %></p>
+      <div class="acts">
+        <a class="btn" href="/contact">Tell me what you need</a>
+        <a class="btn plain" href="/work">See all <%= total %> projects</a>
+      </div>
+    </div>
+    <aside class="card" aria-label="Contact card">
+      <div class="card-top">
+        <img src="/img/abdurrahman-gurib.jpg" alt="Portrait of <%= profile.name %>" width="84" height="84">
+        <div><strong><%= profile.name %></strong><span><%= profile.role %><br><%= profile.location %></span></div>
+      </div>
+      <dl>
+        <div><dt>email</dt><dd><a href="mailto:<%= profile.email %>"><%= profile.email %></a></dd></div>
+        <div><dt>whatsapp</dt><dd><a href="<%= profile.whatsappUrl %>"><%= profile.phone %></a></dd></div>
+        <div><dt>github</dt><dd><a href="<%= profile.github %>"><%= profile.githubLogin %></a></dd></div>
+        <div><dt>speaks</dt><dd><%= profile.languagesShort %></dd></div>
+      </dl>
+      <div class="card-qr">
+        <img src="/qr.svg" alt="QR code that opens this portfolio" width="112" height="112">
+        <p>Scan to open this portfolio on a phone, or pass it to a colleague.<br><a href="/contact.vcf">Save my contact card</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Selected work</h2>
+        <p>Each one opens a full account: the brief, what I built, the flow screen by screen and the kinds of business it suits.</p>
+      </div>
+      <a class="more" href="/work">Full work register</a>
+    </div>
+    <% featured.forEach(function (p) { var s = (p.shots || [])[0]; %>
+    <article class="pick">
+      <div class="pick-shot">
+        <% if (s) { %>
+          <a class="frame" href="/work/<%= p.slug %>">
+            <span class="frame-bar"><i></i><%= s.url || p.title %></span>
+            <img src="/img/shots/<%= s.file %>" alt="<%= s.caption %>" loading="lazy" width="<%= s.w || 1440 %>" height="<%= s.h || 900 %>">
+          </a>
+        <% } else { %>
+          <div class="noshot"><ol><% (p.flow || []).slice(0, 5).forEach(function (f) { %><li><%= f.title || f.text %></li><% }) %></ol></div>
+        <% } %>
+      </div>
+      <div>
+        <div class="meta"><span><%= p.ref %></span><span><%= p.client %></span><span><%= p.year %></span></div>
+        <h3><a href="/work/<%= p.slug %>"><%= p.title %></a></h3>
+        <p><%= p.summary %></p>
+        <p class="suits"><b>Suits:</b> <%= (p.suitedFor || []).slice(0, 4).map(function (x) { return x.split(':')[0]; }).join(', ') %>.</p>
+        <a href="/work/<%= p.slug %>">Read how it was built</a>
+      </div>
+    </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>What working with me looks like</h2>
+        <p>Most of what I build is still running and still being looked after. That is the point: I would rather keep one business for years than finish ten quick jobs.</p>
+      </div>
+    </div>
+    <div class="cols">
+      <div>
+        <h3 class="sub">From first call to launch</h3>
+        <ol class="steps">
+          <% profile.process.forEach(function (s) { %><li><div><h3><%= s.title %></h3><p><%= s.text %></p></div></li><% }) %>
+        </ol>
+      </div>
+      <div>
+        <h3 class="sub">What stays in place afterwards</h3>
+        <ol class="steps">
+          <% profile.afterLaunch.forEach(function (s) { %><li><div><h3><%= s.title %></h3><p><%= s.text %></p></div></li><% }) %>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Find work close to your business</h2>
+        <p>Pick the line of business nearest to yours to see what I have already built for it.</p>
+      </div>
+    </div>
+    <dl class="sectors">
+      <% profile.sectors.forEach(function (s) {
+           var hits = groups.flatMap(function (g) { return g.items; }).filter(function (p) { return (p.sectors || []).includes(s.key); });
+           if (!hits.length) return; %>
+      <div>
+        <dt><a href="/work?sector=<%= encodeURIComponent(s.key) %>"><%= s.key %></a></dt>
+        <dd><%- hits.slice(0, 5).map(function (p) { return '<a href="/work/' + p.slug + '">' + p.short + '</a>'; }).join(', ') %><%= hits.length > 5 ? ' and ' + (hits.length - 5) + ' more' : '' %></dd>
+      </div>
+      <% }) %>
+    </dl>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>The work register</h2>
+        <p><%= total %> projects written up in full, drawn from <%= archiveCount %> repositories. Entries marked live can be opened and used today.</p>
+      </div>
+      <a class="more" href="/archive">Repository archive</a>
+    </div>
+    <%- include('partials/register', { groups: groups }) %>
+  </div>
+</section>
+
+<section class="ask">
+  <div class="wrap">
+    <div>
+      <h2>Have something that needs building, fixing or taking over?</h2>
+      <p>Write a few lines about your business. I reply personally, usually within a working day.</p>
+    </div>
+    <a class="btn" href="/contact">Start a conversation</a>
+  </div>
+</section>
+
+<%- include('partials/foot') %>
