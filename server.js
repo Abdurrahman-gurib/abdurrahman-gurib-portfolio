@@ -11,6 +11,7 @@ const QRCode = require('qrcode');
 const db = require('./src/db');
 const content = require('./src/content');
 const chat = require('./src/chat');
+const fs = require('fs');
 const multer = require('multer');
 
 const app = express();
@@ -44,6 +45,9 @@ app.use(compression());
 app.use(express.urlencoded({ extended: false, limit: '20kb' }));
 
 const week = 7 * 24 * 3600 * 1000;
+/* A short fingerprint of the stylesheet, script and mark goes into their addresses, so a browser never pairs a new page with old files. */
+const ASSET_V = crypto.createHash('sha1').update(['public/css/site.css', 'public/js/site.js', 'public/img/mark.svg'].map((f) => fs.readFileSync(path.join(__dirname, f))).join('')).digest('hex').slice(0, 10);
+app.use((req, res, next) => { res.locals.v = ASSET_V; next(); });
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: week }));
 app.use('/fonts/archivo', express.static(path.join(__dirname, 'node_modules/@fontsource-variable/archivo/files'), { maxAge: week * 8, immutable: true }));
 app.use('/fonts/instrument-serif', express.static(path.join(__dirname, 'node_modules/@fontsource/instrument-serif/files'), { maxAge: week * 8, immutable: true }));

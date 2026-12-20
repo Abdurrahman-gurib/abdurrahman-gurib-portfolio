@@ -1003,3 +1003,5 @@ body.menu-open .chat-open { display: none; }
 .flow li, .flow li > div, .shot, .frame { min-width: 0; max-width: 100%; }
 .flow li > div { overflow-wrap: anywhere; }
 .frame { display: block; overflow: hidden; }
+.mast-name .mono { width: 40px; height: 40px; }
+.mast-name { gap: 0.8rem; }
