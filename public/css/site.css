@@ -222,7 +222,8 @@ figcaption { font-size: 0.86rem; color: var(--soft); padding-top: 0.45rem; line-
 .shots.numbered figcaption::before { counter-increment: sc; content: counter(sc, decimal-leading-zero); font-family: var(--mono); font-size: 0.74rem; color: var(--red); margin-right: 0.5rem; }
 .shots.phones .frame.phone { max-width: none; margin: 0; }
 .flow .shot.is-phone .frame { max-width: 250px; margin: 0; }
-.shots .wide { grid-column: 1 / -1; }
+.shots .wide, .shots:not(.phones) > figure:only-child { grid-column: 1 / -1; }
+.shots:not(.phones) > figure:last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; }
 
 .aside { position: sticky; top: 1.2rem; font-size: 0.95rem; }
 .aside h2, .about .aside h2 { font-family: var(--mono); font-weight: 400; font-size: 0.74rem; color: var(--faint); border: 0; padding: 0; margin: 0 0 0.4rem; letter-spacing: 0; }
