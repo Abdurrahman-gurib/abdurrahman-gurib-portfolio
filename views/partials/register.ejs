@@ -7,7 +7,7 @@
   <div class="reg-head" aria-hidden="true"><span>Ref</span><span>Project</span><span>Built for</span><span>Year</span><span>Status</span></div>
   <ol class="reg">
   <% g.items.forEach(function (p) { %>
-    <li>
+    <li<%- p.parent ? ' class="sub"' : '' %>>
       <a href="/work/<%= p.slug %>">
         <span class="reg-ref"><%= p.ref %></span>
         <span class="reg-name"><b><%= p.title %></b><span><%= p.oneLine %></span></span>

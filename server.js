@@ -115,6 +115,8 @@ app.get('/work/:slug', track, wrap(async (req, res, next) => {
     description: project.summary,
     p: project,
     cat: content.category(project.category),
+    parent: project.parent ? all.find((x) => x.slug === project.parent) || null : null,
+    modules: (project.modules || []).map((m) => all.find((x) => x.slug === m)).filter(Boolean),
     prev: i > 0 ? all[i - 1] : null,
     next: i >= 0 && i < all.length - 1 ? all[i + 1] : null
   });

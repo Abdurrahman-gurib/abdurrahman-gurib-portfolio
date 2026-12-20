@@ -454,22 +454,22 @@
       {
         "title": "Search the stock",
         "text": "A visitor lands on the home page and searches the stock.",
-        "shot": null
+        "shot": "fayyaz-autos-home.jpg"
       },
       {
         "title": "Open a car page",
         "text": "The visitor filters the car listing and opens a car page with photos and details.",
-        "shot": null
+        "shot": "fayyaz-autos-stock.jpg"
       },
       {
         "title": "Save, calculate or ask",
         "text": "The visitor saves the car, tries the finance calculator, or sends an enquiry, test drive, reserve, finance or trade-in request.",
-        "shot": null
+        "shot": "fayyaz-autos-car-detail.jpg"
       },
       {
         "title": "Request reaches staff",
         "text": "The request is stored and appears in the back office under Customer requests.",
-        "shot": null
+        "shot": "fayyaz-autos-admin-requests.jpg"
       },
       {
         "title": "Follow up and export",
@@ -479,7 +479,7 @@
       {
         "title": "Manage the stock",
         "text": "Staff add or edit cars and manage their photos in the stock editor.",
-        "shot": null
+        "shot": "fayyaz-autos-admin-editor.jpg"
       }
     ],
     "shots": [
@@ -636,27 +636,27 @@
       {
         "title": "Pick a language",
         "text": "The visitor opens the home page, picks a language and searches or browses a category.",
-        "shot": null
+        "shot": "south-gate-travel-home.jpg"
       },
       {
         "title": "Read a package",
         "text": "The visitor opens a package, reads the itinerary and inclusions and picks a departure.",
-        "shot": null
+        "shot": "south-gate-travel-itinerary.jpg"
       },
       {
         "title": "Simulated booking",
         "text": "The visitor enters traveller details, chooses a payment plan and reaches a confirmation screen, all simulated.",
-        "shot": null
+        "shot": "south-gate-travel-booking-payment.jpg"
       },
       {
         "title": "My bookings",
         "text": "The visitor sees the trip and instalment progress under My bookings.",
-        "shot": null
+        "shot": "south-gate-travel-my-bookings.jpg"
       },
       {
         "title": "Staff back office",
         "text": "Staff open the back office to see bookings, departures, clients, payments and reports.",
-        "shot": null
+        "shot": "south-gate-travel-office.jpg"
       },
       {
         "title": "AI quotation",
@@ -813,27 +813,27 @@
       {
         "title": "Online booking",
         "text": "The guest books activities on the public booking page and receives a link to a personal booking page.",
-        "shot": null
+        "shot": "valle-park-management-booking.jpg"
       },
       {
         "title": "Digital waiver",
         "text": "Each guest in the party signs the digital waiver from the link, before arrival or at the desk.",
-        "shot": null
+        "shot": "valle-park-management-waiver.jpg"
       },
       {
         "title": "Check-in and bracelet",
         "text": "At arrival the hostess opens the booking on the check-in screen by QR scan or search and links an RFID bracelet to each guest.",
-        "shot": null
+        "shot": "valle-park-management-check-in.jpg"
       },
       {
         "title": "Payment at the cashier",
         "text": "The cashier takes payment for the balance, and tickets become ready once the guest is in the park and the booking is paid.",
-        "shot": null
+        "shot": "valle-park-management-cashier.jpg"
       },
       {
         "title": "Dispatch to departures",
         "text": "Dispatch assigns each ready ticket to a departure and the zone display shows guests where and when to go.",
-        "shot": null
+        "shot": "valle-park-management-zone-display.jpg"
       },
       {
         "title": "Start and finish by tap",
@@ -848,7 +848,7 @@
       {
         "title": "Command centre",
         "text": "Management follows the day on the command centre and reviews analytics, reports and the day closing.",
-        "shot": null
+        "shot": "valle-park-management-command-centre.jpg"
       }
     ],
     "shots": [
@@ -1198,12 +1198,12 @@
       {
         "title": "Mechanic assessment",
         "text": "The mechanic creates an assessment with the fault and the parts required, and the ticket moves to ready for parts.",
-        "shot": null
+        "shot": "valle-garage-vehicles.jpg"
       },
       {
         "title": "Parts issued",
         "text": "The store keeper opens the ticket, validates the part lines from inventory and issues them, which deducts stock and writes a movement.",
-        "shot": null
+        "shot": "valle-garage-assessment-ticket.jpg"
       },
       {
         "title": "Garage work",
@@ -1213,7 +1213,7 @@
       {
         "title": "Fuel records",
         "text": "The fuel manager records truck refills, fuel entries per vehicle and the daily dipstick reading.",
-        "shot": null
+        "shot": "valle-garage-fuel.jpg"
       },
       {
         "title": "Vehicle out and in",
@@ -1228,7 +1228,7 @@
       {
         "title": "Dashboard and reports",
         "text": "The admin reviews the live dashboard and exports reports for the chosen period.",
-        "shot": null
+        "shot": "valle-garage-dashboard.jpg"
       }
     ],
     "shots": [
@@ -1411,12 +1411,12 @@
       {
         "title": "Sell and issue receipt",
         "text": "The cashier adds products to the cart, takes payment and issues a receipt, and stock is consumed through the recipe.",
-        "shot": null
+        "shot": "valle-fnb-connect-pos.jpg"
       },
       {
         "title": "Raise a requisition",
         "text": "An outlet manager raises a requisition, optionally from the suggested quantities, and submits it.",
-        "shot": null
+        "shot": "valle-fnb-connect-requisition.jpg"
       },
       {
         "title": "Approve, issue, receive",
@@ -1426,17 +1426,17 @@
       {
         "title": "Main store records",
         "text": "The store manager records goods received, wastage and stock counts in the main store.",
-        "shot": null
+        "shot": "valle-fnb-connect-main-store.jpg"
       },
       {
         "title": "Close the day",
         "text": "At the end of the day all shifts are closed and the outlet day is closed, producing the Z report.",
-        "shot": null
+        "shot": "valle-fnb-connect-day-closing.jpg"
       },
       {
         "title": "Verify and review",
         "text": "Finance verifies the closed day, and the F&B manager reviews the dashboard, menu engineering and food cost reports and downloads Excel or PDF.",
-        "shot": null
+        "shot": "valle-fnb-connect-dashboard.jpg"
       }
     ],
     "shots": [
@@ -1599,12 +1599,12 @@
       {
         "title": "Record a credit entry",
         "text": "A cashier selects the operator and client, adds activities and the rate type, and saves the entry, with totals and commission computed on the server.",
-        "shot": null
+        "shot": "valle-finance-connect-credit-entry.jpg"
       },
       {
         "title": "Close the day",
         "text": "Finance reviews the day in the month report and closes it, which locks its entries.",
-        "shot": null
+        "shot": "valle-finance-connect-month-report.jpg"
       },
       {
         "title": "Reconcile with the POS",
@@ -1614,7 +1614,7 @@
       {
         "title": "Monthly statement",
         "text": "Finance opens the operator's monthly statement, ticks billed lines as paid or due, and exports it as PDF or Excel or emails it to the operator.",
-        "shot": null
+        "shot": "valle-finance-connect-statements.jpg"
       },
       {
         "title": "Enter taxi commissions",
@@ -1781,12 +1781,12 @@
       {
         "title": "Register the guest",
         "text": "Sales sign in, open Register, enter the guest, language and packages with persons, and save, and the guest gets a reference to pay at the cashier.",
-        "shot": null
+        "shot": "valle-expo-qr-register.jpg"
       },
       {
         "title": "Take the payment",
         "text": "The cashier sees the entry appear live in Payments, takes the payment, types the invoice number and sends the QR pass.",
-        "shot": null
+        "shot": "valle-expo-qr-cashier.jpg"
       },
       {
         "title": "Pass delivered",
@@ -1796,7 +1796,7 @@
       {
         "title": "Confirm the visit",
         "text": "At least 24 hours before coming, the guest informs the park, and reservations record the date in Visits, check the next 14 days and confirm.",
-        "shot": null
+        "shot": "valle-expo-qr-visit-confirm.jpg"
       },
       {
         "title": "Confirmation and reminder",
@@ -1806,7 +1806,7 @@
       {
         "title": "Scan on arrival",
         "text": "On arrival the front office opens Scan, scans the QR and reads the banner showing the pass is valid and confirmed for today.",
-        "shot": null
+        "shot": "valle-expo-qr-scan.jpg"
       },
       {
         "title": "Check in per activity",
@@ -1816,7 +1816,7 @@
       {
         "title": "Live back office",
         "text": "The back office watches money received, reconciliation and analytics update live and receives the day report at closing.",
-        "shot": null
+        "shot": "valle-expo-qr-analytics.jpg"
       }
     ],
     "shots": [
@@ -2000,7 +2000,7 @@
       {
         "title": "Handover to an agent",
         "text": "When a person is needed the chat is queued and agents are alerted, then an agent claims it and the bot stays silent.",
-        "shot": null
+        "shot": "valle-whatsapp-concierge-conversation.jpg"
       },
       {
         "title": "Release or timeout",
@@ -2010,7 +2010,7 @@
       {
         "title": "Team dashboard",
         "text": "The team follows queue, leads and conversations on the dashboard.",
-        "shot": null
+        "shot": "valle-whatsapp-concierge-overview.jpg"
       }
     ],
     "shots": [
@@ -2152,17 +2152,17 @@
       {
         "title": "Choose a rate",
         "text": "A visitor opens the site, chooses resident or non-resident rate and browses experiences and packages.",
-        "shot": null
+        "shot": "valle-park-website-home.jpg"
       },
       {
         "title": "Build My Day",
         "text": "They add activities to My Day with adults and kids and see the total update.",
-        "shot": null
+        "shot": "valle-park-website-my-day.jpg"
       },
       {
         "title": "Date, slot and payment",
         "text": "In the booking flow they pick the date and slot, enter contact details and choose to pay at the gate or online.",
-        "shot": null
+        "shot": "valle-park-website-booking-details.jpg"
       },
       {
         "title": "Booking confirmed",
@@ -2357,7 +2357,7 @@
       {
         "title": "Enter the winner",
         "text": "Marketing or the media partner signs in and enters the day's winner on the New winner screen.",
-        "shot": null
+        "shot": "valle-qr-vouchers-winner-entry.jpg"
       },
       {
         "title": "Approve partner entries",
@@ -2372,7 +2372,7 @@
       {
         "title": "Winner opens the voucher",
         "text": "The winner opens the QR link and sees the voucher page with how to use it.",
-        "shot": null
+        "shot": "valle-qr-vouchers-public-voucher.jpg"
       },
       {
         "title": "Scan at the cashier",
@@ -2382,12 +2382,12 @@
       {
         "title": "Redeem once",
         "text": "The cashier presses Redeem, and the voucher is marked redeemed and cannot be used again.",
-        "shot": null
+        "shot": "valle-qr-vouchers-cashier-redeemed.jpg"
       },
       {
         "title": "Follow and export",
         "text": "Marketing follows status and delivery in the voucher list and exports to Excel.",
-        "shot": null
+        "shot": "valle-qr-vouchers-voucher-list.jpg"
       }
     ],
     "shots": [
@@ -2534,7 +2534,7 @@
       {
         "title": "Open the calendar",
         "text": "A team member signs in and opens the Calendar to see the media plan for the week.",
-        "shot": null
+        "shot": "valle-team-planner-calendar.jpg"
       },
       {
         "title": "Add or assign tasks",
@@ -2544,7 +2544,7 @@
       {
         "title": "Work the board",
         "text": "The owner works the task on their board, moving the card between statuses and filling in the checklist and files.",
-        "shot": null
+        "shot": "valle-team-planner-board.jpg"
       },
       {
         "title": "Review and sign-off",
@@ -2554,7 +2554,7 @@
       {
         "title": "Balance the workload",
         "text": "The admin checks Workload and Timeline for heavy weeks and clashes and moves tasks if needed.",
-        "shot": null
+        "shot": "valle-team-planner-workload.jpg"
       },
       {
         "title": "Daily updates",
@@ -2564,7 +2564,7 @@
       {
         "title": "Reports to leadership",
         "text": "Leadership opens Overview and Reports, and the report is sent by email with a PDF.",
-        "shot": null
+        "shot": "valle-team-planner-overview.jpg"
       }
     ],
     "shots": [
@@ -2724,12 +2724,12 @@
       {
         "title": "Pick a service",
         "text": "A staff member opens the home page and picks a service: IT support, equipment, HR, incident, board room or the Hub.",
-        "shot": null
+        "shot": "valle-connect-home.jpg"
       },
       {
         "title": "Fill and submit",
         "text": "They fill the form, attach files if needed and submit, and a card shows the reference.",
-        "shot": null
+        "shot": "valle-connect-it-ticket-form.jpg"
       },
       {
         "title": "Track progress",
@@ -2739,7 +2739,7 @@
       {
         "title": "Team opens the record",
         "text": "The responsible team, IT, HR or Health and Safety, signs in to its own console and opens the record.",
-        "shot": null
+        "shot": "valle-connect-it-admin.jpg"
       },
       {
         "title": "Status updates",
@@ -2901,7 +2901,7 @@
       {
         "title": "Send a request",
         "text": "A staff member opens the public form and enters pickup time, from and to places, passengers and purpose.",
-        "shot": null
+        "shot": "valle-transport-planner-request-form.jpg"
       },
       {
         "title": "Reference and link",
@@ -2911,17 +2911,17 @@
       {
         "title": "Request appears live",
         "text": "The dispatcher sees the new request appear live in the back office.",
-        "shot": null
+        "shot": "valle-transport-planner-desk.jpg"
       },
       {
         "title": "Assign vehicle and driver",
         "text": "The dispatcher assigns a vehicle and a driver, and the system refuses a double booking.",
-        "shot": null
+        "shot": "valle-transport-planner-requests.jpg"
       },
       {
         "title": "Confirm or decline",
         "text": "The request is confirmed or declined with a reason, and the requester sees the status on the tracking page.",
-        "shot": null
+        "shot": "valle-transport-planner-tracking.jpg"
       },
       {
         "title": "Calendar and audit",
@@ -3084,17 +3084,17 @@
       {
         "title": "Read the dashboard",
         "text": "The dashboard shows overall progress against plan, the S-curve and the tasks to watch.",
-        "shot": null
+        "shot": "valle-project-controls-dashboard.jpg"
       },
       {
         "title": "Update on the Gantt",
         "text": "On the Gantt, the R&D team drags a task to new dates or updates its percent complete, linked tasks follow, and the change can be undone.",
-        "shot": null
+        "shot": "valle-project-controls-gantt.jpg"
       },
       {
         "title": "Controls and look-ahead",
         "text": "The project manager checks project controls, schedule health and the six-week look-ahead.",
-        "shot": null
+        "shot": "valle-project-controls-schedule-health.jpg"
       },
       {
         "title": "Records from site",
@@ -3266,7 +3266,7 @@
       {
         "title": "Adjust or upload",
         "text": "The guest can adjust strictness, or upload a photo and tap a face instead.",
-        "shot": null
+        "shot": "valle-photo-finder-upload.jpg"
       },
       {
         "title": "Open the original",
@@ -3393,7 +3393,7 @@
       {
         "title": "Press upload",
         "text": "The box screen shows the card is ready and the photographer presses UPLOAD.",
-        "shot": null
+        "shot": "valle-iot-photo-upload-kiosk-ready.jpg"
       },
       {
         "title": "Photos sent and verified",
@@ -3403,7 +3403,7 @@
       {
         "title": "Upload confirmed",
         "text": "The screen and LEDs confirm completion and the photographer takes the card back.",
-        "shot": null
+        "shot": "valle-iot-photo-upload-kiosk-after-card.jpg"
       },
       {
         "title": "Office sync",
@@ -3413,7 +3413,7 @@
       {
         "title": "Follow on the dashboard",
         "text": "Staff follow boxes online, signal and upload sessions on the dashboard.",
-        "shot": null
+        "shot": "valle-iot-photo-upload-dashboard.jpg"
       }
     ],
     "shots": [
@@ -3558,12 +3558,12 @@
       {
         "title": "First login",
         "text": "The employee logs in, chooses English or French and sets their own password, with only the Day 1 Trail open.",
-        "shot": null
+        "shot": "valle-basecamp-login.jpg"
       },
       {
         "title": "Missions in order",
         "text": "They complete the missions in order, watching each clip, answering the check question and choosing what they would do.",
-        "shot": null
+        "shot": "valle-basecamp-trail.jpg"
       },
       {
         "title": "Final check and certificate",
@@ -3578,7 +3578,7 @@
       {
         "title": "HR clearance",
         "text": "HR clears the employee for operations in the portal.",
-        "shot": null
+        "shot": "valle-basecamp-hr-dashboard.jpg"
       },
       {
         "title": "Basecamp opens up",
@@ -3725,12 +3725,12 @@
       {
         "title": "Intro scene",
         "text": "The visitor opens the page and sees the intro scene, then clicks Live the Pulse or Skip.",
-        "shot": null
+        "shot": "valle-company-profile-intro.jpg"
       },
       {
         "title": "Ride the trail",
         "text": "They scroll to travel the trail in first person, the vehicle changes and captions show key figures.",
-        "shot": null
+        "shot": "valle-company-profile-ride-acres.jpg"
       },
       {
         "title": "Hand over to the profile",
@@ -3740,7 +3740,7 @@
       {
         "title": "Read and download",
         "text": "They scroll through the 17 sections and download any section as a PDF page.",
-        "shot": null
+        "shot": "valle-company-profile-purpose.jpg"
       },
       {
         "title": "Park maps",
@@ -3907,17 +3907,17 @@
       {
         "title": "Read about the varieties",
         "text": "A customer opens the site and reads about the varieties.",
-        "shot": null
+        "shot": "valle-banana-plantation-home.jpg"
       },
       {
         "title": "Fill the basket",
         "text": "On the Order page they choose varieties, colour, size and quantity and see the basket.",
-        "shot": null
+        "shot": "valle-banana-plantation-order.jpg"
       },
       {
         "title": "Place the order",
         "text": "They enter their details and place the order, and the site shows the order code and total.",
-        "shot": null
+        "shot": "valle-banana-plantation-order-placed.jpg"
       },
       {
         "title": "Staff process the order",
@@ -3927,7 +3927,7 @@
       {
         "title": "Customer tracks the delivery",
         "text": "The customer enters the code and phone number on the Track page and sees the status timeline.",
-        "shot": null
+        "shot": "valle-banana-plantation-track.jpg"
       },
       {
         "title": "Order completed",
@@ -4223,7 +4223,7 @@
       {
         "title": "Inspect the transactions",
         "text": "Open the transactions table, filter by priority and inspect a transaction's rule indicators, anomaly percentile and behavioural context.",
-        "shot": null
+        "shot": "risklens-transactions.jpg"
       },
       {
         "title": "Record a decision",
@@ -4379,7 +4379,7 @@
       {
         "title": "Supervisor signs in",
         "text": "The supervisor signs in and sees the dashboard for the team's cases.",
-        "shot": null
+        "shot": "casedesk-dashboard.jpg"
       },
       {
         "title": "Create a case",
@@ -4551,12 +4551,12 @@
       {
         "title": "Register an item",
         "text": "Register an evidence item.",
-        "shot": null
+        "shot": "evidence-register.jpg"
       },
       {
         "title": "Upload the file",
         "text": "Upload the file, and the server computes its SHA-256.",
-        "shot": null
+        "shot": "evidence-hash.jpg"
       },
       {
         "title": "Malware scan",
@@ -4723,7 +4723,7 @@
       {
         "title": "Open the dashboard",
         "text": "Open the dashboard to see totals, the severity breakdown and recent scans.",
-        "shot": null
+        "shot": "scanner-dashboard.jpg"
       },
       {
         "title": "Start a scan",
@@ -4733,7 +4733,7 @@
       {
         "title": "Read the findings",
         "text": "When the scan completes, the app shows the score ring, severity breakdown and findings with CWE, evidence and fix.",
-        "shot": null
+        "shot": "scanner-webscan.jpg"
       },
       {
         "title": "Read the AI summary",
@@ -4893,7 +4893,7 @@
       {
         "title": "Register assets",
         "text": "Register assets with their criticality.",
-        "shot": null
+        "shot": "cyberguard-ai-assets.jpg"
       },
       {
         "title": "Upload evidence",
@@ -4913,7 +4913,7 @@
       {
         "title": "Rate and approve risks",
         "text": "Create and rate risks, let the server compute score and band, then approve versions.",
-        "shot": null
+        "shot": "cyberguard-ai-assessment.jpg"
       },
       {
         "title": "Controls and actions",
@@ -5066,7 +5066,7 @@
       {
         "title": "Start a report",
         "text": "A resident opens the landing page and starts a report by voice or text.",
-        "shot": null
+        "shot": "dilowatch-report-phone.jpg"
       },
       {
         "title": "Correct and confirm",
@@ -5076,12 +5076,12 @@
       {
         "title": "Track the case",
         "text": "The resident receives a case reference and can follow the case on the tracking page.",
-        "shot": null
+        "shot": "dilowatch-track.jpg"
       },
       {
         "title": "Clerk reviews",
         "text": "A clerk opens the review queue and the case detail, with report, extraction, photo analysis, ontology reasoning and possible duplicates.",
-        "shot": null
+        "shot": "dilowatch-case-detail.jpg"
       },
       {
         "title": "Supervisor decides",
@@ -5091,7 +5091,7 @@
       {
         "title": "Bot files the order",
         "text": "After approval the bot files the work order in the simulated legacy system and the bot log is shown.",
-        "shot": null
+        "shot": "dilowatch-legacy-mms.jpg"
       },
       {
         "title": "Crew does the work",
@@ -5101,7 +5101,7 @@
       {
         "title": "Verify and close",
         "text": "A supervisor verifies and closes the case, the resident is notified and the audit trail records every step.",
-        "shot": null
+        "shot": "dilowatch-audit-log.jpg"
       }
     ],
     "shots": [
@@ -5263,7 +5263,7 @@
       {
         "title": "Open the home page",
         "text": "Open the web app home page.",
-        "shot": null
+        "shot": "purchase-intention.jpg"
       },
       {
         "title": "Browse the data",
@@ -5273,7 +5273,7 @@
       {
         "title": "Compare the models",
         "text": "Review the model comparison and the experiment log.",
-        "shot": null
+        "shot": "purchase-metrics.jpg"
       },
       {
         "title": "Read the research questions",
@@ -5429,12 +5429,12 @@
       {
         "title": "Run the experiments",
         "text": "Run notebooks 04 and 05 for the missingness and selective classification experiments.",
-        "shot": null
+        "shot": "sepsis-coverage.jpg"
       },
       {
         "title": "Final test evaluation",
         "text": "Run notebook 06 for the final test evaluation.",
-        "shot": null
+        "shot": "sepsis-roc.jpg"
       },
       {
         "title": "Try the demo app",
@@ -5556,7 +5556,7 @@
       {
         "title": "Open a module site",
         "text": "Open the site for a module.",
-        "shot": null
+        "shot": "lab-6117.jpg"
       },
       {
         "title": "Read the notes",
@@ -5703,7 +5703,7 @@
       {
         "title": "Open the dashboard",
         "text": "Open the dashboard.",
-        "shot": null
+        "shot": "travel-trips.jpg"
       },
       {
         "title": "Create a trip",
@@ -5824,7 +5824,7 @@
       {
         "title": "Open the app",
         "text": "Open the app and pass the welcome screen.",
-        "shot": null
+        "shot": "yemen-pfm-hackathon-welcome.jpg"
       },
       {
         "title": "Sign in",
@@ -5844,17 +5844,17 @@
       {
         "title": "Enter budget data",
         "text": "Select organisation, fund, chapter, part, type, item and project from dropdowns and enter the budget data.",
-        "shot": null
+        "shot": "yemen-pfm-hackathon-budget-data.jpg"
       },
       {
         "title": "Submit the request",
         "text": "Submit the commitment request.",
-        "shot": null
+        "shot": "yemen-pfm-hackathon-details.jpg"
       },
       {
         "title": "See the confirmation",
         "text": "See the success screen and view sent requests or send another.",
-        "shot": null
+        "shot": "yemen-pfm-hackathon-sms-request.jpg"
       }
     ],
     "shots": [
@@ -6092,17 +6092,17 @@
       {
         "title": "Land on the home page",
         "text": "A visitor lands on the home page and sees the dates and venue.",
-        "shot": null
+        "shot": "fys-home.jpg"
       },
       {
         "title": "Read the themes",
         "text": "The visitor reads about the event and the three challenge themes.",
-        "shot": null
+        "shot": "fintech-youth-summit-schedule.jpg"
       },
       {
         "title": "Download the briefs",
         "text": "The visitor downloads the theme brief and the handbook.",
-        "shot": null
+        "shot": "fintech-youth-summit-themes.jpg"
       },
       {
         "title": "Meet the people",
@@ -6362,7 +6362,7 @@
       {
         "title": "Open the dashboard",
         "text": "Open the dashboard to see suppliers, orders and invoices.",
-        "shot": null
+        "shot": "supplier-order-invoice-system-orders.jpg"
       },
       {
         "title": "Open the reports",
@@ -6483,7 +6483,7 @@
       {
         "title": "Read the mission",
         "text": "Open the home page and read the mission.",
-        "shot": null
+        "shot": "quraan-home.jpg"
       },
       {
         "title": "Open the translation",
@@ -6498,7 +6498,7 @@
       {
         "title": "Read verse by verse",
         "text": "Read each verse in Creole with the Arabic alongside.",
-        "shot": null
+        "shot": "quraan-siparah.jpg"
       },
       {
         "title": "Move on",
@@ -6612,7 +6612,7 @@
       {
         "title": "Pick a topic",
         "text": "Browse the subject cards and open a topic such as Maths or First Aid.",
-        "shot": null
+        "shot": "ai-edu-spark-home.jpg"
       },
       {
         "title": "Enter a maths problem",
@@ -6637,7 +6637,7 @@
       {
         "title": "Ask the chatbot",
         "text": "Use the Chatbot tab to ask any follow-up question.",
-        "shot": null
+        "shot": "ai-edu-spark-chatbot.jpg"
       }
     ],
     "shots": [
@@ -6745,12 +6745,12 @@
       {
         "title": "Open the app",
         "text": "Open the app on the landing screen.",
-        "shot": null
+        "shot": "quake-home.jpg"
       },
       {
         "title": "Go to explore",
         "text": "Go to the home screen and then the explore screen.",
-        "shot": null
+        "shot": "quake-explore.jpg"
       },
       {
         "title": "Set the search",
@@ -6873,12 +6873,12 @@
       {
         "title": "View the nominees",
         "text": "The voter views the nominees.",
-        "shot": null
+        "shot": "muvote-e-voting-nomination.jpg"
       },
       {
         "title": "Cast a vote",
         "text": "The voter casts a vote, which is saved by the server.",
-        "shot": null
+        "shot": "muvote-e-voting-vault.jpg"
       },
       {
         "title": "Change password",
@@ -7003,7 +7003,7 @@
       {
         "title": "Sign in",
         "text": "Start the app and sign in or create an account.",
-        "shot": null
+        "shot": "student-information-system-login.jpg"
       },
       {
         "title": "Admin reviews totals",
@@ -7132,17 +7132,17 @@
       {
         "title": "Register an account",
         "text": "Register with name, email, phone, password and a security answer.",
-        "shot": null
+        "shot": "java-web-banking-demo-register.jpg"
       },
       {
         "title": "Log in",
         "text": "Log in with email and password.",
-        "shot": null
+        "shot": "java-web-banking-demo-login.jpg"
       },
       {
         "title": "View the dashboard",
         "text": "View the dashboard with the account summary and recent transactions.",
-        "shot": null
+        "shot": "java-web-banking-demo-dashboard.jpg"
       },
       {
         "title": "Reset the password",
@@ -7260,7 +7260,7 @@
       {
         "title": "Passenger books",
         "text": "The passenger opens the booking page and enters name, phone, pickup address, destination and pickup time.",
-        "shot": null
+        "shot": "taxi-booking-innoved-booking.jpg"
       },
       {
         "title": "Reference is shown",

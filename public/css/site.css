@@ -701,3 +701,17 @@ a.frame:hover { box-shadow: var(--shadow-up); transform: translateY(-5px); }
 .portrait { border-color: #cfc8b8; }
 @media (max-width: 1080px) { .biz { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .biz, .honours { grid-template-columns: minmax(0, 1fr); } }
+
+.partof { font-size: 0.95rem; color: var(--soft); margin: 0 0 0.7rem; }
+.mods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.mods a { display: flex; flex-direction: column; text-decoration: none; background: var(--sheet); border: 1px solid #e3ddcf; border-radius: var(--r); padding: 0 1.2rem 1.15rem; overflow: hidden; box-shadow: var(--shadow); transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease; }
+.mods a:hover { transform: translateY(-5px); box-shadow: var(--shadow-up); color: inherit; }
+.mods img { width: calc(100% + 2.4rem); max-width: none; margin: 0 -1.2rem 1rem; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-bottom: 1px solid #e3ddcf; }
+.mods a > .svc-no:first-child { margin-top: 1.1rem; }
+.mods h3 { font-size: 1.18rem; font-weight: 800; font-stretch: 92%; margin: 0.4rem 0 0.35rem; }
+.mods p { font-size: 0.94rem; color: var(--soft); line-height: 1.5; margin: 0 0 0.8rem; }
+.mods .go { margin-top: auto; font-weight: 600; font-size: 0.92rem; }
+.mods .go::after { content: "\2192"; margin-left: 0.45rem; display: inline-block; transition: transform 0.25s ease; }
+.mods a:hover .go::after { transform: translateX(5px); }
+.reg li.sub .reg-name b::before { content: "\21B3"; color: var(--faint); margin-right: 0.45rem; font-weight: 400; }
+@media (max-width: 720px) { .mods { grid-template-columns: minmax(0, 1fr); } }

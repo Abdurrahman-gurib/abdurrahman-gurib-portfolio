@@ -13,6 +13,7 @@
   <header class="case-top">
     <div class="wrap">
       <p class="crumb"><a href="/work">Work register</a> / <a href="/work?type=<%= p.category %>"><%= cat ? cat.label : '' %></a> / <%= p.ref %></p>
+      <% if (parent) { %><p class="partof">One module of <a href="/work/<%= parent.slug %>"><%= parent.short %></a>, the park's staff platform.</p><% } %>
       <h1><%= p.title %></h1>
       <p class="lede"><%= p.summary %></p>
     </div>
@@ -33,6 +34,24 @@
         <section data-rise>
           <h2>The brief</h2>
           <% [].concat(p.brief).forEach(function (t) { %><p><%= t %></p><% }) %>
+        </section>
+        <% } %>
+
+        <% if (modules.length) { %>
+        <section data-rise>
+          <h2>The modules, one by one</h2>
+          <p>Each module is written up as its own entry, with its screens and its flow from request to resolution.</p>
+          <div class="mods">
+            <% modules.forEach(function (m, i) { var ms = (m.shots || []).find(function (x) { return !x.phone; }); %>
+            <a href="/work/<%= m.slug %>">
+              <% if (ms) { %><img src="/img/shots/<%= ms.file %>" alt="" loading="lazy" width="<%= ms.w %>" height="<%= ms.h %>"><% } %>
+              <span class="svc-no"><%= String(i + 1).padStart(2, '0') %></span>
+              <h3><%= m.short %></h3>
+              <p><%= m.oneLine %></p>
+              <span class="go">Open this module</span>
+            </a>
+            <% }) %>
+          </div>
         </section>
         <% } %>
 
