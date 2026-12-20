@@ -23,7 +23,13 @@
     "Networks",
     "Cyber security",
     "Laptop repair",
-    "Staff training"
+    "Staff training",
+    "Booking engines",
+    "Tour operator portals",
+    "Digital waivers",
+    "DevOps",
+    "Test automation",
+    "IT audits"
   ],
   "groups": [
     {
@@ -63,6 +69,49 @@
             "fayyaz-autos",
             "south-gate-travel",
             "bello-grill-burgers"
+          ]
+        },
+        {
+          "key": "booking",
+          "title": "Booking, ticketing and operator systems",
+          "line": "From the first click to the last activity of the day, for attractions, boats, tours and transport.",
+          "points": [
+            {
+              "t": "Time slots and capacity",
+              "d": "Each activity, boat or table has its own capacity per slot, so you never oversell."
+            },
+            {
+              "t": "Tour operator and agent portal",
+              "d": "Partners book at their contract rates, see their own bookings and receive monthly statements."
+            },
+            {
+              "t": "Digital waivers",
+              "d": "Guests sign on their phone before they arrive, one waiver per person, stored against the booking."
+            },
+            {
+              "t": "Check-in and dispatch",
+              "d": "QR or bracelet scan at the desk, guests sent to the right zone, guides and drivers see who is coming."
+            },
+            {
+              "t": "Vouchers, promotions and packages",
+              "d": "Promo codes, gift vouchers, resident and visitor prices, and bundles priced on the server."
+            },
+            {
+              "t": "Commissions and credit accounts",
+              "d": "Taxi and agent commissions calculated, credit sales tracked and reconciled against the till."
+            },
+            {
+              "t": "Live command screen",
+              "d": "Who is in, who is waiting, which zone is busy and the money of the day on one screen."
+            }
+          ],
+          "seen": [
+            "valle-park-management",
+            "valle-wave",
+            "valle-park-website",
+            "valle-finance-connect",
+            "valle-qr-vouchers",
+            "south-gate-travel"
           ]
         },
         {
@@ -314,6 +363,37 @@
             "purchase-intention-study",
             "valle-team-planner"
           ]
+        },
+        {
+          "key": "consult",
+          "title": "Consulting, audits and project rescue",
+          "line": "A second opinion before you spend, or a firm hand when a project has gone wrong.",
+          "points": [
+            {
+              "t": "Requirements and scope",
+              "d": "I sit with your team, write down how the business really works and turn it into a scope a developer can price."
+            },
+            {
+              "t": "Review of a supplier quote",
+              "d": "I read the proposal you received and tell you what is missing, what is overpriced and what to ask."
+            },
+            {
+              "t": "System audit",
+              "d": "Code, database, hosting and security of what you already have, with a list of risks in order."
+            },
+            {
+              "t": "Project rescue",
+              "d": "When a supplier has left or a project is stuck, I take stock, save what is usable and finish it."
+            },
+            {
+              "t": "Choosing software",
+              "d": "Build, buy or rent: an honest comparison for your size of business."
+            }
+          ],
+          "seen": [
+            "valle-ecosystem-map",
+            "valle-project-controls"
+          ]
         }
       ]
     },
@@ -504,6 +584,38 @@
           ]
         },
         {
+          "key": "devops",
+          "title": "Cloud, DevOps and test automation",
+          "line": "Releases that go out the same safe way every time, checked by tests before your customers see them.",
+          "points": [
+            {
+              "t": "Cloud hosting",
+              "d": "Azure or a local provider, sized for what you need, with costs explained before you commit."
+            },
+            {
+              "t": "Automated releases",
+              "d": "Azure DevOps and Docker pipelines, so an update is one approved step and can be rolled back."
+            },
+            {
+              "t": "Test automation",
+              "d": "Cypress and Selenium suites that click through your site on every change: sign-up, login, checkout and search."
+            },
+            {
+              "t": "Performance and accessibility checks",
+              "d": "Speed, visual and accessibility tests, so the site works for every visitor on every phone."
+            },
+            {
+              "t": "Database administration",
+              "d": "PostgreSQL, MySQL, SQL Server and Oracle: tuning, access control, migrations and recovery drills."
+            }
+          ],
+          "seen": [
+            "brand-website-test-automation",
+            "web-vulnerability-scanner",
+            "supplier-order-invoice-system"
+          ]
+        },
+        {
           "key": "repair",
           "title": "Laptop and computer repair and upgrades",
           "line": "For the office or the home: faster machines and data kept safe.",
@@ -567,69 +679,246 @@
   ],
   "industries": [
     {
-      "name": "Restaurants, snacks and pastry shops",
-      "need": "Online menu and ordering, table booking, till, kitchen screen, recipes and nightly cash-up.",
-      "sector": "Restaurants and food"
+      "name": "Restaurants, snacks and takeaways",
+      "sector": "Restaurants and food",
+      "need": "Fill the tables, speed up the kitchen and know the takings every night.",
+      "offers": [
+        "Website with menu in several languages",
+        "Table booking and deposits",
+        "Ordering from the table by QR",
+        "Takeaway and delivery ordering",
+        "Cashier till and kitchen order screen",
+        "Recipes, stock and food cost",
+        "Nightly cash-up and sales reports",
+        "WhatsApp replies and Facebook posting"
+      ]
     },
     {
-      "name": "Tourism, attractions and activities",
-      "need": "Tickets and time slots, QR check-in, waivers, tour operator portal, guest photos and WhatsApp replies.",
-      "sector": "Tourism and attractions"
+      "name": "Bakeries and pastry shops",
+      "sector": "Restaurants and food",
+      "need": "Orders for cakes and trays taken properly, and production planned for the morning.",
+      "offers": [
+        "Online catalogue with photos and prices",
+        "Custom cake orders with deposit",
+        "Pre-orders for pickup at a set time",
+        "Counter till with receipt printer",
+        "Daily production list for the kitchen",
+        "Ingredient stock and reorder alerts",
+        "Loyalty and WhatsApp order confirmations"
+      ]
+    },
+    {
+      "name": "Attractions, parks and activity operators",
+      "sector": "Tourism and attractions",
+      "need": "Guests booked, signed, checked in and sent to the right activity without a queue.",
+      "offers": [
+        "Booking engine with slots and capacity",
+        "Digital waivers on the phone",
+        "QR and bracelet check-in",
+        "Turnstiles and gates opened by a valid ticket",
+        "Cashier, cashless wallet and day closing",
+        "Zone screens and dispatch for guides",
+        "Guest photos found by face recognition",
+        "Live command centre and daily reports"
+      ]
+    },
+    {
+      "name": "Tour operators and travel agencies",
+      "sector": "Tourism and attractions",
+      "need": "Packages sold online, payments followed up and partners served without phone calls.",
+      "offers": [
+        "Package and departure listings",
+        "Three-step booking with instalments",
+        "Agent and partner portal with contract rates",
+        "AI quotation desk for staff",
+        "Client file with passports and payments due",
+        "Statements, commissions and reconciliation",
+        "Chat assistant in English, French and Creole"
+      ]
+    },
+    {
+      "name": "Boat, catamaran and water sports operators",
+      "sector": "Tourism and attractions",
+      "need": "Seats per boat and per slot, boarding passes and a clear day sheet for the skipper.",
+      "offers": [
+        "Public website and booking steps",
+        "QR boarding pass",
+        "Manifest and day operations screen",
+        "Tour operator portal",
+        "Weather cancellations and rebooking",
+        "Vouchers, feedback and messages"
+      ]
     },
     {
       "name": "Hotels, villas and guest houses",
-      "need": "Direct bookings, concierge chat, transfers, activity sales and guest messaging.",
-      "sector": "Tourism and attractions"
+      "sector": "Tourism and attractions",
+      "need": "More direct bookings and guests answered at any hour.",
+      "offers": [
+        "Direct booking website",
+        "WhatsApp concierge",
+        "Activity and transfer sales",
+        "Guest messaging before arrival",
+        "Housekeeping and maintenance requests",
+        "Wi-Fi, CCTV and network for the property"
+      ]
+    },
+    {
+      "name": "Garages, workshops and spare parts shops",
+      "sector": "Vehicles and transport",
+      "need": "Every job card, part and litre of fuel traced to a vehicle.",
+      "offers": [
+        "Vehicle register with history",
+        "Job cards and mechanic assessments",
+        "Spare parts stock with reorder levels",
+        "Wheels and tyres",
+        "Fuel reserve and distribution",
+        "Daily inspection checklists",
+        "Customer quotes and invoices",
+        "Mobile app for mechanics, working offline"
+      ]
+    },
+    {
+      "name": "Car dealers and car rental",
+      "sector": "Vehicles and transport",
+      "need": "Stock online the day it lands, and every enquiry followed up.",
+      "offers": [
+        "Stock catalogue with photos and filters",
+        "Finance calculator",
+        "Test drive, trade-in and import requests",
+        "Back office for stock and leads",
+        "Rental calendar and contracts",
+        "WhatsApp and call tracking"
+      ]
+    },
+    {
+      "name": "Taxi, transport and fleet operators",
+      "sector": "Vehicles and transport",
+      "need": "Requests dispatched without double booking, and drivers paid the right commission.",
+      "offers": [
+        "Online request form",
+        "Dispatch board and calendar",
+        "Private tracking link for the passenger",
+        "Drivers and vehicles register",
+        "Commissions and statements",
+        "Fuel and maintenance follow-up"
+      ]
     },
     {
       "name": "Shops, supermarkets and e-commerce",
-      "need": "POS, stock, purchase orders, online shop, delivery and daily reconciliation.",
-      "sector": "Shops, stock and sales"
-    },
-    {
-      "name": "Garages, car dealers and fleets",
-      "need": "Stock catalogue, repair tickets, spare parts, fuel, wheels and vehicle history.",
-      "sector": "Vehicles and transport"
-    },
-    {
-      "name": "Taxi, transport and logistics",
-      "need": "Requests, dispatch, tracking links, commissions and driver statements.",
-      "sector": "Vehicles and transport"
+      "sector": "Shops, stock and sales",
+      "need": "One stock figure for the shop floor and the online shop.",
+      "offers": [
+        "Point of sale with barcode scanning",
+        "Stock, purchase orders and suppliers",
+        "Online shop with payment gateway",
+        "Delivery and pickup",
+        "Daily reconciliation against the bank",
+        "E-invoicing",
+        "Promotions and loyalty"
+      ]
     },
     {
       "name": "SMEs and family businesses",
-      "need": "A website, invoicing, a simple stock and sales system, and someone to call when the laptop fails.",
-      "sector": "Shops, stock and sales"
+      "sector": "Shops, stock and sales",
+      "need": "The basics done properly, by one person you can call.",
+      "offers": [
+        "Company website and business email",
+        "Quotes, invoices and customer list",
+        "Simple stock and sales system",
+        "Payroll and attendance",
+        "Accounting exports for your accountant",
+        "Laptop repair, upgrades and backup",
+        "Wi-Fi, printers and CCTV",
+        "Staff training"
+      ]
     },
     {
       "name": "Accounting, finance and insurance firms",
-      "need": "Client portals, statements, reconciliation, secure document exchange and audit trails.",
-      "sector": "Finance and banking"
+      "sector": "Finance and banking",
+      "need": "Client data exchanged securely and every figure traceable.",
+      "offers": [
+        "Client portal with documents",
+        "Statements and reconciliation",
+        "Risk scoring and transaction review",
+        "Case management with audit trail",
+        "Secure file exchange and encryption",
+        "Data migration from legacy systems",
+        "Penetration testing before an audit"
+      ]
     },
     {
       "name": "Schools and training centres",
-      "need": "Student records, enrolment, learning portals, quizzes and certificates.",
-      "sector": "Education and training"
+      "sector": "Education and training",
+      "need": "Records, courses and results in one place.",
+      "offers": [
+        "Student records and enrolment",
+        "Courses, grades and documents",
+        "Learning portal with quizzes",
+        "Certificates",
+        "Parent and student notifications",
+        "Computer lab setup and maintenance"
+      ]
     },
     {
       "name": "Clinics and health services",
-      "need": "Appointments, patient records with strict access, reminders and reports.",
-      "sector": "Health"
+      "sector": "Health",
+      "need": "Appointments kept and patient data seen only by those who should.",
+      "offers": [
+        "Appointment booking and reminders",
+        "Patient records with strict access",
+        "Billing and receipts",
+        "Reports for management",
+        "Backup and data protection"
+      ]
     },
     {
       "name": "Events, marketing and agencies",
-      "need": "Campaign sites, vouchers, QR passes, media planning and automated testing.",
-      "sector": "Marketing and events"
+      "sector": "Marketing and events",
+      "need": "Campaigns that can be measured and passes that cannot be copied.",
+      "offers": [
+        "Event websites and registration",
+        "QR passes and gate scanning",
+        "Voucher campaigns with radio and media partners",
+        "Media calendar and task boards",
+        "Automated testing of brand websites",
+        "WhatsApp broadcast flows"
+      ]
     },
     {
       "name": "Farms, plantations and producers",
-      "need": "Order taking, price lists, deliveries and traceability from field to customer.",
-      "sector": "Farming and environment"
+      "sector": "Farming and environment",
+      "need": "Orders taken online and delivered in order.",
+      "offers": [
+        "Product pages and ordering",
+        "Order tracking by code",
+        "Price lists and delivery zones",
+        "Staff page for preparing orders",
+        "Traceability from field to customer"
+      ]
+    },
+    {
+      "name": "Construction, property and projects",
+      "sector": "Shops, stock and sales",
+      "need": "The programme, the site diary and the snag list kept honest.",
+      "offers": [
+        "Microsoft Project import and Gantt chart",
+        "Schedule health and controls",
+        "Daily site logs and inspections",
+        "Registers, forms and exports",
+        "Email reminders for what is due"
+      ]
     },
     {
       "name": "Public bodies and NGOs",
-      "need": "Case management, citizen reporting, registers and compliance evidence.",
-      "sector": "Public sector and compliance"
+      "sector": "Public sector and compliance",
+      "need": "Cases and evidence handled with a record of who did what.",
+      "offers": [
+        "Citizen reporting apps",
+        "Case management",
+        "Evidence registers with custody trail",
+        "Compliance dashboards",
+        "Role-based access and audited exports"
+      ]
     }
   ],
   "credit": "Every system shown on this site was designed, written and deployed by Abdurrahman Noor-Ul-Haqq Gurib unless its entry says otherwise. Company names, logos and photographs belong to their owners and appear only to show the work done for them."

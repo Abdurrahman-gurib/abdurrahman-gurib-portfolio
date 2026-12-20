@@ -237,7 +237,6 @@
         "Java",
         "Python",
         "TypeScript",
-        
         "PostgreSQL",
         "SQL Server",
         "Oracle SQL",
@@ -313,5 +312,81 @@
     "Arabic, proficient",
     "Mauritian Creole, native"
   ],
-  "links": []
+  "links": [],
+  "hackathons": [
+    {
+      "year": "2024",
+      "title": "Bank of Mauritius Cyber Security CTF Hackathon",
+      "note": "Represented the University of Mauritius in the capture-the-flag competition."
+    },
+    {
+      "year": "2024",
+      "title": "SD Worx Hackathon, team AI Dev X",
+      "note": "An AI assistant concept for software developers."
+    },
+    {
+      "year": "2024",
+      "title": "National Leadership Engine, Savanne district team",
+      "note": "Built AI Edu-Spark, a learning app with a chatbot, a maths solver and a quiz generator.",
+      "slug": "ai-edu-spark"
+    },
+    {
+      "year": "2023",
+      "title": "IMF Public Financial Management Hackathon, Yemen",
+      "note": "Runner-up, team lead. Budget data collected on a phone and sent encrypted by SMS.",
+      "slug": "yemen-pfm-hackathon"
+    },
+    {
+      "year": "2023",
+      "title": "IMF Public Financial Management Hackathon, Lesotho",
+      "note": "Runner-up, team lead."
+    },
+    {
+      "year": "2023",
+      "title": "Future Fintech Champion",
+      "note": "Selected for the programme of the Mauritius Africa Fintech Hub, sponsored by MCB. Built the Fintech Youth Summit site.",
+      "slug": "fintech-youth-summit"
+    },
+    {
+      "year": "2023",
+      "title": "Google Solution Challenge",
+      "note": "Team of four. Earthquake alert app on live USGS data.",
+      "slug": "earthquake-alert-app"
+    },
+    {
+      "year": "2022",
+      "title": "UNESCO India-Africa Hackathon, India",
+      "note": "Runner-up, team lead. AgroSmart reads a photo of soil and advises on crops.",
+      "slug": "agrosmart"
+    },
+    {
+      "year": "2022",
+      "title": "National InnovEd Competition",
+      "note": "Team entry: a taxi booking and dispatch system.",
+      "slug": "taxi-booking-innoved"
+    }
+  ],
+  "clubs": [
+    {
+      "year": "2020 to 2023",
+      "title": "Founder, Google Developer Student Club",
+      "note": "Started the club during my diploma and ran workshops and study groups for fellow students."
+    },
+    {
+      "year": "2020 to 2023",
+      "title": "Founder, IEEE Club",
+      "note": "Set up the student club and its first activities."
+    },
+    {
+      "year": "2023",
+      "title": "Best Performer Student Award",
+      "note": "Diploma in IT and Cyber Security, GPA 4.0."
+    },
+    {
+      "year": "2025",
+      "title": "Quraan in Creole",
+      "note": "A community project of my own: the Creole translation beside the Arabic.",
+      "slug": "quraan-in-creole"
+    }
+  ]
 }

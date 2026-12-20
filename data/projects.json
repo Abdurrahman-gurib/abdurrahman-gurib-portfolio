@@ -851,7 +851,56 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "valle-park-management-booking.jpg",
+        "caption": "Online booking: the guest picks the day, the activities and gets a QR code.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-waiver.jpg",
+        "caption": "Digital waiver, signed per guest on a phone before arrival.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-check-in.jpg",
+        "caption": "Front office check-in: arrivals, payment and waiver status, one bracelet per guest.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-cashier.jpg",
+        "caption": "Cashier: guests waiting to pay, identified by bracelet or QR.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-zone-display.jpg",
+        "caption": "Waiting zone screen with the next departures and first names only.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-command-centre.jpg",
+        "caption": "Command centre: who is in the park, waiting times per zone and the money of the day (demonstration data).",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Guests",
       "Hostess",
@@ -906,8 +955,7 @@
         "name": "Valle-Park-Management-Backend-API",
         "public": false
       }
-    ],
-    "screensNote": "This is an internal system, so its screens are not published here. I can walk through it on a call, with operating data hidden."
+    ]
   },
   {
     "slug": "valle-wave",
@@ -1183,7 +1231,56 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "valle-garage-dashboard.jpg",
+        "caption": "Admin dashboard: fuel reserves, vehicles out and in, wheels, stock alerts and garage visits.",
+        "url": "",
+        "phone": false,
+        "w": 1160,
+        "h": 725
+      },
+      {
+        "file": "valle-garage-vehicles.jpg",
+        "caption": "Vehicle register on a phone, with photo, type, model and status.",
+        "url": "",
+        "phone": true,
+        "w": 585,
+        "h": 1200
+      },
+      {
+        "file": "valle-garage-assessment-ticket.jpg",
+        "caption": "An assessment ticket: the fault, the conclusion and the parts issued against it.",
+        "url": "",
+        "phone": true,
+        "w": 585,
+        "h": 1200
+      },
+      {
+        "file": "valle-garage-stock-charts.jpg",
+        "caption": "Store view: stock risk, parts by category, low stock and zero stock lists with Excel export.",
+        "url": "",
+        "phone": false,
+        "w": 1160,
+        "h": 725
+      },
+      {
+        "file": "valle-garage-fuel.jpg",
+        "caption": "Fuel management on a phone: petrol and diesel reserves and what was distributed.",
+        "url": "",
+        "phone": true,
+        "w": 585,
+        "h": 1200
+      },
+      {
+        "file": "valle-garage-wheel.jpg",
+        "caption": "Wheel stock and mechanic requests on a phone.",
+        "url": "",
+        "phone": true,
+        "w": 585,
+        "h": 1200
+      }
+    ],
     "roles": [
       "Admin",
       "Mechanic",
@@ -1249,8 +1346,7 @@
         "name": "Valle-Garage-API-Backend",
         "public": false
       }
-    ],
-    "screensNote": "This is an internal system, so its screens are not published here. I can walk through it on a call, with operating data hidden."
+    ]
   },
   {
     "slug": "valle-fnb-connect",
@@ -1343,7 +1439,48 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "valle-fnb-connect-dashboard.jpg",
+        "caption": "Group dashboard for all outlets: sales, receipts, margin and target (demonstration data).",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-pos.jpg",
+        "caption": "Point of sale in the browser: menu tiles on the left, the current sale on the right.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-day-closing.jpg",
+        "caption": "Day closing: each outlet counts its cash, the manager checks the Z report and locks the day.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-main-store.jpg",
+        "caption": "Main store: stock on hand, value, items under reorder level and stock held in the outlets.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-requisition.jpg",
+        "caption": "A stock requisition moving from asked to approved, issued and received.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Cashier",
       "Outlet manager",
@@ -1397,8 +1534,7 @@
         "name": "Valle-FnB-Connect-Backend-API",
         "public": false
       }
-    ],
-    "screensNote": "This is an internal system, so its screens are not published here. I can walk through it on a call, with operating data hidden."
+    ]
   },
   {
     "slug": "valle-finance-connect",
@@ -1651,7 +1787,48 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "valle-expo-qr-register.jpg",
+        "caption": "Sales screen: the guest, the packages chosen and the passes already sent from this account.",
+        "url": "",
+        "phone": false,
+        "w": 1265,
+        "h": 791
+      },
+      {
+        "file": "valle-expo-qr-cashier.jpg",
+        "caption": "Cashier screen: the waiting list on the left, payment and invoice number on the right.",
+        "url": "",
+        "phone": false,
+        "w": 1265,
+        "h": 791
+      },
+      {
+        "file": "valle-expo-qr-scan.jpg",
+        "caption": "Front office scan: the pass, what is included and the check-in of each activity.",
+        "url": "",
+        "phone": true,
+        "w": 390,
+        "h": 800
+      },
+      {
+        "file": "valle-expo-qr-visit-confirm.jpg",
+        "caption": "Recording the date a guest announces, with the notice period checked.",
+        "url": "",
+        "phone": false,
+        "w": 1177,
+        "h": 600
+      },
+      {
+        "file": "valle-expo-qr-analytics.jpg",
+        "caption": "Daily figures with money received per day and a 14-day forecast (demonstration data).",
+        "url": "",
+        "phone": false,
+        "w": 1265,
+        "h": 791
+      }
+    ],
     "roles": [
       "Sales",
       "Cashier",
@@ -1706,8 +1883,7 @@
         "name": "Front-Office-QR-Whatsapp-Backend-API",
         "public": false
       }
-    ],
-    "screensNote": "This is an internal system, so its screens are not published here. I can walk through it on a call, with operating data hidden."
+    ]
   },
   {
     "slug": "valle-whatsapp-concierge",
@@ -1958,7 +2134,56 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "valle-park-website-home.jpg",
+        "caption": "Home page of the park website.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-home-phone.jpg",
+        "caption": "The home page on a phone.",
+        "url": "",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      },
+      {
+        "file": "valle-park-website-experience.jpg",
+        "caption": "An activity page with its routes and price list.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-my-day.jpg",
+        "caption": "My Day planner: the activities chosen so far and the running total.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-booking-build.jpg",
+        "caption": "Booking flow, step one: build the day from the activities.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-booking-details.jpg",
+        "caption": "Booking flow: date, arrival time and guest details.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Visitors",
       "Staff manager",
@@ -2016,8 +2241,7 @@
         "name": "valle-web-backend",
         "public": false
       }
-    ],
-    "screensNote": "The new site is still in review with the park, so its screens are not published here yet."
+    ]
   },
   {
     "slug": "valle-qr-vouchers",
@@ -2110,7 +2334,40 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "valle-qr-vouchers-winner-entry.jpg",
+        "caption": "The radio partner enters the winner of the day.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-qr-vouchers-voucher-list.jpg",
+        "caption": "All vouchers with their status, and the export to Excel.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-qr-vouchers-public-voucher.jpg",
+        "caption": "The voucher as the winner receives it.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 808
+      },
+      {
+        "file": "valle-qr-vouchers-cashier-redeemed.jpg",
+        "caption": "The cashier scans the voucher and it is marked used.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Admin",
       "Marketing",
@@ -2161,8 +2418,7 @@
         "name": "Marketing-Connect-Vouchers-Backend-API",
         "public": false
       }
-    ],
-    "screensNote": "This is an internal system, so its screens are not published here. I can walk through it on a call, with operating data hidden."
+    ]
   },
   {
     "slug": "valle-team-planner",
@@ -2255,7 +2511,48 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "valle-team-planner-calendar.jpg",
+        "caption": "Sales calendar, five weeks at a glance, colour coded by kind of task.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-board.jpg",
+        "caption": "Team board with tasks moving from to do to done.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-task.jpg",
+        "caption": "A task opened: owner, dates, checklist, files and comments.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-workload.jpg",
+        "caption": "Workload per person per week, with heavy weeks marked.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-team-planner-overview.jpg",
+        "caption": "Department overview for leadership: progress, campaigns and what is blocked.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Admin",
       "Team member",
@@ -2315,8 +2612,7 @@
         "name": "Valle-Sales-Planner-Backend-API",
         "public": false
       }
-    ],
-    "screensNote": "This is an internal system, so its screens are not published here. I can walk through it on a call, with operating data hidden."
+    ]
   },
   {
     "slug": "valle-connect",
@@ -2537,7 +2833,48 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "valle-transport-planner-request-form.jpg",
+        "caption": "The public transport request form, laid out like the paper form staff already knew.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-transport-planner-tracking.jpg",
+        "caption": "The private tracking page a requester receives, with vehicle and driver once confirmed.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-transport-planner-desk.jpg",
+        "caption": "Transport desk: requests waiting, today and the next seven days.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-transport-planner-requests.jpg",
+        "caption": "All requests for a period, searchable and exportable.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-transport-planner-fleet.jpg",
+        "caption": "Vehicles, drivers and saved places.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Requester",
       "Dispatcher",
@@ -2586,8 +2923,7 @@
         "name": "Valle-Transport-Planner-Backend-API",
         "public": false
       }
-    ],
-    "screensNote": "This is an internal system, so its screens are not published here. I can walk through it on a call, with operating data hidden."
+    ]
   },
   {
     "slug": "valle-project-controls",
@@ -2680,7 +3016,32 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "valle-project-controls-dashboard.jpg",
+        "caption": "Project dashboard: percent done against plan, schedule performance, critical tasks and the next milestone (sample project).",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-gantt.jpg",
+        "caption": "Interactive Gantt chart built from the imported Microsoft Project file.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-schedule-health.jpg",
+        "caption": "Schedule health: the 14 checks run against the programme.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Admin",
       "R&D team",
@@ -2729,8 +3090,7 @@
         "name": "Valle-RnD-Connect-Backend-API",
         "public": false
       }
-    ],
-    "screensNote": "This is an internal system, so its screens are not published here. I can walk through it on a call, with operating data hidden."
+    ]
   },
   {
     "slug": "valle-photo-finder",
@@ -2818,7 +3178,16 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "valle-photo-finder-upload.jpg",
+        "caption": "The kiosk screen: scan a face or upload a photo, and set how strict the match is.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Guest",
       "Kiosk operator"
@@ -2867,8 +3236,7 @@
         "name": "valle-face-recognition-backend",
         "public": false
       }
-    ],
-    "screensNote": "This system handles photographs of guests, so no screens or images from it are published."
+    ]
   },
   {
     "slug": "valle-iot-photo-upload",
@@ -2952,7 +3320,32 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "valle-iot-photo-upload-kiosk-ready.jpg",
+        "caption": "The upload box screen at an activity spot: pick the photographer, insert the card, press upload.",
+        "url": "",
+        "phone": false,
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "file": "valle-iot-photo-upload-kiosk-after-card.jpg",
+        "caption": "The same screen after a card has been copied.",
+        "url": "",
+        "phone": false,
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "file": "valle-iot-photo-upload-dashboard.jpg",
+        "caption": "Office dashboard: photos received per spot and per hour, and which boxes are online.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Photographer",
       "Dashboard admin",
@@ -3004,8 +3397,7 @@
         "name": "valle-iot-photo-backend",
         "public": false
       }
-    ],
-    "screensNote": "This is an internal system, so its screens are not published here. I can walk through it on a call, with operating data hidden."
+    ]
   },
   {
     "slug": "valle-basecamp",
@@ -3230,7 +3622,48 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "valle-company-profile-intro.jpg",
+        "caption": "Opening scene, drawn in particles, with the entry button and a skip option.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-company-profile-ride-acres.jpg",
+        "caption": "A scene from the scroll-driven ride through the park.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-company-profile-ride-zipline.jpg",
+        "caption": "The bicycle zipline scene of the ride.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-company-profile-purpose.jpg",
+        "caption": "A profile section, with its own PDF page to download.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-company-profile-unique.jpg",
+        "caption": "The section on what sets the park apart.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Visitor",
       "Admin"
@@ -3278,8 +3711,7 @@
         "name": "Valle-Company-Profile-Backend-API",
         "public": false
       }
-    ],
-    "screensNote": "Screens will be added once the profile is published by the park."
+    ]
   },
   {
     "slug": "valle-banana-plantation",
@@ -3367,7 +3799,56 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "valle-banana-plantation-home.jpg",
+        "caption": "Home page of the plantation ordering site.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-banana-plantation-plantation.jpg",
+        "caption": "The plantation page, telling the story from the slope to the bunch in six steps.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-banana-plantation-order.jpg",
+        "caption": "Step one of an order: choose the variety, colour and size, and add kilos to the order.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-banana-plantation-order-details.jpg",
+        "caption": "Step two: who is ordering, delivery or pickup, district and address.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-banana-plantation-order-placed.jpg",
+        "caption": "Confirmation with the order code the customer keeps.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-banana-plantation-track.jpg",
+        "caption": "Order tracking by code and phone number, with the five steps to delivery.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Customer",
       "Staff"
@@ -3414,8 +3895,7 @@
         "name": "valle-banana-backend",
         "public": false
       }
-    ],
-    "screensNote": "Screens will be added once the site is published by the park."
+    ]
   },
   {
     "slug": "valle-ecosystem-map",
@@ -5241,7 +5721,72 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "yemen-pfm-hackathon-welcome.jpg",
+        "caption": "Welcome screen of the mobile app for collecting budget data and sending it without an internet connection.",
+        "url": "Yemen PFM mobile app",
+        "phone": true,
+        "w": 780,
+        "h": 1688
+      },
+      {
+        "file": "yemen-pfm-hackathon-budget-data.jpg",
+        "caption": "Step 1 of the data form, where the officer selects organisation, project, fund, chapter, part, type and item.",
+        "url": "Yemen PFM mobile app",
+        "phone": true,
+        "w": 780,
+        "h": 1688
+      },
+      {
+        "file": "yemen-pfm-hackathon-details.jpg",
+        "caption": "Step 2 of the data form, where the officer enters period, payment date, amount and description, then saves and sends by SMS.",
+        "url": "Yemen PFM mobile app",
+        "phone": true,
+        "w": 780,
+        "h": 1688
+      },
+      {
+        "file": "yemen-pfm-hackathon-sms-request.jpg",
+        "caption": "Sent request view showing the entered record and the compact text message that carries it over the mobile network (demonstration data).",
+        "url": "Yemen PFM mobile app",
+        "phone": true,
+        "w": 780,
+        "h": 1688
+      },
+      {
+        "file": "yemen-pfm-hackathon-welcome.jpg",
+        "caption": "Welcome screen of the app prototype.",
+        "url": "",
+        "phone": true,
+        "w": 780,
+        "h": 1688
+      },
+      {
+        "file": "yemen-pfm-hackathon-budget-data.jpg",
+        "caption": "Step one of the budget form.",
+        "url": "",
+        "phone": true,
+        "w": 780,
+        "h": 1688
+      },
+      {
+        "file": "yemen-pfm-hackathon-details.jpg",
+        "caption": "Step two, ending with save and send by SMS.",
+        "url": "",
+        "phone": true,
+        "w": 780,
+        "h": 1688
+      },
+      {
+        "file": "yemen-pfm-hackathon-sms-request.jpg",
+        "caption": "The request as entered and the compact message that travels by SMS.",
+        "url": "",
+        "phone": true,
+        "w": 780,
+        "h": 1688
+      }
+    ],
     "roles": [
       "Field data collector",
       "Supervisor",
@@ -5479,6 +6024,38 @@
         "w": 1440,
         "h": 900,
         "phone": false
+      },
+      {
+        "file": "fintech-youth-summit-schedule.jpg",
+        "caption": "About section of the event site with the two-day schedule and venue beside the introduction.",
+        "url": "fintech youth summit / about",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "fintech-youth-summit-themes.jpg",
+        "caption": "Challenge themes section where participants read the three themes and download each challenge brief.",
+        "url": "fintech youth summit / themes",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "fintech-youth-summit-schedule.jpg",
+        "caption": "About page with the two event days, times and venue.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "fintech-youth-summit-themes.jpg",
+        "caption": "The three challenge themes, each with its brief to download.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
       }
     ],
     "roles": [
@@ -5710,7 +6287,40 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "supplier-order-invoice-system-orders.jpg",
+        "caption": "Orders table on the dashboard listing each purchase order with its reference, date, amount and status (demonstration data).",
+        "url": "localhost:4200/dashboard",
+        "phone": false,
+        "w": 1440,
+        "h": 543
+      },
+      {
+        "file": "supplier-order-invoice-system-invoices.jpg",
+        "caption": "Invoices table on the dashboard showing each invoice against its order, with payment status and hold reason (demonstration data).",
+        "url": "localhost:4200/dashboard",
+        "phone": false,
+        "w": 1440,
+        "h": 545
+      },
+      {
+        "file": "supplier-order-invoice-system-orders.jpg",
+        "caption": "Orders list after the legacy data was migrated to the new tables.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 543
+      },
+      {
+        "file": "supplier-order-invoice-system-invoices.jpg",
+        "caption": "Invoices with their order, status, hold reason and amount.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 545
+      }
+    ],
     "roles": [
       "Registered user"
     ],
@@ -5840,6 +6450,22 @@
         "w": 1440,
         "h": 900,
         "phone": false
+      },
+      {
+        "file": "quraan-in-creole-siparah-phone.jpg",
+        "caption": "Siparah page on a phone showing each verse in Creole beside the original Arabic.",
+        "url": "quraan in creole / siparah 1",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      },
+      {
+        "file": "quraan-in-creole-siparah-phone.jpg",
+        "caption": "A siparah on a phone, the Creole translation beside the Arabic verse by verse.",
+        "url": "",
+        "phone": true,
+        "w": 780,
+        "h": 1600
       }
     ],
     "roles": [
@@ -5955,6 +6581,38 @@
         "file": "edu-spark.jpg",
         "caption": "Topic cards on the home screen.",
         "url": "AI Edu-Spark",
+        "phone": true,
+        "w": 780,
+        "h": 1690
+      },
+      {
+        "file": "ai-edu-spark-home.jpg",
+        "caption": "Home screen of the Android app with topic cards the learner opens to start a lesson.",
+        "url": "AI Edu-Spark Android app",
+        "phone": true,
+        "w": 780,
+        "h": 1690
+      },
+      {
+        "file": "ai-edu-spark-chatbot.jpg",
+        "caption": "Chatbot screen where the learner types a question to the built-in assistant.",
+        "url": "AI Edu-Spark Android app",
+        "phone": true,
+        "w": 780,
+        "h": 1690
+      },
+      {
+        "file": "ai-edu-spark-home.jpg",
+        "caption": "Home screen of the app with one card per subject and life skill.",
+        "url": "",
+        "phone": true,
+        "w": 780,
+        "h": 1690
+      },
+      {
+        "file": "ai-edu-spark-chatbot.jpg",
+        "caption": "The built-in chatbot where a pupil asks a question in plain words.",
+        "url": "",
         "phone": true,
         "w": 780,
         "h": 1690
@@ -6185,7 +6843,56 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "muvote-e-voting-home.jpg",
+        "caption": "Public home page of the e-voting system, explaining online voting, nomination and statistics.",
+        "url": "muvoting.netlify.app",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "muvote-e-voting-vault.jpg",
+        "caption": "Voting page where the voter enters a unique ID and password and then picks one candidate.",
+        "url": "muvoting / vote",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "muvote-e-voting-nomination.jpg",
+        "caption": "Candidates page listing the nominees a voter can choose from (demonstration data).",
+        "url": "muvoting / candidates",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "muvote-e-voting-home.jpg",
+        "caption": "Home page of the e-voting site.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "muvote-e-voting-nomination.jpg",
+        "caption": "The list of nominees shown to voters.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "muvote-e-voting-vault.jpg",
+        "caption": "The ballot: the voter proves identity, picks one candidate and submits.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Voter",
       "Administrator"
@@ -6300,7 +7007,24 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "student-information-system-login.jpg",
+        "caption": "Sign-in window of the desktop application, where a user signs in or creates an account.",
+        "url": "Student Information System (Windows desktop app)",
+        "phone": false,
+        "w": 392,
+        "h": 482
+      },
+      {
+        "file": "student-information-system-login.jpg",
+        "caption": "Sign-in window of the desktop application.",
+        "url": "",
+        "phone": false,
+        "w": 392,
+        "h": 482
+      }
+    ],
     "roles": [
       "Administrator",
       "Student"
@@ -6415,7 +7139,56 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "java-web-banking-demo-login.jpg",
+        "caption": "Login page of the banking demo, where the customer signs in with email and password.",
+        "url": "localhost / moushaifah-bank / login",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "java-web-banking-demo-register.jpg",
+        "caption": "Registration page where a new customer creates a profile with a security answer for password reset (demonstration data).",
+        "url": "localhost / moushaifah-bank / register",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "java-web-banking-demo-dashboard.jpg",
+        "caption": "Customer dashboard showing the savings account balance, account status and recent transactions (demonstration data).",
+        "url": "localhost / moushaifah-bank / dashboard",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "java-web-banking-demo-login.jpg",
+        "caption": "Login page of the demonstration bank.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "java-web-banking-demo-register.jpg",
+        "caption": "Registration form with a security question for password reset.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "java-web-banking-demo-dashboard.jpg",
+        "caption": "Customer dashboard with the account balance and recent transactions.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Bank customer"
     ],
@@ -6513,7 +7286,40 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "taxi-booking-innoved-home.jpg",
+        "caption": "Landing page of the transport reservation system, where a visitor registers, signs in or goes straight to booking.",
+        "url": "transport reservation / home",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "taxi-booking-innoved-booking.jpg",
+        "caption": "Booking form where the passenger enters pickup address, destination, date and time (demonstration data).",
+        "url": "transport reservation / book now",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "taxi-booking-innoved-home.jpg",
+        "caption": "Landing page with registration, login and the booking shortcut.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "taxi-booking-innoved-booking.jpg",
+        "caption": "Booking form: passenger, pickup address, date and time.",
+        "url": "",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Passenger",
       "Admin"

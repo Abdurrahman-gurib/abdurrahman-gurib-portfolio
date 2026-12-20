@@ -26,9 +26,14 @@
     </div>
     <% }) %>
 
-    <h2>Recognition</h2>
-    <% profile.recognition.forEach(function (r) { %>
-    <div class="job"><time><%= r.year %></time><div><h3><%= r.title %></h3><% if (r.note) { %><p><%= r.note %></p><% } %></div></div>
+    <h2 id="hackathons">Hackathons and competitions</h2>
+    <% profile.hackathons.forEach(function (r) { %>
+    <div class="job"><time><%= r.year %></time><div><h3><%= r.title %></h3><p><%= r.note %><% if (r.slug) { %> <a href="/work/<%= r.slug %>">See the entry</a><% } %></p></div></div>
+    <% }) %>
+
+    <h2 id="clubs">Clubs, awards and community</h2>
+    <% profile.clubs.forEach(function (r) { %>
+    <div class="job"><time><%= r.year %></time><div><h3><%= r.title %></h3><p><%= r.note %><% if (r.slug) { %> <a href="/work/<%= r.slug %>">See the entry</a><% } %></p></div></div>
     <% }) %>
   </div>
   <aside class="aside">

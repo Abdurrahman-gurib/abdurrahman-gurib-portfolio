@@ -145,6 +145,23 @@
   </div>
 </section>
 
+<section class="band dark">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Hackathons, clubs and awards</h2>
+        <p>I have led teams under a deadline on three continents, and started two student clubs along the way.</p>
+      </div>
+      <a class="more" href="/about#hackathons">Full background</a>
+    </div>
+    <ul class="honours">
+      <% profile.hackathons.concat(profile.clubs.slice(0, 3)).forEach(function (r) { %>
+      <li data-rise><time><%= r.year %></time><div><h3><% if (r.slug) { %><a href="/work/<%= r.slug %>"><%= r.title %></a><% } else { %><%= r.title %><% } %></h3><p><%= r.note %></p></div></li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
 <section class="band">
   <div class="wrap">
     <div class="head">

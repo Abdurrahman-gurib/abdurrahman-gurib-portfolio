@@ -48,15 +48,20 @@
   <div class="wrap">
     <div class="head">
       <div>
-        <h2>Who I work for in Mauritius</h2>
-        <p>Any business with customers, stock, staff or money to keep track of. These are the ones I know best.</p>
+        <h2>What I set up, by type of business</h2>
+        <p>Any business with customers, stock, staff or money to keep track of. Find yours and see exactly what I would put in place.</p>
       </div>
     </div>
-    <ul class="inds">
+    <div class="biz">
       <% services.industries.forEach(function (i) { %>
-      <li data-rise><a href="/work?sector=<%= encodeURIComponent(i.sector) %>"><h3><%= i.name %></h3><p><%= i.need %></p><span>See related work</span></a></li>
+      <article data-rise>
+        <h3><%= i.name %></h3>
+        <p><%= i.need %></p>
+        <ul><% i.offers.forEach(function (o) { %><li><%= o %></li><% }) %></ul>
+        <a href="/work?sector=<%= encodeURIComponent(i.sector) %>">See related work</a>
+      </article>
       <% }) %>
-    </ul>
+    </div>
   </div>
 </section>
 
