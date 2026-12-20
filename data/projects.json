@@ -2013,7 +2013,32 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "valle-whatsapp-concierge-overview.jpg",
+        "caption": "The overview of the WTM London dashboard, with QR scans, leads, waiting guests and scans per day and hour (demonstration data).",
+        "url": "wtm london dashboard / overview",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-whatsapp-concierge-leads-board.jpg",
+        "caption": "The sales board, where reservation leads move between New, Contacted, Quoted and Confirmed (demonstration data).",
+        "url": "wtm london dashboard / sales",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-whatsapp-concierge-conversation.jpg",
+        "caption": "The guest list with one conversation open, showing the bot's replies and a reply from the sales desk (demonstration data).",
+        "url": "wtm london dashboard / guests",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Guests",
       "Agents",
@@ -2067,8 +2092,7 @@
         "name": "WTM-London-Frontend",
         "public": false
       }
-    ],
-    "screensNote": "This is an internal system, so its screens are not published here. I can walk through it on a call, with operating data hidden."
+    ]
   },
   {
     "slug": "valle-park-website",
@@ -2169,51 +2193,51 @@
     "shots": [
       {
         "file": "valle-park-website-home.jpg",
-        "caption": "Home page of the park website.",
-        "url": "",
+        "caption": "The home page of the rebuilt park website, where a visitor searches activities or starts a booking.",
+        "url": "web-production-ff60b.up.railway.app",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
-        "file": "valle-park-website-home-phone.jpg",
-        "caption": "The home page on a phone.",
-        "url": "",
-        "phone": true,
-        "w": 780,
-        "h": 1600
-      },
-      {
         "file": "valle-park-website-experience.jpg",
-        "caption": "An activity page with its routes and price list.",
-        "url": "",
+        "caption": "The Zipline Adventures page with its description, price list and an Add button for each route.",
+        "url": "web-production-ff60b.up.railway.app/activities/zipline",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-park-website-my-day.jpg",
-        "caption": "My Day planner: the activities chosen so far and the running total.",
-        "url": "",
+        "caption": "The My Day planner after two activities were added, with guest counts and a running total.",
+        "url": "web-production-ff60b.up.railway.app/activities/luge",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-park-website-booking-build.jpg",
-        "caption": "Booking flow, step one: build the day from the activities.",
-        "url": "",
+        "caption": "The first step of booking, where the visitor taps the activities that make up the day.",
+        "url": "web-production-ff60b.up.railway.app/booking",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-park-website-booking-details.jpg",
-        "caption": "Booking flow: date, arrival time and guest details.",
-        "url": "",
+        "caption": "The date, arrival time and contact step of the booking, filled with a fictional guest and not submitted (demonstration data).",
+        "url": "web-production-ff60b.up.railway.app/booking",
         "phone": false,
         "w": 1440,
         "h": 900
+      },
+      {
+        "file": "valle-park-website-home-phone.jpg",
+        "caption": "The home page on a phone, with the booking and explore buttons fixed at the bottom of the screen.",
+        "url": "web-production-ff60b.up.railway.app",
+        "phone": true,
+        "w": 780,
+        "h": 1600
       }
     ],
     "roles": [
@@ -2369,32 +2393,32 @@
     "shots": [
       {
         "file": "valle-qr-vouchers-winner-entry.jpg",
-        "caption": "The radio partner enters the winner of the day.",
-        "url": "",
+        "caption": "The media partner's screen for entering the day's winner, with the voucher terms shown beside the form (demonstration data).",
+        "url": "marketing connect / new winner",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-qr-vouchers-voucher-list.jpg",
-        "caption": "All vouchers with their status, and the export to Excel.",
-        "url": "",
+        "caption": "The marketing team's list of vouchers with their reference, validity and status (demonstration data).",
+        "url": "marketing connect / vouchers",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-qr-vouchers-public-voucher.jpg",
-        "caption": "The voucher as the winner receives it.",
-        "url": "",
+        "caption": "The page a winner opens from the link, showing the voucher with its QR code (demonstration data).",
+        "url": "marketing connect / voucher",
         "phone": false,
         "w": 1440,
         "h": 808
       },
       {
         "file": "valle-qr-vouchers-cashier-redeemed.jpg",
-        "caption": "The cashier scans the voucher and it is marked used.",
-        "url": "",
+        "caption": "The cashier's scan screen after a voucher was redeemed, with the list of the last vouchers used (demonstration data).",
+        "url": "marketing connect / scan",
         "phone": false,
         "w": 1440,
         "h": 900
@@ -2728,7 +2752,48 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "valle-connect-home.jpg",
+        "caption": "The staff home page, where employees open the hub, the academy or follow up a request by its reference.",
+        "url": "valle connect / home",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-it-ticket-form.jpg",
+        "caption": "The IT support request form, filled in by a staff member to report a problem (demonstration data).",
+        "url": "valle connect / it support",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-incident-report.jpg",
+        "caption": "The incident report form used by supervisors to record an accident.",
+        "url": "valle connect / incident report",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-board-room-3d.jpg",
+        "caption": "The 3D view of the board room in the booking page, which shows the seats and which ones are taken.",
+        "url": "valle connect / board room",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-it-admin.jpg",
+        "caption": "The IT back office, where tickets are filtered, assigned to a technician and followed to resolution (demonstration data).",
+        "url": "valle connect / it back office",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Employee",
       "IT administrator",
@@ -2780,8 +2845,7 @@
         "name": "Valle-Connect-Backend",
         "public": false
       }
-    ],
-    "screensNote": "This is an internal system, so its screens are not published here. I can walk through it on a call, with operating data hidden."
+    ]
   },
   {
     "slug": "valle-transport-planner",
@@ -3213,8 +3277,8 @@
     "shots": [
       {
         "file": "valle-photo-finder-upload.jpg",
-        "caption": "The kiosk screen: scan a face or upload a photo, and set how strict the match is.",
-        "url": "",
+        "caption": "The kiosk in upload mode before any search, where a guest drops a photo and sets how close the matches must be.",
+        "url": "valle photo finder / kiosk",
         "phone": false,
         "w": 1440,
         "h": 900
@@ -3355,24 +3419,24 @@
     "shots": [
       {
         "file": "valle-iot-photo-upload-kiosk-ready.jpg",
-        "caption": "The upload box screen at an activity spot: pick the photographer, insert the card, press upload.",
-        "url": "",
+        "caption": "The screen on the upload box at a photo spot, where the photographer picks a name and presses Upload Card.",
+        "url": "upload box / kiosk screen",
         "phone": false,
         "w": 1280,
         "h": 720
       },
       {
         "file": "valle-iot-photo-upload-kiosk-after-card.jpg",
-        "caption": "The same screen after a card has been copied.",
-        "url": "",
+        "caption": "The same screen after a card was sent, listing the recent cards and how many photos each held (demonstration data).",
+        "url": "upload box / kiosk screen",
         "phone": false,
         "w": 1280,
         "h": 720
       },
       {
         "file": "valle-iot-photo-upload-dashboard.jpg",
-        "caption": "Office dashboard: photos received per spot and per hour, and which boxes are online.",
-        "url": "",
+        "caption": "The office dashboard with photos received per spot and per hour and the state of each upload box (demonstration data).",
+        "url": "valle photo upload / dashboard",
         "phone": false,
         "w": 1440,
         "h": 900
@@ -3522,7 +3586,48 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "valle-basecamp-login.jpg",
+        "caption": "The sign-in screen of the staff induction, where a new employee enters an employee code and password.",
+        "url": "valle academy / sign in",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-basecamp-trail.jpg",
+        "caption": "The Day 1 Trail map with three missions done and the fourth marked as the current one (demonstration data).",
+        "url": "valle academy / day 1 trail",
+        "phone": false,
+        "w": 1440,
+        "h": 600
+      },
+      {
+        "file": "valle-basecamp-mission-step.jpg",
+        "caption": "The Learn step of a safety mission, with the key rules a new employee reads before the check.",
+        "url": "valle academy / safety first",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-basecamp-knowledge-check.jpg",
+        "caption": "The Check step of the same mission, where the employee answers a question to earn points.",
+        "url": "valle academy / safety first",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-basecamp-hr-dashboard.jpg",
+        "caption": "The HR induction dashboard, with joiners registered, on the trail and cleared, and completion by mission (demonstration data).",
+        "url": "valle academy / hr dashboard",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Employee",
       "Head of department",
@@ -3564,8 +3669,7 @@
         "name": "valle-academy-induction",
         "public": false
       }
-    ],
-    "screensNote": "This is an internal system, so its screens are not published here. I can walk through it on a call, with operating data hidden."
+    ]
   },
   {
     "slug": "valle-company-profile",
@@ -3657,40 +3761,40 @@
     "shots": [
       {
         "file": "valle-company-profile-intro.jpg",
-        "caption": "Opening scene, drawn in particles, with the entry button and a skip option.",
-        "url": "",
+        "caption": "The intro screen of the company profile, drawn in particles, where the visitor clicks to start the ride.",
+        "url": "valle company profile / intro",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-company-profile-ride-acres.jpg",
-        "caption": "A scene from the scroll-driven ride through the park.",
-        "url": "",
+        "caption": "An early moment of the scroll ride, where the park is introduced as 450 acres while the quad drives on.",
+        "url": "valle company profile / ride",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-company-profile-ride-zipline.jpg",
-        "caption": "The bicycle zipline scene of the ride.",
-        "url": "",
+        "caption": "The bicycle zipline station of the ride, with the towers and lines built from particles.",
+        "url": "valle company profile / ride",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-company-profile-purpose.jpg",
-        "caption": "A profile section, with its own PDF page to download.",
-        "url": "",
+        "caption": "The Our Purpose section of the profile that follows the ride, with a button to download that page as a PDF.",
+        "url": "valle company profile / profile",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-company-profile-unique.jpg",
-        "caption": "The section on what sets the park apart.",
-        "url": "",
+        "caption": "The What Makes Us Unique section, listing the park's main attractions.",
+        "url": "valle company profile / profile",
         "phone": false,
         "w": 1440,
         "h": 900
@@ -3834,48 +3938,48 @@
     "shots": [
       {
         "file": "valle-banana-plantation-home.jpg",
-        "caption": "Home page of the plantation ordering site.",
-        "url": "",
-        "phone": false,
-        "w": 1440,
-        "h": 900
-      },
-      {
-        "file": "valle-banana-plantation-plantation.jpg",
-        "caption": "The plantation page, telling the story from the slope to the bunch in six steps.",
-        "url": "",
+        "caption": "The home page of the plantation shop, where a customer starts an order or tracks one.",
+        "url": "valle banana plantation / home",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-banana-plantation-order.jpg",
-        "caption": "Step one of an order: choose the variety, colour and size, and add kilos to the order.",
-        "url": "",
+        "caption": "The order page with a variety, colour and size chosen and added to the order (demonstration data).",
+        "url": "valle banana plantation / order",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-banana-plantation-order-details.jpg",
-        "caption": "Step two: who is ordering, delivery or pickup, district and address.",
-        "url": "",
+        "caption": "The customer details step, where the buyer chooses delivery or pickup and gives an address (demonstration data).",
+        "url": "valle banana plantation / order",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-banana-plantation-order-placed.jpg",
-        "caption": "Confirmation with the order code the customer keeps.",
-        "url": "",
+        "caption": "The confirmation screen with the order code the customer keeps to follow the order (demonstration data).",
+        "url": "valle banana plantation / order",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-banana-plantation-track.jpg",
-        "caption": "Order tracking by code and phone number, with the five steps to delivery.",
-        "url": "",
+        "caption": "The tracking page, where the order code and phone number show each step from received to delivered (demonstration data).",
+        "url": "valle banana plantation / track",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-banana-plantation-plantation.jpg",
+        "caption": "The plantation page, which explains in six steps how a banana grows from the ground to the bunch.",
+        "url": "valle banana plantation / plantation",
         "phone": false,
         "w": 1440,
         "h": 900
