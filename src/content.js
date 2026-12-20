@@ -20,7 +20,8 @@ function load() {
     position: i + 1,
     ref: p.ref || `AG-${String(i + 1).padStart(3, '0')}`
   }));
-  cache = { profile, archive, projects };
+  const services = read('services.json');
+  cache = { profile, archive, projects, services };
   return cache;
 }
 
@@ -36,6 +37,7 @@ module.exports = {
   profile: () => load().profile,
   archive: () => load().archive,
   projects: () => load().projects,
+  services: () => load().services,
   categories: () => CATEGORIES,
   category: (key) => CATEGORIES.find((c) => c.key === key) || null
 };

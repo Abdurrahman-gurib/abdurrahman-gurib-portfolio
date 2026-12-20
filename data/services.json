@@ -1,0 +1,636 @@
+{
+  "heading": "One engineer for the whole system",
+  "intro": "Most businesses in Mauritius do not need five suppliers. They need one person who can build the website, connect the till, reconcile the money, secure the network and train the staff. This is everything I take on, with the projects where you can see it done.",
+  "strip": [
+    "Websites",
+    "Mobile apps",
+    "Point of sale",
+    "Payment gateways",
+    "Reconciliation",
+    "E-invoicing",
+    "ERP integration",
+    "Data migration",
+    "Payroll and HR",
+    "Accounting",
+    "E-commerce",
+    "Store and stock",
+    "Fleet and fuel",
+    "WhatsApp automation",
+    "AI agents",
+    "Face recognition",
+    "IoT devices",
+    "CCTV and turnstiles",
+    "Networks",
+    "Cyber security",
+    "Laptop repair",
+    "Staff training"
+  ],
+  "groups": [
+    {
+      "key": "build",
+      "label": "Software built for your business",
+      "items": [
+        {
+          "key": "web",
+          "title": "Websites and web applications",
+          "line": "A site that brings in bookings and orders, and a back office your own team can run.",
+          "points": [
+            {
+              "t": "Company and brand websites",
+              "d": "Fast pages in several languages, written and designed for your trade, with photos and prices your team edits without calling me."
+            },
+            {
+              "t": "Online booking and reservations",
+              "d": "Tables, tours, activities or appointments with live availability, QR confirmation and a private link for the guest to change the booking."
+            },
+            {
+              "t": "Online ordering and e-commerce",
+              "d": "Catalogue, basket, checkout, delivery or collection, order tracking and stock that goes down as you sell."
+            },
+            {
+              "t": "Customer and partner portals",
+              "d": "Tour operators, agents, suppliers or members sign in to their own space with their own prices and statements."
+            },
+            {
+              "t": "Back office",
+              "d": "One screen for today: bookings, orders, money, messages and staff accounts with the right access for each role."
+            }
+          ],
+          "seen": [
+            "volcan-restaurant",
+            "valle-wave",
+            "valle-park-website",
+            "fayyaz-autos",
+            "south-gate-travel",
+            "bello-grill-burgers"
+          ]
+        },
+        {
+          "key": "mobile",
+          "title": "Mobile apps",
+          "line": "Android and iPhone apps for staff on the floor and customers on the move.",
+          "points": [
+            {
+              "t": "Staff apps that work offline",
+              "d": "Mechanics, guides and store keepers keep working with no signal. Entries queue on the phone and sync when the network returns."
+            },
+            {
+              "t": "Customer apps",
+              "d": "Booking, loyalty, order tracking and notifications under your own brand."
+            },
+            {
+              "t": "Scanning with the phone camera",
+              "d": "QR tickets, vouchers, stock labels and vehicle plates read by the phone, with no extra hardware to buy."
+            },
+            {
+              "t": "Installable web apps",
+              "d": "For a smaller budget, an app that installs from the browser and behaves like a native one."
+            }
+          ],
+          "seen": [
+            "valle-garage",
+            "dilowatch",
+            "ai-edu-spark",
+            "earthquake-alert-app"
+          ]
+        },
+        {
+          "key": "pos",
+          "title": "Point of sale and store management",
+          "line": "A till your cashier learns in ten minutes, tied to the stock room behind it.",
+          "points": [
+            {
+              "t": "Point of sale",
+              "d": "Runs in a browser on a tablet or PC. Prices come from the server, so nobody can change one at the till."
+            },
+            {
+              "t": "Day opening and closing",
+              "d": "Opening float, cash count, card and mobile money totals, variance explained and the day locked so it cannot be edited afterwards."
+            },
+            {
+              "t": "Store and stock management",
+              "d": "Main store, outlets, minimum levels, low stock and zero stock lists, stock takes and exports to Excel."
+            },
+            {
+              "t": "Requisitions and issuing",
+              "d": "An outlet requests stock, the store keeper approves and issues it, and both sides see what moved and when."
+            },
+            {
+              "t": "Purchase requests and purchase orders",
+              "d": "Staff raise a request, a manager approves, the order goes to the supplier and receiving closes the loop."
+            },
+            {
+              "t": "Recipes and costing",
+              "d": "Each dish or pastry deducts its ingredients, so you know the real cost of what you sell."
+            },
+            {
+              "t": "Connecting an existing till",
+              "d": "If you already have a POS, I sync its sales into your reports and stock instead of replacing it."
+            }
+          ],
+          "seen": [
+            "valle-fnb-connect",
+            "bello-grill-burgers",
+            "volcan-restaurant",
+            "valle-park-management",
+            "supplier-order-invoice-system"
+          ]
+        },
+        {
+          "key": "fleet",
+          "title": "Garage, fleet and fuel management",
+          "line": "Six working areas in one system: mechanics, spare parts, wheels, fuel, vehicle entry and exit, and the administrator and guest portals.",
+          "points": [
+            {
+              "t": "Vehicle register",
+              "d": "Each vehicle with photo, type, plate, owner, history and its entries and exits."
+            },
+            {
+              "t": "Repair and assessment tickets",
+              "d": "The mechanic records the fault and the conclusion, parts are issued against the ticket and the cost adds itself up."
+            },
+            {
+              "t": "Parts inventory",
+              "d": "Stock by category and location, reorder levels, low and zero stock lists."
+            },
+            {
+              "t": "Fuel management",
+              "d": "Petrol and diesel reserves, refills, distribution per vehicle and live deduction from the tank."
+            },
+            {
+              "t": "Wheels and tyres",
+              "d": "Wheel stock by size, mechanic requests, issuing by the store and period reports."
+            },
+            {
+              "t": "Inspections and dashboard",
+              "d": "Daily checklists before a vehicle goes out, and one dashboard for fuel, visits, repairs, stock and cost."
+            }
+          ],
+          "seen": [
+            "valle-garage",
+            "valle-transport-planner",
+            "fayyaz-autos",
+            "taxi-booking-innoved"
+          ]
+        },
+        {
+          "key": "internal",
+          "title": "HR, payroll, accounting and internal systems",
+          "line": "The forms, approvals and registers that still live on paper and in spreadsheets.",
+          "points": [
+            {
+              "t": "HR requests and employee records",
+              "d": "Leave, letters, forms, incident reports and onboarding, each with an approval trail."
+            },
+            {
+              "t": "Payroll",
+              "d": "Attendance to payslip: salary rules, overtime, deductions, statutory contributions and bank files. I spent two years building payroll and HR software at SD Worx."
+            },
+            {
+              "t": "Accounting and finance desks",
+              "d": "Credit sales, invoices, monthly statements, commissions, day locking and exports for your accountant."
+            },
+            {
+              "t": "IT helpdesk and equipment",
+              "d": "Tickets, equipment register, who holds which laptop and what is due for replacement."
+            },
+            {
+              "t": "Marketing and project planning",
+              "d": "Media calendars, task boards, approvals, workload, Gantt charts and reports for management."
+            },
+            {
+              "t": "Staff induction and training portals",
+              "d": "New joiners follow a trail of clips, quizzes and sign-offs, and HR sees who is cleared to work."
+            }
+          ],
+          "seen": [
+            "valle-connect",
+            "valle-finance-connect",
+            "valle-team-planner",
+            "valle-project-controls",
+            "valle-basecamp",
+            "student-information-system"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "money",
+      "label": "Money, integration and data",
+      "items": [
+        {
+          "key": "payments",
+          "title": "Payment gateways, reconciliation and e-invoicing",
+          "line": "Money collected online and at the counter, matched to the bank, and invoiced the way the MRA asks.",
+          "points": [
+            {
+              "t": "Payment gateway integration",
+              "d": "Card and mobile payments connected to your website, app or till, with refunds, failed payments and receipts handled properly."
+            },
+            {
+              "t": "Pay on arrival and deposits",
+              "d": "Bookings held with or without payment, payment plans and balances due, all visible to the cashier."
+            },
+            {
+              "t": "Reconciliation",
+              "d": "Sales in the POS matched against the gateway settlement, the bank statement and credit accounts. Differences are listed, not hidden."
+            },
+            {
+              "t": "E-invoicing",
+              "d": "Invoices issued in the structured format required for MRA e-invoicing, sent from your till, ERP or billing system."
+            },
+            {
+              "t": "Banking and transfers",
+              "d": "I built SWIFT, MACSS, direct debit and funds transfer changes on a core banking system at MCB, so I know what your bank expects."
+            }
+          ],
+          "seen": [
+            "valle-finance-connect",
+            "valle-expo-qr",
+            "valle-fnb-connect",
+            "volcan-restaurant",
+            "risklens"
+          ]
+        },
+        {
+          "key": "erp",
+          "title": "ERP integration and data migration",
+          "line": "Your systems talking to each other, and years of old data moved without loss.",
+          "points": [
+            {
+              "t": "ERP integration",
+              "d": "Sales, stock, customers and invoices passed between your ERP, accounting package, POS and website through documented interfaces."
+            },
+            {
+              "t": "Data migration",
+              "d": "From spreadsheets, Access, an old POS or a retired system into a clean database, with counts and totals checked before and after."
+            },
+            {
+              "t": "APIs between systems",
+              "d": "Secure interfaces so a partner, a supplier or a second branch can exchange data with you."
+            },
+            {
+              "t": "Taking over an existing system",
+              "d": "I read the code somebody else left, document it, fix what is broken and keep it running."
+            },
+            {
+              "t": "Cloud, hosting and backups",
+              "d": "Azure, Docker, automated releases and nightly backups that I test by restoring them."
+            }
+          ],
+          "seen": [
+            "valle-finance-connect",
+            "valle-fnb-connect",
+            "supplier-order-invoice-system",
+            "valle-project-controls",
+            "valle-ecosystem-map"
+          ]
+        },
+        {
+          "key": "data",
+          "title": "Dashboards and reports",
+          "line": "The figures a manager needs each morning, without waiting for someone to build a spreadsheet.",
+          "points": [
+            {
+              "t": "Live dashboards",
+              "d": "Sales, bookings, stock, fuel and cash for today, this week and against last year."
+            },
+            {
+              "t": "Power BI",
+              "d": "Reports for Finance and management, built on your real database."
+            },
+            {
+              "t": "Forecasts",
+              "d": "Demand and revenue projections with an honest range, not a single optimistic number."
+            },
+            {
+              "t": "Exports",
+              "d": "Every report leaves as Excel, CSV or PDF, so your data is never locked in."
+            }
+          ],
+          "seen": [
+            "valle-expo-qr",
+            "valle-garage",
+            "purchase-intention-study",
+            "valle-team-planner"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "smart",
+      "label": "AI, automation and devices",
+      "items": [
+        {
+          "key": "ai",
+          "title": "Artificial intelligence",
+          "line": "AI where it saves staff time, with a person still in charge of the answer.",
+          "points": [
+            {
+              "t": "Assistants and agents",
+              "d": "A chat assistant that answers from your own menu, prices and policies, and hands over to a colleague when it should."
+            },
+            {
+              "t": "Face recognition",
+              "d": "A guest looks at a kiosk camera and finds their own photos among thousands taken during the day."
+            },
+            {
+              "t": "Documents and quotations",
+              "d": "Quotes, itineraries and summaries drafted from your data, for a member of staff to check and send."
+            },
+            {
+              "t": "Prediction and scoring",
+              "d": "Models that flag risky transactions, forecast demand or rank leads, with the reasoning shown."
+            },
+            {
+              "t": "Photo and voice",
+              "d": "Reading a photo or a voice note and turning it into a structured record."
+            }
+          ],
+          "seen": [
+            "valle-photo-finder",
+            "south-gate-travel",
+            "risklens",
+            "dilowatch",
+            "cyberguard-ai",
+            "ai-travel-planner",
+            "sepsistrust"
+          ]
+        },
+        {
+          "key": "whatsapp",
+          "title": "WhatsApp automation",
+          "line": "Your customers already live on WhatsApp. Your business can answer them there, day and night.",
+          "points": [
+            {
+              "t": "WhatsApp concierge",
+              "d": "A menu with instant answers, an AI reply for free questions, voice notes understood and a handover to staff."
+            },
+            {
+              "t": "Tickets and passes by WhatsApp",
+              "d": "A QR pass, booking confirmation or receipt sent to the guest the moment they pay."
+            },
+            {
+              "t": "Alerts for staff",
+              "d": "New booking, low stock, failed payment or an incident, sent to the right group."
+            },
+            {
+              "t": "Workflows with n8n",
+              "d": "Repetitive steps between WhatsApp, email, Google Sheets and your systems done automatically."
+            }
+          ],
+          "seen": [
+            "valle-whatsapp-concierge",
+            "valle-expo-qr",
+            "volcan-restaurant",
+            "valle-wave"
+          ]
+        },
+        {
+          "key": "iot",
+          "title": "IoT, QR, kiosks and access control",
+          "line": "Small devices that connect the physical side of your business to the software.",
+          "points": [
+            {
+              "t": "QR tickets, vouchers and passes",
+              "d": "Issued once, scanned at the gate, impossible to use twice, working even when the internet drops."
+            },
+            {
+              "t": "Turnstiles and gates",
+              "d": "Entry opened by a valid ticket, bracelet or staff card, with every passage logged."
+            },
+            {
+              "t": "Connected devices",
+              "d": "Raspberry Pi and ESP32 boxes that upload photos, read sensors or report status from places with weak signal."
+            },
+            {
+              "t": "Self-service kiosks",
+              "d": "A touch screen for guests to order, check in or find their photos."
+            },
+            {
+              "t": "Bracelets and cashless wallets",
+              "d": "Guests pay and check in with a wristband, and you see every movement."
+            }
+          ],
+          "seen": [
+            "valle-iot-photo-upload",
+            "valle-photo-finder",
+            "valle-qr-vouchers",
+            "valle-expo-qr",
+            "valle-park-management"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "protect",
+      "label": "Security, infrastructure and support",
+      "items": [
+        {
+          "key": "security",
+          "title": "Cyber security",
+          "line": "I hold a BSc Honours in Cyber Security and test systems the way an attacker would, then fix what I find.",
+          "points": [
+            {
+              "t": "Web and API penetration testing",
+              "d": "Your website, app or API tested with OWASP guidance and Burp Suite, with a report in plain language and a fix list by priority."
+            },
+            {
+              "t": "Vulnerability scanning",
+              "d": "Nessus scans of servers and network devices, findings ranked, fixed and scanned again to prove the fix worked."
+            },
+            {
+              "t": "Monitoring and SIEM",
+              "d": "Wazuh central logging and alerts, so a suspicious login or a changed file is seen the same day."
+            },
+            {
+              "t": "Endpoint protection",
+              "d": "Kaspersky or similar antivirus managed from one console, with policies and updates checked."
+            },
+            {
+              "t": "Secure code review",
+              "d": "I read the code of a system you already have and point to the risky parts before somebody else finds them."
+            },
+            {
+              "t": "Payment and data standards",
+              "d": "Controls aligned with ISO 27001, PCI DSS for card payments and the Data Protection Act: access, retention, encryption and audit trails."
+            },
+            {
+              "t": "Staff awareness",
+              "d": "Short sessions on phishing, passwords and safe use of company systems."
+            }
+          ],
+          "seen": [
+            "web-vulnerability-scanner",
+            "cyberguard-ai",
+            "casedesk",
+            "evidenceledger",
+            "muvote-e-voting"
+          ]
+        },
+        {
+          "key": "infra",
+          "title": "Networks, CCTV, telephony and IT infrastructure",
+          "line": "The cables, cameras and servers underneath, set up properly and documented.",
+          "points": [
+            {
+              "t": "Firewalls and network",
+              "d": "Fortinet FortiGate firewalls, Cisco switches, Wi-Fi coverage, guest and staff networks kept apart and remote access by VPN."
+            },
+            {
+              "t": "CCTV and IP cameras",
+              "d": "Hikvision and Dahua cameras and recorders, placement, remote viewing on the phone and storage sized for the days you must keep."
+            },
+            {
+              "t": "Microsoft 365 and Active Directory",
+              "d": "User accounts, licences, permissions, shared folders, email and an intranet for the office."
+            },
+            {
+              "t": "Telephony",
+              "d": "3CX phone systems: extensions, call routing, welcome messages and calls on the mobile app."
+            },
+            {
+              "t": "Servers, cloud and databases",
+              "d": "Azure and on-site servers, PostgreSQL, MySQL and SQL Server administration, backups and recovery."
+            },
+            {
+              "t": "Printers, tills and scanners",
+              "d": "Receipt printers, cash drawers, barcode and QR scanners connected to the software."
+            }
+          ],
+          "seen": [
+            "valle-iot-photo-upload",
+            "valle-connect"
+          ]
+        },
+        {
+          "key": "repair",
+          "title": "Laptop and computer repair and upgrades",
+          "line": "For the office or the home: faster machines and data kept safe.",
+          "points": [
+            {
+              "t": "Upgrades",
+              "d": "SSD and memory upgrades that give an old laptop several more years."
+            },
+            {
+              "t": "Repairs",
+              "d": "Screens, keyboards, batteries, charging ports, overheating and cleaning."
+            },
+            {
+              "t": "Windows and software",
+              "d": "Clean reinstall, licensed software set up, virus removal and speed tuning."
+            },
+            {
+              "t": "Data recovery and backup",
+              "d": "Files recovered from a failing drive where possible, and an automatic backup so it does not happen twice."
+            },
+            {
+              "t": "Buying advice",
+              "d": "What to buy for your budget and your work, before you spend."
+            }
+          ],
+          "seen": []
+        },
+        {
+          "key": "training",
+          "title": "Training, support and long-term care",
+          "line": "A system is only worth what your staff can do with it.",
+          "points": [
+            {
+              "t": "Staff training",
+              "d": "Each role trained on its own screens, in English, French or Creole, with a short written guide."
+            },
+            {
+              "t": "IT and coding training",
+              "d": "Workshops for teams and students: web development, databases, cyber security, AI tools and Excel."
+            },
+            {
+              "t": "Support after launch",
+              "d": "I stay reachable on WhatsApp, fix issues quickly and release improvements on a schedule you agree."
+            },
+            {
+              "t": "Monthly care",
+              "d": "Updates, backups, security patches and a short report of what was done."
+            },
+            {
+              "t": "Handover",
+              "d": "Documentation and source code delivered, so you are never tied to me against your will."
+            }
+          ],
+          "seen": [
+            "valle-basecamp",
+            "msc-learning-labs"
+          ]
+        }
+      ]
+    }
+  ],
+  "industries": [
+    {
+      "name": "Restaurants, snacks and pastry shops",
+      "need": "Online menu and ordering, table booking, till, kitchen screen, recipes and nightly cash-up.",
+      "sector": "Restaurants and food"
+    },
+    {
+      "name": "Tourism, attractions and activities",
+      "need": "Tickets and time slots, QR check-in, waivers, tour operator portal, guest photos and WhatsApp replies.",
+      "sector": "Tourism and attractions"
+    },
+    {
+      "name": "Hotels, villas and guest houses",
+      "need": "Direct bookings, concierge chat, transfers, activity sales and guest messaging.",
+      "sector": "Tourism and attractions"
+    },
+    {
+      "name": "Shops, supermarkets and e-commerce",
+      "need": "POS, stock, purchase orders, online shop, delivery and daily reconciliation.",
+      "sector": "Shops, stock and sales"
+    },
+    {
+      "name": "Garages, car dealers and fleets",
+      "need": "Stock catalogue, repair tickets, spare parts, fuel, wheels and vehicle history.",
+      "sector": "Vehicles and transport"
+    },
+    {
+      "name": "Taxi, transport and logistics",
+      "need": "Requests, dispatch, tracking links, commissions and driver statements.",
+      "sector": "Vehicles and transport"
+    },
+    {
+      "name": "SMEs and family businesses",
+      "need": "A website, invoicing, a simple stock and sales system, and someone to call when the laptop fails.",
+      "sector": "Shops, stock and sales"
+    },
+    {
+      "name": "Accounting, finance and insurance firms",
+      "need": "Client portals, statements, reconciliation, secure document exchange and audit trails.",
+      "sector": "Finance and banking"
+    },
+    {
+      "name": "Schools and training centres",
+      "need": "Student records, enrolment, learning portals, quizzes and certificates.",
+      "sector": "Education and training"
+    },
+    {
+      "name": "Clinics and health services",
+      "need": "Appointments, patient records with strict access, reminders and reports.",
+      "sector": "Health"
+    },
+    {
+      "name": "Events, marketing and agencies",
+      "need": "Campaign sites, vouchers, QR passes, media planning and automated testing.",
+      "sector": "Marketing and events"
+    },
+    {
+      "name": "Farms, plantations and producers",
+      "need": "Order taking, price lists, deliveries and traceability from field to customer.",
+      "sector": "Farming and environment"
+    },
+    {
+      "name": "Public bodies and NGOs",
+      "need": "Case management, citizen reporting, registers and compliance evidence.",
+      "sector": "Public sector and compliance"
+    }
+  ],
+  "credit": "Every system shown on this site was designed, written and deployed by Abdurrahman Noor-Ul-Haqq Gurib unless its entry says otherwise. Company names, logos and photographs belong to their owners and appear only to show the work done for them."
+}

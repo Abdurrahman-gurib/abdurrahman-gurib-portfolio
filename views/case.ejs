@@ -105,6 +105,10 @@
         </section>
         <% } %>
         <section>
+          <h2>credit</h2>
+          <p class="note"><% if (/group|team|joint|agency|RAPP/i.test(p.client)) { %>Built as part of a team. This entry describes the work as delivered and my part in it.<% } else { %>Design, code and deployment by <%= profile.shortName %>.<% } %> Names, logos and photographs shown belong to their owners.</p>
+        </section>
+        <section>
           <h2>share this entry</h2>
           <div class="qr"><img src="/qr/<%= p.slug %>.svg" alt="QR code for this case study" width="92" height="92"><p>Scan to open this page on a phone. Printing the page gives a clean PDF to send.</p></div>
         </section>

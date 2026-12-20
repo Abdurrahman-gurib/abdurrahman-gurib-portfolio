@@ -1,14 +1,16 @@
 <%- include('partials/head') %>
 
-<section class="opening">
+<section class="hero">
   <div class="wrap">
-    <div>
+    <div class="hero-main">
+      <p class="kicker rise-load"><span class="dot"></span>Available for projects across Mauritius</p>
       <h1 class="rise-load">I build the software a business <em>runs on.</em></h1>
       <p class="lede"><%= profile.lede %></p>
-      <p><%= profile.ledeSecond %></p>
+      <p class="hero-sub">Websites, mobile apps, point of sale, payments, ERP, AI, WhatsApp, security and the network underneath. One engineer, from the first conversation to the day your staff use it without me.</p>
       <div class="acts">
-        <a class="btn" href="/contact">Tell me what you need</a>
-        <a class="btn plain" href="/work">See all <%= total %> projects</a>
+        <a class="btn light" href="/contact">Tell me what you need</a>
+        <a class="btn ghost" href="/services">What I do</a>
+        <a class="btn ghost" href="/work">See <%= total %> projects</a>
       </div>
     </div>
     <aside class="card rise-load late" aria-label="Contact card">
@@ -27,6 +29,45 @@
         <p>Scan to open this portfolio on a phone, or pass it to a colleague.<br><a href="/contact.vcf">Save my contact card</a></p>
       </div>
     </aside>
+  </div>
+  <div class="wrap">
+    <dl class="stats">
+      <div><dt>years building software</dt><dd><span data-count="7">7</span>+</dd></div>
+      <div><dt>projects written up here</dt><dd><span data-count="<%= total %>"><%= total %></span></dd></div>
+      <div><dt>kinds of service</dt><dd><span data-count="<%= services.groups.reduce(function (a, g) { return a + g.items.length; }, 0) %>"><%= services.groups.reduce(function (a, g) { return a + g.items.length; }, 0) %></span></dd></div>
+      <div><dt>repositories behind them</dt><dd><span data-count="<%= archiveCount %>"><%= archiveCount %></span></dd></div>
+    </dl>
+  </div>
+  <div class="strip" aria-hidden="true">
+    <div class="strip-run">
+      <% for (var r = 0; r < 2; r++) { services.strip.forEach(function (w) { %><span><%= w %></span><% }); } %>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>What I can do for your business</h2>
+        <p>Software, money, automation, security and hardware under one roof. Each line opens the detail and the projects where it is already running.</p>
+      </div>
+      <a class="more" href="/services">All services in detail</a>
+    </div>
+    <% var sn = 0; services.groups.forEach(function (g) { %>
+    <h3 class="svc-label"><%= g.label %></h3>
+    <div class="svc-grid">
+      <% g.items.forEach(function (s) { sn += 1; %>
+      <a class="svc-card" href="/services#<%= s.key %>" data-rise>
+        <span class="svc-no"><%= String(sn).padStart(2, '0') %></span>
+        <h4><%= s.title %></h4>
+        <p><%= s.line %></p>
+        <ul><% s.points.slice(0, 5).forEach(function (pt) { %><li><%= pt.t %></li><% }) %></ul>
+        <span class="go">Details and examples</span>
+      </a>
+      <% }) %>
+    </div>
+    <% }) %>
   </div>
 </section>
 
@@ -88,24 +129,19 @@
   </div>
 </section>
 
-<section class="band">
+<section class="band tint">
   <div class="wrap">
     <div class="head">
       <div>
-        <h2>Find work close to your business</h2>
+        <h2>For any business in Mauritius</h2>
         <p>Pick the line of business nearest to yours to see what I have already built for it.</p>
       </div>
     </div>
-    <dl class="sectors">
-      <% profile.sectors.forEach(function (s) {
-           var hits = groups.flatMap(function (g) { return g.items; }).filter(function (p) { return (p.sectors || []).includes(s.key); });
-           if (!hits.length) return; %>
-      <div data-rise>
-        <dt><a href="/work?sector=<%= encodeURIComponent(s.key) %>"><%= s.key %></a></dt>
-        <dd><%- hits.slice(0, 5).map(function (p) { return '<a href="/work/' + p.slug + '">' + p.short + '</a>'; }).join(', ') %><%= hits.length > 5 ? ' and ' + (hits.length - 5) + ' more' : '' %></dd>
-      </div>
+    <ul class="inds">
+      <% services.industries.forEach(function (i) { %>
+      <li data-rise><a href="/work?sector=<%= encodeURIComponent(i.sector) %>"><h3><%= i.name %></h3><p><%= i.need %></p><span>See related work</span></a></li>
       <% }) %>
-    </dl>
+    </ul>
   </div>
 </section>
 
@@ -116,9 +152,13 @@
         <h2>The work register</h2>
         <p><%= total %> projects written up in full, drawn from <%= archiveCount %> repositories. Entries marked live can be opened and used today.</p>
       </div>
-      <a class="more" href="/archive">Repository archive</a>
+      <a class="more" href="/work">Open the full register</a>
     </div>
-    <%- include('partials/register', { groups: groups }) %>
+    <ul class="cats">
+      <% groups.forEach(function (g) { %>
+      <li data-rise><a href="/work?type=<%= g.key %>"><b><%= g.items.length %></b><h3><%= g.label %></h3><p><%= g.blurb %></p><span><%= g.items.slice(0, 4).map(function (p) { return p.short; }).join(', ') %><%= g.items.length > 4 ? ' and ' + (g.items.length - 4) + ' more' : '' %></span></a></li>
+      <% }) %>
+    </ul>
   </div>
 </section>
 

@@ -52,6 +52,7 @@ app.use((req, res, next) => {
   res.locals.site = SITE_URL;
   res.locals.profile = content.profile();
   res.locals.categories = content.categories();
+  res.locals.services = content.services();
   res.locals.path = req.path;
   res.locals.year = new Date().getFullYear();
   res.locals.title = null;
@@ -82,6 +83,7 @@ app.get('/', track, wrap(async (req, res) => {
     featured: projects.filter((p) => p.featured),
     groups: groupByCategory(projects),
     total: projects.length,
+    bySlug: Object.fromEntries(projects.map((p) => [p.slug, p])),
     archiveCount: content.archive().repos.length
   });
 }));
@@ -115,6 +117,15 @@ app.get('/work/:slug', track, wrap(async (req, res, next) => {
     cat: content.category(project.category),
     prev: i > 0 ? all[i - 1] : null,
     next: i >= 0 && i < all.length - 1 ? all[i + 1] : null
+  });
+}));
+
+app.get('/services', track, wrap(async (req, res) => {
+  const projects = await db.listProjects();
+  res.render('services', {
+    title: 'Services',
+    description: 'Websites, mobile apps, point of sale, payment gateways, reconciliation, e-invoicing, ERP integration, data migration, AI, WhatsApp automation, IoT, cyber security, networks, CCTV, laptop repair and training in Mauritius.',
+    bySlug: Object.fromEntries(projects.map((p) => [p.slug, p]))
   });
 }));
 
@@ -283,7 +294,7 @@ app.get('/robots.txt', (req, res) => {
 
 app.get('/sitemap.xml', wrap(async (req, res) => {
   const projects = await db.listProjects();
-  const urls = ['/', '/work', '/about', '/archive', '/contact', ...projects.map((p) => `/work/${p.slug}`)];
+  const urls = ['/', '/services', '/work', '/about', '/archive', '/contact', ...projects.map((p) => `/work/${p.slug}`)];
   res.type('application/xml').send(
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
       urls.map((u) => `  <url><loc>${SITE_URL}${u}</loc></url>`).join('\n') +

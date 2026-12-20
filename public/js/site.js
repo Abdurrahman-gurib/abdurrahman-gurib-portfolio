@@ -88,4 +88,28 @@
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
+  /* 5. Figures count up once when they come into view. */
+  var counts = document.querySelectorAll('[data-count]');
+  if (!calm && 'IntersectionObserver' in window && counts.length) {
+    var counter = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var end = parseInt(el.getAttribute('data-count'), 10) || 0;
+        var t0 = null;
+        var step = function (t) {
+          if (t0 === null) t0 = t;
+          var k = Math.min((t - t0) / 1100, 1);
+          el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+        counter.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    counts.forEach(function (el) { counter.observe(el); });
+  }
+
+  /* 6. Close the phone menu after a choice. */
+  if (nav) nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') nav.classList.remove('open'); });
 })();

@@ -482,7 +482,56 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "fayyaz-autos-home.jpg",
+        "caption": "Home page of the dealership site, where a visitor searches the stock by model, make and fuel.",
+        "url": "fayyaz autos / home",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "fayyaz-autos-stock.jpg",
+        "caption": "Cars for sale listing with filters for make, body type, fuel, gearbox and availability (catalogue data).",
+        "url": "fayyaz autos / cars",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "fayyaz-autos-car-detail.jpg",
+        "caption": "Car detail page with photo gallery, specifications and the enquiry, test drive and reserve form.",
+        "url": "fayyaz autos / cars / FA-3374",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "fayyaz-autos-finance.jpg",
+        "caption": "Finance page where the customer works out a monthly payment and applies for finance.",
+        "url": "fayyaz autos / finance",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "fayyaz-autos-admin-requests.jpg",
+        "caption": "Staff back office list of customer requests, with one request opened to call, update status and add notes (demonstration data).",
+        "url": "fayyaz autos / admin / requests",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "fayyaz-autos-admin-editor.jpg",
+        "caption": "Staff vehicle editor where the team updates a car's details, price, status and photos (catalogue data).",
+        "url": "fayyaz autos / admin / stock / FA-3374",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Buyers",
       "Showroom staff"
@@ -615,7 +664,56 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "south-gate-travel-home.jpg",
+        "caption": "Home page of the travel agency site with the trip search for packages, flights, Umrah and hotels.",
+        "url": "south gate travel / home",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "south-gate-travel-packages.jpg",
+        "caption": "Umrah and Hajj package listing with sorting and board basis filters (demonstration data).",
+        "url": "south gate travel / umrah",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "south-gate-travel-itinerary.jpg",
+        "caption": "Package detail with the day by day itinerary and the departure and traveller picker (demonstration data).",
+        "url": "south gate travel / package",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "south-gate-travel-booking-payment.jpg",
+        "caption": "Booking step two, where the traveller chooses to pay in full, a 30 percent deposit or three monthly payments (demonstration data).",
+        "url": "south gate travel / book",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "south-gate-travel-my-bookings.jpg",
+        "caption": "My bookings page showing upcoming trips, amounts paid and the next payment due (demonstration data).",
+        "url": "south gate travel / bookings",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "south-gate-travel-office.jpg",
+        "caption": "Staff back office dashboard with bookings, revenue, outstanding balances and the day's activity (demonstration data).",
+        "url": "south gate travel / office",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Travellers",
       "Agency staff"
@@ -4212,7 +4310,40 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "cyberguard-ai-dashboard.jpg",
+        "caption": "Overview dashboard with the 5x5 risk matrix, urgent open risks and the action queue (demonstration data).",
+        "url": "cyberguard ai / overview",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "cyberguard-ai-assets.jpg",
+        "caption": "Asset register where the analyst records systems in scope with type, criticality, product and version (demonstration data).",
+        "url": "cyberguard ai / assets",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "cyberguard-ai-assessment.jpg",
+        "caption": "Assessment page, risks tab, where the analyst creates risks and scores each version by likelihood and impact (demonstration data).",
+        "url": "cyberguard ai / assessment",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "cyberguard-ai-risk-register.jpg",
+        "caption": "Risk register listing every risk with likelihood, impact, score, band and approval status (demonstration data).",
+        "url": "cyberguard ai / risk register",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Organisation owner",
       "Assessor",
@@ -4357,7 +4488,56 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "dilowatch-report-phone.jpg",
+        "caption": "Citizen report screen on a phone, where a resident describes a drain problem by voice or text in English, French or Kreol.",
+        "url": "dilowatch / report",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      },
+      {
+        "file": "dilowatch-track.jpg",
+        "caption": "Case tracking page where the resident follows a report from submitted to closed (demonstration data).",
+        "url": "dilowatch / track",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "dilowatch-staff-dashboard.jpg",
+        "caption": "Staff operations dashboard with open cases, urgent reviews, priorities and reports per day (demonstration data).",
+        "url": "dilowatch / staff",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "dilowatch-case-detail.jpg",
+        "caption": "Case detail for the supervisor, showing the resident report, the structured extraction and the decision history (demonstration data).",
+        "url": "dilowatch / staff / case",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "dilowatch-audit-log.jpg",
+        "caption": "Audit log listing every change by residents, staff, AI, the RPA bot and the system (demonstration data).",
+        "url": "dilowatch / staff / audit",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "dilowatch-legacy-mms.jpg",
+        "caption": "Simulated legacy maintenance system where the RPA bot files work orders (demonstration data).",
+        "url": "dilowatch / legacy-mms / orders",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Resident",
       "Clerk",

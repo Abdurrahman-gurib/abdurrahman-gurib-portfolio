@@ -1,0 +1,72 @@
+<%- include('partials/head') %>
+<section class="page-top dark-top">
+  <div class="wrap">
+    <p class="kicker">Services</p>
+    <h1><%= services.heading %></h1>
+    <p><%= services.intro %></p>
+    <div class="acts">
+      <a class="btn light" href="/contact">Tell me what you need</a>
+      <a class="btn ghost" href="<%= profile.whatsappUrl %>">WhatsApp <%= profile.phone %></a>
+    </div>
+  </div>
+</section>
+
+<nav class="jump" aria-label="Service groups">
+  <div class="wrap">
+    <% services.groups.forEach(function (g) { %><a href="#<%= g.key %>"><%= g.label %></a><% }) %>
+    <a href="#industries">Who I work for</a>
+  </div>
+</nav>
+
+<% var n = 0; services.groups.forEach(function (g) { %>
+<section class="band svc-band" id="<%= g.key %>">
+  <div class="wrap">
+    <h2 class="svc-group"><%= g.label %></h2>
+    <% g.items.forEach(function (s) { n += 1; %>
+    <article class="svc" id="<%= s.key %>" data-rise>
+      <header>
+        <span class="svc-no"><%= String(n).padStart(2, '0') %></span>
+        <h3><%= s.title %></h3>
+        <p><%= s.line %></p>
+        <% var seen = (s.seen || []).filter(function (k) { return bySlug[k]; }); if (seen.length) { %>
+        <div class="svc-seen">
+          <b>See it done</b>
+          <ul><% seen.forEach(function (k) { %><li><a href="/work/<%= k %>"><%= bySlug[k].short %></a></li><% }) %></ul>
+        </div>
+        <% } %>
+      </header>
+      <ul class="svc-points">
+        <% s.points.forEach(function (pt) { %><li><h4><%= pt.t %></h4><p><%= pt.d %></p></li><% }) %>
+      </ul>
+    </article>
+    <% }) %>
+  </div>
+</section>
+<% }) %>
+
+<section class="band" id="industries">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Who I work for in Mauritius</h2>
+        <p>Any business with customers, stock, staff or money to keep track of. These are the ones I know best.</p>
+      </div>
+    </div>
+    <ul class="inds">
+      <% services.industries.forEach(function (i) { %>
+      <li data-rise><a href="/work?sector=<%= encodeURIComponent(i.sector) %>"><h3><%= i.name %></h3><p><%= i.need %></p><span>See related work</span></a></li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<section class="ask">
+  <div class="wrap">
+    <div>
+      <h2>Not sure which of these you need?</h2>
+      <p>Describe the problem in your own words. I will tell you plainly what I would build, what it involves and what I would leave alone.</p>
+    </div>
+    <a class="btn" href="/contact">Start a conversation</a>
+  </div>
+</section>
+<%- include('partials/foot') %>

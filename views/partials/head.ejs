@@ -24,10 +24,11 @@
     <a class="mast-name" href="/"><%= profile.shortName %><span><%= profile.tagline %></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">
+      <a href="/services"<%- path === '/services' ? ' aria-current="page"' : '' %>>Services</a>
       <a href="/work"<%- path.startsWith('/work') ? ' aria-current="page"' : '' %>>Work</a>
       <a href="/about"<%- path === '/about' ? ' aria-current="page"' : '' %>>About</a>
       <a href="/archive"<%- path === '/archive' ? ' aria-current="page"' : '' %>>Archive</a>
-      <a href="/contact"<%- path === '/contact' ? ' aria-current="page"' : '' %>>Contact</a>
+            <a class="nav-cta" href="/contact">Start a project</a>
     </nav>
   </div>
 </header>
