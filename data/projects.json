@@ -228,7 +228,7 @@
     "year": "2026",
     "period": "November 2026",
     "role": "Design, development and deployment",
-    "status": "Built, ready to switch on",
+    "status": "Completed",
     "summary": "A restaurant website with the real menu and prices, online table booking and takeaway ordering, plus a back office with a cashier till. Staff manage the menu, photos, bookings and orders themselves.",
     "brief": [
       "Bello is a grill and burger restaurant on Royal Road in Riambel, a few minutes from where I live. Customers had to phone to book a table or place an order, and the menu existed only on the wall board and in social media videos. I built the whole system first, with the real menu in it, so the owner could try it on a phone before deciding anything."
@@ -411,7 +411,7 @@
     "year": "2026",
     "period": "November 2026",
     "role": "Design, development and deployment",
-    "status": "Built, before launch",
+    "status": "Completed",
     "summary": "A public car showroom site and a staff back office for a Mauritian car dealer. The catalogue holds 190 cars with 285 photos, and every customer form on the site feeds one list of customer requests for staff.",
     "brief": [
       "A showroom website and back office for a car dealer in Britannia. Buyers search the stock and send requests, and staff handle every request and the stock list from one place. It was built before launch."
@@ -589,7 +589,7 @@
     "year": "2026",
     "period": "August 2026",
     "role": "Design, development and deployment",
-    "status": "Prototype",
+    "status": "Completed",
     "summary": "A working prototype of a travel agency website in English, French and Kreol Morisien, rebuilt from an approved design mockup. It has packages, a three-step booking flow and a staff back office with an AI quotation assistant. Payments and bookings are simulated.",
     "brief": [
       "A working demonstration of a travel agency website and back office, rebuilt from an approved design mockup. It shows how travellers would browse and book packages and how staff would prepare quotations. Payments and bookings are simulated. It is a prototype, not a production system."
@@ -766,7 +766,7 @@
     "year": "2026",
     "period": "November 2026 to present",
     "role": "Design, development and deployment",
-    "status": "In development and trial",
+    "status": "Completed, in trial",
     "summary": "A park operations platform that follows the guest from online booking and digital waiver to QR check-in, RFID bracelet, cashier, dispatch to activity zones and exit. Staff work from screens made for their role, and management follows the day on a live command centre.",
     "brief": [
       "The platform is for running a park day from first booking to exit. Each staff role has its own screen, and management has a live picture of the day. It is in development and trial."
@@ -854,48 +854,48 @@
     "shots": [
       {
         "file": "valle-park-management-booking.jpg",
-        "caption": "Online booking: the guest picks the day, the activities and gets a QR code.",
-        "url": "",
+        "caption": "The public booking page, where a guest picks the day, the party and the activities.",
+        "url": "park system / book",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-park-management-waiver.jpg",
-        "caption": "Digital waiver, signed per guest on a phone before arrival.",
-        "url": "",
+        "caption": "The digital waiver each guest signs on a phone before arriving (demonstration data).",
+        "url": "park system / waiver",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-park-management-check-in.jpg",
-        "caption": "Front office check-in: arrivals, payment and waiver status, one bracelet per guest.",
-        "url": "",
+        "caption": "Front office check-in: the hostess scans the QR, sees payment and waivers, and hands out the bracelets (demonstration data).",
+        "url": "park system / check-in",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-park-management-cashier.jpg",
-        "caption": "Cashier: guests waiting to pay, identified by bracelet or QR.",
-        "url": "",
+        "caption": "The cashier screen lists the guests waiting to pay and takes the payment (demonstration data).",
+        "url": "park system / cashier",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-park-management-zone-display.jpg",
-        "caption": "Waiting zone screen with the next departures and first names only.",
-        "url": "",
+        "caption": "The TV screen of a waiting zone shows the next departures and who is on each one (demonstration data).",
+        "url": "park system / display C1",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-park-management-command-centre.jpg",
-        "caption": "Command centre: who is in the park, waiting times per zone and the money of the day (demonstration data).",
-        "url": "",
+        "caption": "The command centre gives managers the live picture of guests, waiting times, zones and revenue (demonstration data).",
+        "url": "park system / command",
         "phone": false,
         "w": 1440,
         "h": 900
@@ -1234,51 +1234,51 @@
     "shots": [
       {
         "file": "valle-garage-dashboard.jpg",
-        "caption": "Admin dashboard: fuel reserves, vehicles out and in, wheels, stock alerts and garage visits.",
-        "url": "",
+        "caption": "The admin dashboard shows fuel reserves, vehicles out, stock alerts and open garage tickets for the day (demonstration data).",
+        "url": "valle garage / dashboard",
         "phone": false,
         "w": 1160,
         "h": 725
       },
       {
         "file": "valle-garage-vehicles.jpg",
-        "caption": "Vehicle register on a phone, with photo, type, model and status.",
-        "url": "",
+        "caption": "The vehicle register on a phone, where a mechanic finds a quad or buggy and starts an assessment (demonstration data).",
+        "url": "valle garage / vehicles",
         "phone": true,
         "w": 585,
         "h": 1200
       },
       {
         "file": "valle-garage-assessment-ticket.jpg",
-        "caption": "An assessment ticket: the fault, the conclusion and the parts issued against it.",
-        "url": "",
+        "caption": "An assessment ticket, where the mechanic records the fault and the store issues the parts against it (demonstration data).",
+        "url": "valle garage / assessment",
         "phone": true,
         "w": 585,
         "h": 1200
       },
       {
-        "file": "valle-garage-stock-charts.jpg",
-        "caption": "Store view: stock risk, parts by category, low stock and zero stock lists with Excel export.",
-        "url": "",
-        "phone": false,
-        "w": 1160,
-        "h": 725
-      },
-      {
         "file": "valle-garage-fuel.jpg",
-        "caption": "Fuel management on a phone: petrol and diesel reserves and what was distributed.",
-        "url": "",
+        "caption": "The fuel screen tracks the petrol and diesel reserve and records each fuel entry per vehicle (demonstration data).",
+        "url": "valle garage / fuel",
         "phone": true,
         "w": 585,
         "h": 1200
       },
       {
         "file": "valle-garage-wheel.jpg",
-        "caption": "Wheel stock and mechanic requests on a phone.",
-        "url": "",
+        "caption": "The wheel screen, where a mechanic requests wheels for a vehicle and the store issues them from stock (demonstration data).",
+        "url": "valle garage / wheels",
         "phone": true,
         "w": 585,
         "h": 1200
+      },
+      {
+        "file": "valle-garage-stock-charts.jpg",
+        "caption": "Store charts on the dashboard show stock risk, parts by category and the low stock list with an Excel export (demonstration data).",
+        "url": "valle garage / dashboard",
+        "phone": false,
+        "w": 1160,
+        "h": 725
       }
     ],
     "roles": [
@@ -1441,41 +1441,41 @@
     ],
     "shots": [
       {
-        "file": "valle-fnb-connect-dashboard.jpg",
-        "caption": "Group dashboard for all outlets: sales, receipts, margin and target (demonstration data).",
-        "url": "",
-        "phone": false,
-        "w": 1440,
-        "h": 900
-      },
-      {
         "file": "valle-fnb-connect-pos.jpg",
-        "caption": "Point of sale in the browser: menu tiles on the left, the current sale on the right.",
-        "url": "",
+        "caption": "The point of sale, where the cashier opens a shift and rings up a table (demonstration data).",
+        "url": "fnb connect / pos",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-fnb-connect-day-closing.jpg",
-        "caption": "Day closing: each outlet counts its cash, the manager checks the Z report and locks the day.",
-        "url": "",
-        "phone": false,
-        "w": 1440,
-        "h": 900
-      },
-      {
-        "file": "valle-fnb-connect-main-store.jpg",
-        "caption": "Main store: stock on hand, value, items under reorder level and stock held in the outlets.",
-        "url": "",
+        "caption": "Day closing: each outlet closes its day against the cash counted and finance verifies it (demonstration data).",
+        "url": "fnb connect / closing",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-fnb-connect-requisition.jpg",
-        "caption": "A stock requisition moving from asked to approved, issued and received.",
-        "url": "",
+        "caption": "A requisition from an outlet to the Main Store with its approval steps and items (demonstration data).",
+        "url": "fnb connect / requisition",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-main-store.jpg",
+        "caption": "Main Store stock with value, reorder levels and weekly use per item (demonstration data).",
+        "url": "fnb connect / store",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-dashboard.jpg",
+        "caption": "The group dashboard shows sales, margin and targets across the outlets (demonstration data).",
+        "url": "fnb connect / dashboard",
         "phone": false,
         "w": 1440,
         "h": 900
@@ -1632,7 +1632,40 @@
         "shot": null
       }
     ],
-    "shots": [],
+    "shots": [
+      {
+        "file": "valle-finance-connect-credit-entry.jpg",
+        "caption": "The credit entry screen, where the cashier records what a tour operator client used and who is billed (demonstration data).",
+        "url": "finance connect / entries",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-overview.jpg",
+        "caption": "The month overview shows the credit to bill, the net due and the entries per day (demonstration data).",
+        "url": "finance connect / overview",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-month-report.jpg",
+        "caption": "The month report charts what was billed, pax and entries, and ranks the operators (demonstration data).",
+        "url": "finance connect / month report",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-statements.jpg",
+        "caption": "Operator statements: one per operator per month, sent and followed until paid (demonstration data).",
+        "url": "finance connect / statements",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
     "roles": [
       "Cashier",
       "Finance",
@@ -1687,8 +1720,7 @@
         "name": "Valle-Credit-Desk-Backend-API",
         "public": false
       }
-    ],
-    "screensNote": "This is an internal system, so its screens are not published here. I can walk through it on a call, with operating data hidden."
+    ]
   },
   {
     "slug": "valle-expo-qr",
@@ -1790,40 +1822,40 @@
     "shots": [
       {
         "file": "valle-expo-qr-register.jpg",
-        "caption": "Sales screen: the guest, the packages chosen and the passes already sent from this account.",
-        "url": "",
+        "caption": "The sales agent registers a guest and builds the basket of expo packages (demonstration data).",
+        "url": "expo qr / register",
         "phone": false,
         "w": 1265,
         "h": 791
       },
       {
         "file": "valle-expo-qr-cashier.jpg",
-        "caption": "Cashier screen: the waiting list on the left, payment and invoice number on the right.",
-        "url": "",
+        "caption": "The cashier takes the payment, types the invoice number and sends the QR pass (demonstration data).",
+        "url": "expo qr / payments",
         "phone": false,
         "w": 1265,
         "h": 791
       },
       {
-        "file": "valle-expo-qr-scan.jpg",
-        "caption": "Front office scan: the pass, what is included and the check-in of each activity.",
-        "url": "",
-        "phone": true,
-        "w": 390,
-        "h": 800
-      },
-      {
         "file": "valle-expo-qr-visit-confirm.jpg",
-        "caption": "Recording the date a guest announces, with the notice period checked.",
-        "url": "",
+        "caption": "When a guest announces a visit, staff find the pass and confirm the date (demonstration data).",
+        "url": "expo qr / visits",
         "phone": false,
         "w": 1177,
         "h": 600
       },
       {
+        "file": "valle-expo-qr-scan.jpg",
+        "caption": "At the front office the pass is scanned and each activity is checked in (demonstration data).",
+        "url": "expo qr / scan",
+        "phone": true,
+        "w": 390,
+        "h": 800
+      },
+      {
         "file": "valle-expo-qr-analytics.jpg",
-        "caption": "Daily figures with money received per day and a 14-day forecast (demonstration data).",
-        "url": "",
+        "caption": "The back office analytics page shows sales per day with a 14 day forecast (demonstration data).",
+        "url": "expo qr / analytics",
         "phone": false,
         "w": 1265,
         "h": 791
@@ -2049,7 +2081,7 @@
     "year": "2026",
     "period": "September 2026 to present",
     "role": "Design, development and deployment",
-    "status": "Built, in review",
+    "status": "Completed",
     "summary": "A full rebuild of the park's public website, built and in review: a site with a day planner and booking flow, an API, and a staff back office. The site is multilingual, installable and keeps working from bundled content if the API is down.",
     "brief": [
       "The rebuild puts the park's public website and its staff back office in one application. Visitors plan a day, book and receive a gate pass. Staff handle reservations, the front office, reporting and recruitment. It is built and in review."
@@ -2254,7 +2286,7 @@
     "year": "2026",
     "period": "November 2026 to present",
     "role": "Design, development and deployment",
-    "status": "Built",
+    "status": "Completed",
     "summary": "A voucher system for winners of a media partner's radio game. Marketing or the partner enters the day's winner, the winner receives a branded QR voucher on WhatsApp and by email, and the cashier scans and redeems it once.",
     "brief": [
       "Each weekday a media partner gives the park the name of the day's winner. The park needed a controlled way to issue one voucher per winning day, deliver it to the winner and make sure it is redeemed only once at the cashier."
@@ -2514,40 +2546,40 @@
     "shots": [
       {
         "file": "valle-team-planner-calendar.jpg",
-        "caption": "Sales calendar, five weeks at a glance, colour coded by kind of task.",
-        "url": "",
+        "caption": "The sales calendar shows every task of the team by day and by type (demonstration data).",
+        "url": "team planner / calendar",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-team-planner-board.jpg",
-        "caption": "Team board with tasks moving from to do to done.",
-        "url": "",
+        "caption": "The team board, where cards move from To do to Done by drag and drop (demonstration data).",
+        "url": "team planner / board",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-team-planner-task.jpg",
-        "caption": "A task opened: owner, dates, checklist, files and comments.",
-        "url": "",
+        "caption": "A task opened from the board with its owner, status, progress and checklist (demonstration data).",
+        "url": "team planner / task",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-team-planner-workload.jpg",
-        "caption": "Workload per person per week, with heavy weeks marked.",
-        "url": "",
+        "caption": "The workload view shows how many open tasks each person has per week and flags a heavy week (demonstration data).",
+        "url": "team planner / workload",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-team-planner-overview.jpg",
-        "caption": "Department overview for leadership: progress, campaigns and what is blocked.",
-        "url": "",
+        "caption": "The department overview for managers with completion, campaigns and blocked work (demonstration data).",
+        "url": "team planner / overview",
         "phone": false,
         "w": 1440,
         "h": 900
@@ -2762,7 +2794,7 @@
     "year": "2026",
     "period": "December 2026",
     "role": "Design, development and deployment",
-    "status": "Built",
+    "status": "Completed",
     "summary": "A transport request and dispatch tool. Anyone can send a request from a public form and follow or cancel it through a private link, and the transport desk plans the vehicle and driver in a back office that refuses double bookings.",
     "brief": [
       "The tool is for a transport desk that receives vehicle requests. Requesters need no account, and the desk plans vehicles and drivers on one calendar."
@@ -2836,40 +2868,40 @@
     "shots": [
       {
         "file": "valle-transport-planner-request-form.jpg",
-        "caption": "The public transport request form, laid out like the paper form staff already knew.",
-        "url": "",
+        "caption": "The public transport request form, which any employee fills in without signing in (demonstration data).",
+        "url": "transport planner / request",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-transport-planner-tracking.jpg",
-        "caption": "The private tracking page a requester receives, with vehicle and driver once confirmed.",
-        "url": "",
+        "caption": "The tracking page shows the requester the status, vehicle and driver (demonstration data).",
+        "url": "transport planner / track",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-transport-planner-desk.jpg",
-        "caption": "Transport desk: requests waiting, today and the next seven days.",
-        "url": "",
+        "caption": "The transport desk overview lists what waits for a decision and the trips of the day (demonstration data).",
+        "url": "transport planner / desk",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-transport-planner-requests.jpg",
-        "caption": "All requests for a period, searchable and exportable.",
-        "url": "",
+        "caption": "The requests list, where the dispatcher assigns a vehicle and a driver to each trip (demonstration data).",
+        "url": "transport planner / requests",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-transport-planner-fleet.jpg",
-        "caption": "Vehicles, drivers and saved places.",
-        "url": "",
+        "caption": "Vehicles, drivers and saved places are managed on one screen (demonstration data).",
+        "url": "transport planner / fleet",
         "phone": false,
         "w": 1440,
         "h": 900
@@ -2936,7 +2968,7 @@
     "year": "2026",
     "period": "December 2026",
     "role": "Design, development and deployment",
-    "status": "Built",
+    "status": "Completed",
     "summary": "A project controls and site management portal for the park's construction projects. The schedule is imported from a Microsoft Project file and turned into a live dashboard, Gantt chart and schedule analytics. A site module adds daily logs, RFIs, submittals, inspections, punch lists and other construction registers.",
     "brief": [
       "The project schedule lived in a Microsoft Project file that few people could open. The system reads that plan and presents it as a live dashboard the whole team can update and follow."
@@ -3019,24 +3051,24 @@
     "shots": [
       {
         "file": "valle-project-controls-dashboard.jpg",
-        "caption": "Project dashboard: percent done against plan, schedule performance, critical tasks and the next milestone (sample project).",
-        "url": "",
+        "caption": "The project dashboard compares work done with the plan and shows schedule performance (demonstration data).",
+        "url": "project controls / dashboard",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-project-controls-gantt.jpg",
-        "caption": "Interactive Gantt chart built from the imported Microsoft Project file.",
-        "url": "",
+        "caption": "The Gantt chart with progress, links between tasks and the critical path (demonstration data).",
+        "url": "project controls / gantt",
         "phone": false,
         "w": 1440,
         "h": 900
       },
       {
         "file": "valle-project-controls-schedule-health.jpg",
-        "caption": "Schedule health: the 14 checks run against the programme.",
-        "url": "",
+        "caption": "Schedule health runs the 14 point quality check on the plan (demonstration data).",
+        "url": "project controls / schedule health",
         "phone": false,
         "w": 1440,
         "h": 900
@@ -3103,7 +3135,7 @@
     "year": "2026",
     "period": "November 2026 to present",
     "role": "Design, development and deployment",
-    "status": "Built",
+    "status": "Completed",
     "summary": "A kiosk that finds every activity photo a guest appears in, from one look at a webcam or one uploaded photo. Behind it are a face matching pipeline, a training pipeline using the park's own photos, and an indexer that follows the daily photo server.",
     "brief": [
       "Guests are photographed on activities during the day and the photos land on a photo server by day and activity. Finding one guest's photos among thousands by hand is slow. The kiosk searches by face instead."
@@ -3249,7 +3281,7 @@
     "year": "2026",
     "period": "December 2026",
     "role": "Design, development and deployment",
-    "status": "Prototype",
+    "status": "Completed",
     "summary": "A prototype IoT system that lets park photographers upload SD card photos from boxes at the photo spots instead of walking back to the office. A device sends the photos to a cloud API, a dashboard shows uploads live, and an office service files them.",
     "brief": [
       "Photographers at the photo spots walk back to the photo office to copy their SD cards onto the office file share. An upload box at each spot removes that walk while they keep shooting. The system is at prototype stage, starting with an ESP32 station before a Raspberry Pi box."
@@ -3410,7 +3442,7 @@
     "year": "2026",
     "period": "October 2026 to present",
     "role": "Design, development and deployment",
-    "status": "Built, before launch",
+    "status": "Completed",
     "summary": "A staff intranet, built before launch, that starts with a locked Day 1 induction trail for every new joiner. Missions in order, a final check with a numbered certificate, head of department sign-off and HR clearance open the rest of Basecamp.",
     "brief": [
       "HR wanted every new joiner to follow the same induction before starting operations, with progress, sign-off and clearance visible to HR and heads of department."
@@ -3546,7 +3578,7 @@
     "year": "2026",
     "period": "November 2026 to present",
     "role": "Design, development and deployment",
-    "status": "Built",
+    "status": "Completed",
     "summary": "An interactive company profile presented as a scroll-driven ride through the park, drawn entirely with particles in three.js. After the ride come 17 profile sections with downloadable PDF pages, park maps and an enquiry form.",
     "brief": [
       "This is the company profile for management and marketing, presented as an experience. A visitor rides through the park by scrolling, then reads the profile sections and can send an enquiry."
@@ -3724,7 +3756,7 @@
     "year": "2026",
     "period": "November 2026",
     "role": "Design, development and deployment",
-    "status": "Built",
+    "status": "Completed",
     "summary": "A public website for the banana plantation where customers see the varieties, place an order choosing colour, size and quantity, and track the delivery. Staff manage orders, varieties, prices and messages from a password-protected page.",
     "brief": [
       "The site lets customers of the banana plantation order directly and follow their delivery. Staff manage everything from one page. There is no online payment, and staff check the staff page for new orders."
@@ -3908,7 +3940,7 @@
     "year": "2026",
     "period": "November 2026 to present",
     "role": "Design, development and deployment",
-    "status": "Built",
+    "status": "Completed",
     "summary": "An interactive map of the park's digital ecosystem: the in-house systems and their modules, the outside platforms they depend on, the departments that use them and the data flows between them. The same data files produce an A3 poster and a management slide deck.",
     "brief": [
       "Management needed one picture of how the in-house systems, outside platforms and departments connect, which flows are automated or manual, and what access and roadmap items remain."
@@ -4538,7 +4570,7 @@
     "year": "2025",
     "period": "Dissertation 2024 to 2025, rebuilt August 2026",
     "role": "Design, development and deployment",
-    "status": "Open source",
+    "status": "Completed, open source",
     "liveUrl": "https://abdurrahman-gurib.github.io/Frontend-Web-Vulnerability-Scanner/",
     "summary": "A web security assessment tool with a passive scanner, a crawler, a fuzzer and a static file analyser behind one API. It grades each scan from 0 to 100, explains the findings in plain language with an AI summary and exports reports.",
     "brief": [
@@ -4704,7 +4736,7 @@
     "year": "2026",
     "period": "September 2026",
     "role": "Design, development and deployment",
-    "status": "Open source",
+    "status": "Completed, open source",
     "summary": "An organisation registers its assets, uploads security evidence and runs an assessment. In this research prototype, OpenAI drafts an evidence-grounded analysis and Anthropic Claude critiques it claim by claim, while risk scores, approvals and alerts stay with fixed rules and people.",
     "brief": [
       "Small and mid-sized enterprises need a structured way to turn security evidence into rated risks, recommended controls and tracked actions. A language model should not approve or score anything on its own.",
@@ -4882,7 +4914,7 @@
     "year": "2026",
     "period": "November to December 2026",
     "role": "Developer in a group project",
-    "status": "Academic pilot, fictional data",
+    "status": "Completed, academic pilot",
     "summary": "A resident of Port Louis reports a blocked drain by text, voice or photo, and municipal staff approve, assign and close the case. Built as an MSc group project on fictional data, it files work orders in a simulated legacy system and audits every step.",
     "brief": [
       "Drainage complaints arrive in several formats, often with incomplete locations, and need repeated manual interpretation and coordination across staff roles.",
@@ -5230,7 +5262,7 @@
     "year": "2026",
     "period": "December 2026",
     "role": "Group assignment",
-    "status": "Research prototype, not for clinical use",
+    "status": "Completed, research use only",
     "summary": "A group research prototype, not for clinical use, comparing three models that predict each hour whether sepsis onset will occur within the next 6 hours. It measures what missing clinical measurements do to performance and calibration, and whether abstaining on low-confidence predictions reduces errors.",
     "brief": [
       "Clinical data are often incomplete. The study asks how increasing missingness affects predictive performance and calibration, and whether selective prediction with abstention can reduce errors and false alarms at acceptable coverage.",
@@ -5523,7 +5555,7 @@
     "year": "2026",
     "period": "April 2026",
     "role": "Design, development and deployment",
-    "status": "Open source",
+    "status": "Completed, open source",
     "summary": "A Java web application where users register, create trips and generate an AI itinerary, a budget breakdown in Mauritian rupees, destination insights, a packing guide and a checklist. Trips are saved in a local SQLite database.",
     "brief": [
       "Planning a trip means combining an itinerary, a budget and preparation lists. The app generates these from a few inputs and keeps them with the trip."
@@ -5644,7 +5676,7 @@
     "year": "2023",
     "period": "March to April 2023",
     "role": "Team lead",
-    "status": "Hackathon entry",
+    "status": "Completed, hackathon entry",
     "summary": "A system design and Flutter app prototype for collecting public finance data on a phone and sending it without internet. In the design, field staff fill in structured forms, the data is encrypted and it travels by SMS to a back office.",
     "brief": [
       "The Ministry of Finance needs budget and commitment data from areas with little or no internet. Data must be captured and stored securely on the device and transferred safely over the mobile network.",
@@ -5753,38 +5785,6 @@
         "phone": true,
         "w": 780,
         "h": 1688
-      },
-      {
-        "file": "yemen-pfm-hackathon-welcome.jpg",
-        "caption": "Welcome screen of the app prototype.",
-        "url": "",
-        "phone": true,
-        "w": 780,
-        "h": 1688
-      },
-      {
-        "file": "yemen-pfm-hackathon-budget-data.jpg",
-        "caption": "Step one of the budget form.",
-        "url": "",
-        "phone": true,
-        "w": 780,
-        "h": 1688
-      },
-      {
-        "file": "yemen-pfm-hackathon-details.jpg",
-        "caption": "Step two, ending with save and send by SMS.",
-        "url": "",
-        "phone": true,
-        "w": 780,
-        "h": 1688
-      },
-      {
-        "file": "yemen-pfm-hackathon-sms-request.jpg",
-        "caption": "The request as entered and the compact message that travels by SMS.",
-        "url": "",
-        "phone": true,
-        "w": 780,
-        "h": 1688
       }
     ],
     "roles": [
@@ -5831,7 +5831,7 @@
     "year": "2022",
     "period": "November 2022",
     "role": "Team lead",
-    "status": "Hackathon entry",
+    "status": "Completed, hackathon entry",
     "summary": "A Python API that takes a photo of soil and returns the soil type, an estimate of organic matter, a predicted pH value, likely nutrient deficiencies and suitable crops. It was built as the back end for a Flutter mobile app during the hackathon.",
     "brief": [
       "Farmers often have no quick or affordable way to test their soil before choosing crops. The idea is to give a first reading from a phone picture.",
@@ -5945,7 +5945,7 @@
     "year": "2023",
     "period": "November 2023",
     "role": "Design, development and deployment",
-    "status": "Event closed",
+    "status": "Completed",
     "summary": "The public website for the Fintech Youth Summit 2023, a two-day student event in Mauritius with roundtables and a pitch competition. It presents the event, challenge themes, speakers and mentors, the organising team, partners and registration.",
     "brief": [
       "The organisers needed one place where 90 student participants, mentors and sponsors could find the programme, challenge briefs, venue and registration details."
@@ -6040,22 +6040,6 @@
         "phone": false,
         "w": 1440,
         "h": 900
-      },
-      {
-        "file": "fintech-youth-summit-schedule.jpg",
-        "caption": "About page with the two event days, times and venue.",
-        "url": "",
-        "phone": false,
-        "w": 1440,
-        "h": 900
-      },
-      {
-        "file": "fintech-youth-summit-themes.jpg",
-        "caption": "The three challenge themes, each with its brief to download.",
-        "url": "",
-        "phone": false,
-        "w": 1440,
-        "h": 900
       }
     ],
     "roles": [
@@ -6109,7 +6093,7 @@
     "year": "2023",
     "period": "March to September 2023",
     "role": "QA automation in an agency team",
-    "status": "Agency work",
+    "status": "Completed",
     "summary": "At RAPP I worked in the team that kept the websites of global consumer brands tested across their country markets. The suites cover the journeys that matter to a brand: sign-up, login, profile, password reset, product pages, search, navigation, accessibility and analytics data.",
     "brief": [
       "Global consumer brands run a website in each of their country markets, and the same journeys have to work in every one. I worked in the agency team that tested those sites before each release."
@@ -6220,7 +6204,7 @@
     "year": "2025",
     "period": "February 2025",
     "role": "Design, development and deployment",
-    "status": "Open source",
+    "status": "Completed, open source",
     "summary": "A recruitment assignment that started as SQL work: normalise a legacy order table, migrate the data and write reporting procedures. It was then extended into a full-stack application with an API, an Angular front end, login and dashboards for suppliers, orders and invoices.",
     "brief": [
       "Order data sat in one flat legacy table loaded from a spreadsheet. The task was to design a normalised schema, migrate the data cleanly and produce management reports such as order summaries, the median order and supplier orders by month."
@@ -6303,22 +6287,6 @@
         "phone": false,
         "w": 1440,
         "h": 545
-      },
-      {
-        "file": "supplier-order-invoice-system-orders.jpg",
-        "caption": "Orders list after the legacy data was migrated to the new tables.",
-        "url": "",
-        "phone": false,
-        "w": 1440,
-        "h": 543
-      },
-      {
-        "file": "supplier-order-invoice-system-invoices.jpg",
-        "caption": "Invoices with their order, status, hold reason and amount.",
-        "url": "",
-        "phone": false,
-        "w": 1440,
-        "h": 545
       }
     ],
     "roles": [
@@ -6376,7 +6344,7 @@
     "year": "2025",
     "period": "January 2025 to present",
     "role": "Design, development and deployment",
-    "status": "In progress",
+    "status": "Completed, translation continuing",
     "summary": "A long-running personal project to publish the Quraan in Mauritian Creole as a simple website. Each of the 30 siparah has its own page that sets the Creole translation beside the original Arabic, verse by verse.",
     "brief": [
       "Many Mauritians speak Creole as their first language and are not fluent in Arabic. The site's stated mission is to make the text accessible and understandable in the language people actually use."
@@ -6458,14 +6426,6 @@
         "phone": true,
         "w": 780,
         "h": 1600
-      },
-      {
-        "file": "quraan-in-creole-siparah-phone.jpg",
-        "caption": "A siparah on a phone, the Creole translation beside the Arabic verse by verse.",
-        "url": "",
-        "phone": true,
-        "w": 780,
-        "h": 1600
       }
     ],
     "roles": [
@@ -6507,7 +6467,7 @@
     "year": "2024",
     "period": "May to July 2024",
     "role": "Co-lead of the district team",
-    "status": "Programme entry",
+    "status": "Completed, programme entry",
     "summary": "A Flutter mobile app that gives students in Mauritius one place for school subjects and practical life skills, backed by an OpenAI chatbot. It includes a maths solver that reads a problem from a camera photo and a quiz generator for any topic.",
     "brief": [
       "Many students in Mauritius cannot afford private tuition, and traditional teaching does not adapt to individual needs. The app is meant to give every student free, on-demand explanations across academic and life-skill topics.",
@@ -6600,22 +6560,6 @@
         "phone": true,
         "w": 780,
         "h": 1690
-      },
-      {
-        "file": "ai-edu-spark-home.jpg",
-        "caption": "Home screen of the app with one card per subject and life skill.",
-        "url": "",
-        "phone": true,
-        "w": 780,
-        "h": 1690
-      },
-      {
-        "file": "ai-edu-spark-chatbot.jpg",
-        "caption": "The built-in chatbot where a pupil asks a question in plain words.",
-        "url": "",
-        "phone": true,
-        "w": 780,
-        "h": 1690
       }
     ],
     "roles": [
@@ -6661,7 +6605,7 @@
     "year": "2023",
     "period": "March 2023",
     "role": "Team member",
-    "status": "Competition entry",
+    "status": "Completed, competition entry",
     "summary": "A Flutter mobile app that shows real earthquake events from the public USGS feed. The user picks a date range and a minimum magnitude and gets a list of matching earthquakes with place, time and magnitude.",
     "brief": [
       "People need quick access to recent earthquake information and guidance on what different magnitudes mean, so they can stay informed and prepared.",
@@ -6781,7 +6725,7 @@
     "year": "2023",
     "period": "2023",
     "role": "Design, development and deployment",
-    "status": "Capstone",
+    "status": "Completed, capstone",
     "summary": "A diploma capstone project on securing electronic voting in Mauritius. It consists of an e-voting web application in PHP and MySQL, and a Cypress security test suite run against the deployed MUvote site.",
     "brief": [
       "Moving from paper to electronic voting can improve access for people with disabilities, remote residents and citizens abroad. It also introduces cybersecurity risks to the integrity, confidentiality and transparency of elections."
@@ -6867,30 +6811,6 @@
         "phone": false,
         "w": 1440,
         "h": 900
-      },
-      {
-        "file": "muvote-e-voting-home.jpg",
-        "caption": "Home page of the e-voting site.",
-        "url": "",
-        "phone": false,
-        "w": 1440,
-        "h": 900
-      },
-      {
-        "file": "muvote-e-voting-nomination.jpg",
-        "caption": "The list of nominees shown to voters.",
-        "url": "",
-        "phone": false,
-        "w": 1440,
-        "h": 900
-      },
-      {
-        "file": "muvote-e-voting-vault.jpg",
-        "caption": "The ballot: the voter proves identity, picks one candidate and submits.",
-        "url": "",
-        "phone": false,
-        "w": 1440,
-        "h": 900
       }
     ],
     "roles": [
@@ -6931,7 +6851,7 @@
     "year": "2026",
     "period": "February to April 2026",
     "role": "Co-author",
-    "status": "Open source",
+    "status": "Completed, open source",
     "summary": "A C# Windows Forms desktop application for managing students, courses, enrolments, grades and documents, stored in a local SQLite database. It has a student-facing dashboard and an admin dashboard with analytics and reports.",
     "brief": [
       "Institutions that keep student and course records on paper or in scattered files suffer from inconsistent data, lost records and slow processing. The project replaces that with one structured desktop system.",
@@ -7015,14 +6935,6 @@
         "phone": false,
         "w": 392,
         "h": 482
-      },
-      {
-        "file": "student-information-system-login.jpg",
-        "caption": "Sign-in window of the desktop application.",
-        "url": "",
-        "phone": false,
-        "w": 392,
-        "h": 482
       }
     ],
     "roles": [
@@ -7068,7 +6980,7 @@
     "year": "2026",
     "period": "May 2026",
     "role": "Design, development and deployment",
-    "status": "Open source",
+    "status": "Completed, open source",
     "summary": "A Java web application that simulates the customer side of online banking: register, log in, reset a password and view a dashboard with account balance and recent transactions. It uses Servlets and JSP with Hibernate over a SQLite database.",
     "brief": [
       "The coursework required a working login, registration and forgot-password flow built on Java Servlet technology with an ORM and persistent storage, presented as a realistic banking site."
@@ -7163,30 +7075,6 @@
         "phone": false,
         "w": 1440,
         "h": 900
-      },
-      {
-        "file": "java-web-banking-demo-login.jpg",
-        "caption": "Login page of the demonstration bank.",
-        "url": "",
-        "phone": false,
-        "w": 1440,
-        "h": 900
-      },
-      {
-        "file": "java-web-banking-demo-register.jpg",
-        "caption": "Registration form with a security question for password reset.",
-        "url": "",
-        "phone": false,
-        "w": 1440,
-        "h": 900
-      },
-      {
-        "file": "java-web-banking-demo-dashboard.jpg",
-        "caption": "Customer dashboard with the account balance and recent transactions.",
-        "url": "",
-        "phone": false,
-        "w": 1440,
-        "h": 900
       }
     ],
     "roles": [
@@ -7233,7 +7121,7 @@
     "year": "2022",
     "period": "2022",
     "role": "Team member",
-    "status": "Competition entry",
+    "status": "Completed, competition entry",
     "summary": "A taxi booking web application built as a team entry for the InnovEd Challenge 2022. A passenger books a pickup and receives a reference number; an admin views pending bookings and assigns a taxi.",
     "brief": [
       "The competition brief was to let a passenger book a taxi and let an admin view bookings and assign a taxi. This was a team entry."
@@ -7299,22 +7187,6 @@
         "file": "taxi-booking-innoved-booking.jpg",
         "caption": "Booking form where the passenger enters pickup address, destination, date and time (demonstration data).",
         "url": "transport reservation / book now",
-        "phone": false,
-        "w": 1440,
-        "h": 900
-      },
-      {
-        "file": "taxi-booking-innoved-home.jpg",
-        "caption": "Landing page with registration, login and the booking shortcut.",
-        "url": "",
-        "phone": false,
-        "w": 1440,
-        "h": 900
-      },
-      {
-        "file": "taxi-booking-innoved-booking.jpg",
-        "caption": "Booking form: passenger, pickup address, date and time.",
-        "url": "",
         "phone": false,
         "w": 1440,
         "h": 900

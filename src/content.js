@@ -26,11 +26,11 @@ function load() {
 }
 
 const CATEGORIES = [
-  { key: 'client', label: 'Freelance builds', blurb: 'Built by me, on my own account, for local businesses.' },
-  { key: 'valle', label: 'Vallé Advenature Park', blurb: 'Systems I design and build as the park\'s Lead Software Engineer. Shown with care: no operating data.' },
+  { key: 'client', label: 'Freelance projects', blurb: 'Built by me, on my own account, for local businesses.' },
+  { key: 'valle', label: 'Work projects, Vallé Advenature Park', blurb: 'Systems I design and build as the park\'s Lead Software Engineer. Shown with care: no operating data.' },
   { key: 'demo', label: 'Security and compliance', blurb: 'Working demonstrations on synthetic data, and security tools.' },
-  { key: 'ai', label: 'AI, data and 3D', blurb: 'Applied machine learning, MSc work and a 3D build.' },
-  { key: 'earlier', label: 'Hackathons and earlier work', blurb: 'Competitions, QA automation and earlier builds.' }
+  { key: 'ai', label: 'AI and data', blurb: 'Applied machine learning and MSc work.' },
+  { key: 'earlier', label: 'Assignments, hackathons and earlier work', blurb: 'Assignments, competitions, QA automation and earlier builds.' }
 ];
 
 module.exports = {
