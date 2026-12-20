@@ -61,6 +61,28 @@ const DDL = `
     created_at    timestamptz not null default now()
   );
 
+  create table if not exists ${schema}.enquiry_files (
+    id          bigserial primary key,
+    enquiry_id  bigint not null references ${schema}.enquiries (id) on delete cascade,
+    name        text not null,
+    mime        text not null,
+    size        integer not null,
+    data        bytea not null,
+    created_at  timestamptz not null default now()
+  );
+  create index if not exists enquiry_files_enquiry_idx on ${schema}.enquiry_files (enquiry_id);
+
+  create table if not exists ${schema}.chat_messages (
+    id          bigserial primary key,
+    session     text not null,
+    question    text not null,
+    answer      text not null,
+    mode        text,
+    page        text,
+    created_at  timestamptz not null default now()
+  );
+  create index if not exists chat_messages_session_idx on ${schema}.chat_messages (session, id);
+
   create table if not exists ${schema}.visits (
     day   date not null,
     path  text not null,
@@ -164,17 +186,53 @@ async function saveEnquiry(e) {
   return rows[0];
 }
 
+async function saveFiles(enquiryId, files) {
+  if (!ready) return;
+  for (const f of files) {
+    await pool.query(
+      `insert into ${schema}.enquiry_files (enquiry_id, name, mime, size, data) values ($1,$2,$3,$4,$5)`,
+      [enquiryId, f.name, f.mime, f.size, f.data]
+    );
+  }
+}
+
 async function listEnquiries() {
   if (!ready) return [];
   const { rows } = await pool.query(
-    `select * from ${schema}.enquiries order by created_at desc limit 500`
+    `select e.*, coalesce((select json_agg(json_build_object('id', f.id, 'name', f.name, 'size', f.size) order by f.id)
+                             from ${schema}.enquiry_files f where f.enquiry_id = e.id), '[]'::json) as files
+       from ${schema}.enquiries e order by e.created_at desc limit 500`
   );
   return rows;
+}
+
+async function getFile(id) {
+  if (!ready) return null;
+  const { rows } = await pool.query(`select name, mime, data from ${schema}.enquiry_files where id = $1`, [id]);
+  return rows[0] || null;
 }
 
 async function setHandled(id, handled) {
   if (!ready) return;
   await pool.query(`update ${schema}.enquiries set handled = $2 where id = $1`, [id, handled]);
+}
+
+function saveChat(c) {
+  if (!ready) return;
+  pool
+    .query(
+      `insert into ${schema}.chat_messages (session, question, answer, mode, page) values ($1,$2,$3,$4,$5)`,
+      [c.session, c.question.slice(0, 600), c.answer.slice(0, 2000), c.mode || null, (c.page || '').slice(0, 200)]
+    )
+    .catch((err) => { lastError = err.message; });
+}
+
+async function listChats() {
+  if (!ready) return [];
+  const { rows } = await pool.query(
+    `select * from ${schema}.chat_messages where created_at > now() - interval '180 days' order by id desc limit 600`
+  );
+  return rows;
 }
 
 function countVisit(path) {
@@ -209,8 +267,12 @@ module.exports = {
   getProject,
   saveEnquiry,
   listEnquiries,
+  saveFiles,
+  getFile,
   setHandled,
   countVisit,
+  saveChat,
+  listChats,
   visitSummary,
   status
 };

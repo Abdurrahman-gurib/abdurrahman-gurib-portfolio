@@ -2,25 +2,38 @@
 <section class="page-top">
   <div class="wrap">
     <h1>The work register</h1>
-    <p>Every project I can stand behind, entered like a ledger. Open any entry for the brief, what I built, the flow and who it suits.</p>
+    <p>Every project I can stand behind, entered like a ledger. Sort it by type of work, by your line of business or by what you need done, then open any entry for the brief, what I built, the flow and who it suits.</p>
   </div>
 </section>
 <section>
   <div class="wrap">
+    <form class="search" action="/search" method="get" role="search">
+      <label class="sr" for="q">Search this site</label>
+      <input id="q" name="q" type="search" maxlength="80" placeholder="Search services and projects: stock, hotel, payroll, CCTV" required>
+      <button class="btn" type="submit">Search</button>
+    </form>
     <div class="filters">
       <b>type of work</b>
-      <a href="/work<%= active.sector ? '?sector=' + encodeURIComponent(active.sector) : '' %>" aria-current="<%= !active.category %>">All</a>
+      <a href="/work<%= active.sector ? '?sector=' + encodeURIComponent(active.sector) : '' %>" aria-current="<%= !active.category && !service %>">All</a>
       <% categories.forEach(function (c) { %>
         <a href="/work?type=<%= c.key %><%= active.sector ? '&sector=' + encodeURIComponent(active.sector) : '' %>" aria-current="<%= active.category === c.key %>"><%= c.label %></a>
       <% }) %>
     </div>
     <div class="filters">
       <b>line of business</b>
-      <a href="/work<%= active.category ? '?type=' + active.category : '' %>" aria-current="<%= !active.sector %>">Any</a>
+      <a href="/work<%= active.category ? '?type=' + active.category : '' %>" aria-current="<%= !active.sector && !service %>">Any</a>
       <% sectors.forEach(function (s) { %>
         <a href="/work?<%= active.category ? 'type=' + active.category + '&' : '' %>sector=<%= encodeURIComponent(s) %>" aria-current="<%= active.sector === s %>"><%= s %></a>
       <% }) %>
     </div>
+    <div class="filters">
+      <b>what you need done</b>
+      <a href="/work" aria-current="<%= !service %>">Anything</a>
+      <% allServices.forEach(function (x) { %>
+        <a href="/work?service=<%= x.key %>" aria-current="<%= !!service && service.key === x.key %>"><%= x.title %></a>
+      <% }) %>
+    </div>
+    <% if (service) { %><p class="svc-pick"><strong><%= service.title %>.</strong> <%= service.line %> <a href="/services#<%= service.key %>">What this service covers</a></p><% } %>
     <p class="count">Showing <%= count %> of <%= total %> entries</p>
     <% if (!count) { %><p>No entries match both filters. <a href="/work">Show everything</a>.</p><% } %>
     <%- include('partials/register', { groups: groups }) %>

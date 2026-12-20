@@ -10,6 +10,8 @@ const QRCode = require('qrcode');
 
 const db = require('./src/db');
 const content = require('./src/content');
+const chat = require('./src/chat');
+const multer = require('multer');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -44,6 +46,7 @@ app.use(express.urlencoded({ extended: false, limit: '20kb' }));
 const week = 7 * 24 * 3600 * 1000;
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: week }));
 app.use('/fonts/archivo', express.static(path.join(__dirname, 'node_modules/@fontsource-variable/archivo/files'), { maxAge: week * 8, immutable: true }));
+app.use('/fonts/instrument-serif', express.static(path.join(__dirname, 'node_modules/@fontsource/instrument-serif/files'), { maxAge: week * 8, immutable: true }));
 app.use('/fonts/plex-mono', express.static(path.join(__dirname, 'node_modules/@fontsource/ibm-plex-mono/files'), { maxAge: week * 8, immutable: true }));
 
 /* ---------- helpers shared with the views ---------- */
@@ -53,6 +56,7 @@ app.use((req, res, next) => {
   res.locals.profile = content.profile();
   res.locals.categories = content.categories();
   res.locals.services = content.services();
+  res.locals.chatAi = chat.enabled();
   res.locals.path = req.path;
   res.locals.year = new Date().getFullYear();
   res.locals.title = null;
@@ -93,15 +97,23 @@ app.get('/work', track, wrap(async (req, res) => {
   const all = await db.listProjects();
   const sectors = [...new Set(all.flatMap((p) => p.sectors || []))].sort();
   const sector = sectors.includes(req.query.sector) ? req.query.sector : null;
-  const projects = await db.listProjects({ category, sector });
+  let projects = await db.listProjects({ category, sector });
+  const allServices = content.services().groups.flatMap((g) => g.items);
+  const service = allServices.find((x) => x.key === req.query.service) || null;
+  if (service) {
+    const want = new Set(service.seen || []);
+    projects = all.filter((p) => want.has(p.slug) || want.has(p.parent));
+  }
   res.render('work', {
+    allServices,
+    service,
     title: 'Work register',
     description: 'Every project, with what was built, how it flows and which businesses it suits.',
     groups: groupByCategory(projects),
     count: projects.length,
     total: all.length,
     sectors,
-    active: { category, sector }
+    active: service ? { category: null, sector: null } : { category, sector }
   });
 }));
 
@@ -120,6 +132,25 @@ app.get('/work/:slug', track, wrap(async (req, res, next) => {
     prev: i > 0 ? all[i - 1] : null,
     next: i >= 0 && i < all.length - 1 ? all[i + 1] : null
   });
+}));
+
+/* ---------- search ---------- */
+
+app.get('/search', track, wrap(async (req, res) => {
+  const q = String(req.query.q || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  const terms = q.toLowerCase().split(' ').filter((t) => t.length > 1);
+  const hit = (text) => { const hay = String(text || '').toLowerCase(); return terms.reduce((n, t) => n + (hay.includes(t) ? 1 : 0), 0); };
+  const rank = (list, strong, weak) => list.map((x) => ({ x, n: hit(strong(x)) * 3 + hit(weak(x)) })).filter((r) => r.n > 0).sort((a, b) => b.n - a.n).map((r) => r.x);
+  const sv = content.services();
+  const found = { projects: [], services: [], industries: [] };
+  if (terms.length) {
+    found.projects = rank(await db.listProjects(), (p) => p.title + ' ' + p.short, (p) => [p.oneLine, p.summary, (p.sectors || []).join(' '), (p.suitedFor || []).join(' '), (p.stack || []).join(' ')].join(' ')).slice(0, 24);
+    found.services = rank(sv.groups.flatMap((g) => g.items), (i) => i.title, (i) => i.line + ' ' + i.points.map((x) => x.t + ' ' + x.d).join(' '));
+    found.industries = rank(sv.industries, (i) => i.name, (i) => i.need + ' ' + i.offers.join(' '));
+    db.saveChat({ session: 'search', question: q, answer: `${found.projects.length} projects, ${found.services.length} services, ${found.industries.length} business types`, mode: 'search', page: '/search' });
+  }
+  res.set('X-Robots-Tag', 'noindex');
+  res.render('search', { title: q ? `Search: ${q}` : 'Search', description: 'Search the services and projects on this site.', q, found, any: found.projects.length + found.services.length + found.industries.length > 0 });
 }));
 
 app.get('/services', track, wrap(async (req, res) => {
@@ -152,7 +183,10 @@ app.get('/contact', track, wrap(async (req, res) => {
     title: 'Start a conversation',
     description: 'Tell me about your business and what you need built.',
     projects,
-    form: { project_slug: typeof req.query.about === 'string' ? req.query.about : '' },
+    form: {
+      project_slug: typeof req.query.about === 'string' ? req.query.about : '',
+      message: typeof req.query.looking === 'string' && req.query.looking.trim() ? `I was looking for "${req.query.looking.trim().slice(0, 120)}" on your site and could not find it. ` : ''
+    },
     errors: {},
     sent: req.query.sent === '1',
     dbReady: db.status().ready,
@@ -160,9 +194,49 @@ app.get('/contact', track, wrap(async (req, res) => {
   });
 }));
 
+/* ---------- site assistant ---------- */
+
+const chatLimit = rateLimit({ windowMs: 10 * 60 * 1000, limit: 24, standardHeaders: true, legacyHeaders: false, message: { reply: 'That is a lot of questions in a short time. Please write to Abdurrahman directly on WhatsApp or by email.' } });
+
+app.post('/api/chat', chatLimit, express.json({ limit: '12kb' }), wrap(async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const history = chat.parse(req.body);
+  if (!history) return res.status(400).json({ reply: 'Please type a question.' });
+  const answer = await chat.ask(history);
+  const session = /^[a-z0-9]{8,40}$/.test(String(req.body.session || '')) ? req.body.session : 'unknown';
+  const page = typeof req.body.page === 'string' && req.body.page.startsWith('/') ? req.body.page : '';
+  db.saveChat({ session, question: history[history.length - 1].content, answer: answer.reply, mode: answer.mode, page });
+  res.json(answer);
+}));
+
 const enquiryLimit = rateLimit({ windowMs: 60 * 60 * 1000, limit: 6, standardHeaders: true, legacyHeaders: false });
 
-app.post('/contact', enquiryLimit, wrap(async (req, res) => {
+/* Attachments: a few documents or pictures, checked by type and by their first bytes, kept in the database. */
+const FILE_TYPES = {
+  jpg: ['image/jpeg', [0xff, 0xd8, 0xff]], jpeg: ['image/jpeg', [0xff, 0xd8, 0xff]],
+  png: ['image/png', [0x89, 0x50, 0x4e, 0x47]], webp: ['image/webp', [0x52, 0x49, 0x46, 0x46]],
+  pdf: ['application/pdf', [0x25, 0x50, 0x44, 0x46]],
+  docx: ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', [0x50, 0x4b]],
+  xlsx: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', [0x50, 0x4b]],
+  pptx: ['application/vnd.openxmlformats-officedocument.presentationml.presentation', [0x50, 0x4b]]
+};
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024, files: 4, fields: 20, fieldSize: 20 * 1024 } }).array('files', 4);
+const takeFiles = (req, res, next) => upload(req, res, (err) => {
+  if (err) { req.uploadError = err.code === 'LIMIT_FILE_SIZE' ? 'One of the files is larger than 5 MB.' : 'Up to 4 files can be attached.'; req.files = []; req.body = req.body || {}; }
+  next();
+});
+function checkFiles(files) {
+  const out = [];
+  for (const f of files || []) {
+    const name = Buffer.from(f.originalname, 'latin1').toString('utf8').replace(/[^\w .()-]/g, '_').slice(-120);
+    const type = FILE_TYPES[(name.split('.').pop() || '').toLowerCase()];
+    if (!type || !type[1].every((b, i) => f.buffer[i] === b)) return { error: 'Attachments can be pictures (JPG, PNG, WebP), PDF, Word, Excel or PowerPoint files.' };
+    out.push({ name, mime: type[0], size: f.size, data: f.buffer });
+  }
+  return { files: out };
+}
+
+app.post('/contact', enquiryLimit, takeFiles, wrap(async (req, res) => {
   const b = req.body || {};
   const clean = (v, max) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, max);
   const form = {
@@ -185,12 +259,16 @@ app.post('/contact', enquiryLimit, wrap(async (req, res) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email)) errors.email = 'Please give an email address I can reply to.';
   if (form.message.length < 15) errors.message = 'A few lines about what you need will help me reply properly.';
 
+  const checked = checkFiles(req.files);
+  if (req.uploadError || checked.error) errors.files = req.uploadError || checked.error;
+
   const projects = await db.listProjects();
   if (form.project_slug && !projects.some((p) => p.slug === form.project_slug)) form.project_slug = '';
 
   if (!Object.keys(errors).length) {
     try {
-      await db.saveEnquiry(form);
+      const saved = await db.saveEnquiry(form);
+      await db.saveFiles(saved.id, checked.files).catch((err) => console.error('files not saved:', err.message));
       return res.redirect(303, '/contact?sent=1');
     } catch (err) {
       errors.form = 'Your message could not be saved just now. Please email or WhatsApp me directly using the details on this page.';
@@ -272,10 +350,18 @@ app.get('/desk', adminLimit, adminOnly, wrap(async (req, res) => {
   res.set('Cache-Control', 'no-store');
   res.render('desk', {
     title: 'Enquiries',
-    enquiries: await db.listEnquiries(),
+    enquiries: (await db.listEnquiries()).map((e) => Object.assign(e, { hint: chat.suggest([e.need, e.business_type, e.message].filter(Boolean).join(' ')) })),
+    chats: (await db.listChats()).map((c) => Object.assign(c, { hint: chat.suggest(c.question) })),
     visits: await db.visitSummary(),
     dbStatus: db.status()
   });
+}));
+
+app.get('/desk/files/:id', adminLimit, adminOnly, wrap(async (req, res, next) => {
+  const f = await db.getFile(Number(req.params.id) || 0);
+  if (!f) return next();
+  res.set({ 'Content-Type': f.mime, 'Content-Disposition': `attachment; filename="${f.name.replace(/"/g, '')}"`, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' });
+  res.send(f.data);
 }));
 
 app.post('/desk/enquiries/:id', adminLimit, adminOnly, wrap(async (req, res) => {

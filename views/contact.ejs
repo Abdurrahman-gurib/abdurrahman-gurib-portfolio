@@ -12,7 +12,7 @@
     <% } %>
     <% if (errors.form) { %><div class="notice bad" role="alert"><p><%= errors.form %></p></div><% } %>
     <% if (!dbReady && !sent) { %><div class="notice bad"><p>The form is resting for a moment. Please use email or WhatsApp on this page instead.</p></div><% } %>
-    <form class="enquiry" method="post" action="/contact" novalidate>
+    <form class="enquiry" method="post" action="/contact" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="stamp" value="<%= stamp %>">
       <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
       <div>
@@ -59,6 +59,12 @@
         <label for="message">Your message</label>
         <textarea id="message" name="message" required><%= form.message || '' %></textarea>
         <% if (errors.message) { %><p class="err"><%= errors.message %></p><% } %>
+      </div>
+      <div class="full">
+        <label for="files">Attach files <small>optional, up to 4, each 5 MB or less</small></label>
+        <input id="files" name="files" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.docx,.xlsx,.pptx">
+        <p class="hint">Pictures, PDF, Word, Excel or PowerPoint: a screenshot of what you use today, a sample report, a quotation or a brief.<% if (Object.keys(errors).length) { %> Please choose your files again before sending.<% } %></p>
+        <% if (errors.files) { %><p class="err"><%= errors.files %></p><% } %>
       </div>
       <div class="full"><button class="btn" type="submit">Send to Abdurrahman</button></div>
     </form>

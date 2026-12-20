@@ -79,15 +79,21 @@
     });
   }
 
-  /* 4. Phone menu. */
+  /* 4. Phone menu: burger opens a full-screen list. */
   var toggle = document.querySelector('.menu-toggle');
   var nav = document.getElementById('nav');
+  var setMenu = function (open) {
+    nav.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close the menu' : 'Open the menu');
+  };
   if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
+    toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); toggle.focus(); } });
+    window.addEventListener('resize', function () { if (window.innerWidth > 820 && nav.classList.contains('open')) setMenu(false); });
   }
+
   /* 5. Figures count up once when they come into view. */
   var counts = document.querySelectorAll('[data-count]');
   if (!calm && 'IntersectionObserver' in window && counts.length) {
@@ -111,5 +117,114 @@
   }
 
   /* 6. Close the phone menu after a choice. */
-  if (nav) nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') nav.classList.remove('open'); });
+  if (nav && toggle) nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+
+  /* 7. Opening headline: words rise one after another. */
+  var h1 = document.querySelector('.hero h1');
+  if (h1 && !calm) {
+    root.classList.add('motion');
+    var n = 0;
+    var wrapWords = function (node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var outer = document.createElement('span'); outer.className = 'w';
+            var inner = document.createElement('span'); inner.textContent = part;
+            inner.style.animationDelay = (n * 70) + 'ms'; n += 1;
+            outer.appendChild(inner); frag.appendChild(outer);
+          });
+          node.replaceChild(frag, c);
+        } else if (c.nodeType === 1) { wrapWords(c); }
+      });
+    };
+    wrapWords(h1);
+  }
+
+  /* 8. A soft light follows the pointer across the opening. */
+  var hero = document.querySelector('.hero');
+  if (hero && !calm && window.matchMedia('(pointer: fine)').matches) {
+    var raf = 0;
+    hero.addEventListener('pointermove', function (e) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        var r = hero.getBoundingClientRect();
+        hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        raf = 0;
+      });
+    });
+  }
+
+  /* 8b. The paper model drifts a little as the page moves, like a slow camera. */
+  var model = document.querySelector('.plate .model-move');
+  if (model && !calm) {
+    var plate = model.closest('.plate');
+    var tick = 0;
+    var drift = function () {
+      tick = 0;
+      var r = plate.getBoundingClientRect();
+      var t = Math.max(-1, Math.min(1, (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight));
+      plate.style.setProperty('--drift', (t * 26).toFixed(1) + 'px');
+      plate.style.setProperty('--zoom', (1.05 - Math.abs(t) * 0.05).toFixed(3));
+    };
+    window.addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(drift); }, { passive: true });
+    drift();
+  }
+
+  /* 9. The assistant. Answers come from the server; links are built as nodes, never as HTML. */
+  var chat = document.getElementById('chat');
+  var opener = document.querySelector('.chat-open');
+  if (chat && opener && window.fetch) {
+    var log = chat.querySelector('.chat-log');
+    var form = chat.querySelector('.chat-form');
+    var field = form.querySelector('input');
+    var send = form.querySelector('button');
+    var chips = chat.querySelector('.chat-chips');
+    var history = [];
+    var session = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+    var busy = false;
+    var show = function (open) {
+      chat.hidden = !open;
+      opener.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) field.focus(); else opener.focus();
+    };
+    var add = function (cls, text) {
+      var p = document.createElement('p'); p.className = cls;
+      if (cls === 'bot') {
+        text.split(/(\/(?:work|services|contact|about)(?:[\/#][a-z0-9-]+)?)/g).forEach(function (part, i) {
+          if (i % 2) { var a = document.createElement('a'); a.href = part; a.textContent = part; p.appendChild(a); }
+          else if (part) p.appendChild(document.createTextNode(part));
+        });
+      } else { p.textContent = text; }
+      log.appendChild(p); log.scrollTop = log.scrollHeight;
+      return p;
+    };
+    var ask = function (text) {
+      text = text.trim();
+      if (!text || busy) return;
+      busy = true; send.disabled = true; chips.hidden = true;
+      add('me', text);
+      history.push({ role: 'user', content: text });
+      var wait = add('bot wait', 'Looking that up');
+      fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-8), session: session, page: location.pathname }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { return (j && j.reply) || ''; })
+        .catch(function () { return ''; })
+        .then(function (reply) {
+          log.removeChild(wait);
+          if (!reply) reply = 'I could not answer just now. Please write to Abdurrahman on WhatsApp or by email, the buttons are below.';
+          add('bot', reply);
+          history.push({ role: 'assistant', content: reply });
+          busy = false; send.disabled = false; field.focus();
+        });
+    };
+    opener.addEventListener('click', function () { show(true); });
+    chat.querySelector('.chat-close').addEventListener('click', function () { show(false); });
+    chat.addEventListener('keydown', function (e) { if (e.key === 'Escape') show(false); });
+    form.addEventListener('submit', function (e) { e.preventDefault(); var t = field.value; field.value = ''; ask(t); });
+    chips.addEventListener('click', function (e) { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); });
+  }
 })();

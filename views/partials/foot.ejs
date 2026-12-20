@@ -12,6 +12,10 @@
   </div>
 </dialog>
 <footer class="foot">
+  <div class="wrap sign">
+    <p class="sign-name">Abdurrahman Gurib</p>
+    <p class="sign-line">Software, security and IT. Made in Surinam, Mauritius. 20.51&deg; S, 57.51&deg; E</p>
+  </div>
   <div class="wrap">
     <div>
       <strong><%= profile.name %></strong>
@@ -33,5 +37,32 @@
     <p><%= services.credit %></p>
   </div>
 </footer>
+<button class="chat-open" type="button" aria-controls="chat" aria-expanded="false">Ask about my work</button>
+<section id="chat" class="chat" aria-label="Questions about Abdurrahman's work" hidden>
+  <header>
+    <div><strong>Ask about my work</strong><span>Quick answers from this site. For your project, talk to me directly.</span></div>
+    <button class="chat-close" type="button" aria-label="Close">Close</button>
+  </header>
+  <div class="chat-log" aria-live="polite">
+    <p class="bot">Hello. Ask me what Abdurrahman builds, which projects are close to your business, or how working with him goes.</p>
+  </div>
+  <div class="chat-chips">
+    <button type="button">What can you do for a restaurant?</button>
+    <button type="button">Do you connect payments and POS?</button>
+    <button type="button">How do I start a project?</button>
+  </div>
+  <form class="chat-form" autocomplete="off">
+    <label class="sr" for="chat-q">Your question</label>
+    <input id="chat-q" name="q" type="text" maxlength="600" placeholder="Describe your business or ask a question" required>
+    <button type="submit">Send</button>
+  </form>
+  <div class="chat-reach">
+    <a href="<%= profile.whatsappUrl %>" rel="noopener">WhatsApp</a>
+    <a href="tel:<%= profile.phone.replace(/\s+/g, '') %>">Call</a>
+    <a href="mailto:<%= profile.email %>">Email</a>
+    <a href="/contact">Enquiry form</a>
+  </div>
+  <p class="chat-note">Questions asked here are kept so Abdurrahman can follow up and improve his answers. Please do not type anything confidential.<% if (chatAi) { %> Answers are written by an AI model from the content of this site, and your question is sent to OpenAI to produce them.<% } %></p>
+</section>
 </body>
 </html>

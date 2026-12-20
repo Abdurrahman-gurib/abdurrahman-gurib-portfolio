@@ -1,25 +1,49 @@
 <%- include('partials/head') %>
-<section class="page-top"><div class="wrap"><h1>Enquiries</h1><p>Private. Database: <%= dbStatus.ready ? 'connected' : 'not connected (' + dbStatus.error + ')' %>.</p></div></section>
+<% var hint = function (h) { if (!h) return ''; var out = []; if (h.service) out.push(h.service.title); if (h.industry) out.push('For ' + h.industry.toLowerCase() + ': ' + h.offers.join(', ')); if (h.projects && h.projects.length) out.push('Show: ' + h.projects.map(function (p) { return p.short; }).join(', ')); return out.join('. '); }; %>
+<% var when = function (d) { return new Date(d).toISOString().slice(0, 16).replace('T', ' '); }; %>
+<section class="page-top"><div class="wrap"><h1>Back office</h1><p>Private. Database: <%= dbStatus.ready ? 'connected' : 'not connected (' + dbStatus.error + ')' %>. <%= enquiries.filter(function (e) { return !e.handled; }).length %> open enquiries, <%= chats.length %> assistant questions in the last 180 days.</p></div></section>
 <section><div class="wrap desk">
-  <table class="repos">
-    <thead><tr><th>When</th><th>From</th><th>Business</th><th>Message</th><th></th></tr></thead>
+  <h2>Enquiries from the contact form</h2>
+  <div class="scroll"><table class="repos">
+    <thead><tr><th>When</th><th>From</th><th>Business and need</th><th>Message</th><th>How I can help</th><th></th></tr></thead>
     <tbody>
-    <% if (!enquiries.length) { %><tr><td colspan="5">No enquiries yet.</td></tr><% } %>
+    <% if (!enquiries.length) { %><tr><td colspan="6">No enquiries yet.</td></tr><% } %>
     <% enquiries.forEach(function (e) { %>
-      <tr>
-        <td class="m"><%= new Date(e.created_at).toISOString().slice(0, 16).replace('T', ' ') %></td>
+      <tr<%- e.handled ? ' class="done"' : '' %>>
+        <td class="m"><%= when(e.created_at) %></td>
         <td><%= e.name %><br><a href="mailto:<%= e.email %>"><%= e.email %></a><br><span class="soft"><%= e.phone || '' %></span></td>
         <td class="d"><%= e.company || '' %><br><%= e.business_type || '' %><br><%= e.need || '' %><br><%= e.project_slug || '' %></td>
-        <td class="msg"><%= e.message %></td>
+        <td class="msg"><%= e.message %><% (e.files || []).forEach(function (f) { %><br><a href="/desk/files/<%= f.id %>"><%= f.name %></a> <span class="soft">(<%= Math.ceil(f.size / 1024) %> KB)</span><% }) %></td>
+        <td class="d"><%= hint(e.hint) %></td>
         <td><form method="post" action="/desk/enquiries/<%= e.id %>"><input type="hidden" name="handled" value="<%= e.handled ? '0' : '1' %>"><button><%= e.handled ? 'Reopen' : 'Mark handled' %></button></form></td>
       </tr>
     <% }) %>
     </tbody>
-  </table>
-  <table class="register"><caption>Pages people opened<small>Last 90 days, people only.</small></caption></table>
-  <table class="repos">
-    <thead><tr><th>Page</th><th>Views</th><th>Last seen</th><th></th></tr></thead>
-    <tbody><% visits.forEach(function (v) { %><tr><td><%= v.path %></td><td class="m"><%= v.hits %></td><td class="m"><%= new Date(v.last_day).toISOString().slice(0, 10) %></td><td></td></tr><% }) %></tbody>
-  </table>
+  </table></div>
+
+  <h2>Questions asked to the assistant and searches</h2>
+  <p class="soft">Newest first. Rows with the same visitor code came from one conversation.</p>
+  <div class="scroll"><table class="repos">
+    <thead><tr><th>When</th><th>Visitor</th><th>Question</th><th>Answer given</th><th>How I can help</th></tr></thead>
+    <tbody>
+    <% if (!chats.length) { %><tr><td colspan="5">No questions yet.</td></tr><% } %>
+    <% chats.forEach(function (c) { %>
+      <tr>
+        <td class="m"><%= when(c.created_at) %></td>
+        <td class="m"><%= c.mode === 'search' ? 'search' : c.session.slice(0, 6) %><br><span class="soft"><%= c.page || '' %></span></td>
+        <td class="msg"><%= c.question %></td>
+        <td class="msg soft"><%= c.answer %></td>
+        <td class="d"><%= hint(c.hint) %></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table></div>
+
+  <h2>Pages people opened</h2>
+  <p class="soft">Last 90 days, people only.</p>
+  <div class="scroll"><table class="repos">
+    <thead><tr><th>Page</th><th>Views</th><th>Last seen</th></tr></thead>
+    <tbody><% visits.forEach(function (v) { %><tr><td><%= v.path %></td><td class="m"><%= v.hits %></td><td class="m"><%= new Date(v.last_day).toISOString().slice(0, 10) %></td></tr><% }) %></tbody>
+  </table></div>
 </div></section>
 <%- include('partials/foot') %>

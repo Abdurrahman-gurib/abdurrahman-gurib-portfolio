@@ -3,7 +3,7 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-main">
-      <p class="kicker rise-load"><span class="dot"></span>Available for projects across Mauritius</p>
+      <p class="kicker rise-load">Available for projects across Mauritius</p>
       <h1 class="rise-load">I build the software a business <em>runs on.</em></h1>
       <p class="lede"><%= profile.lede %></p>
       <p class="hero-sub">Websites, mobile apps, point of sale, payments, ERP, AI, WhatsApp, security and the network underneath. One engineer, from the first conversation to the day your staff use it without me.</p>
@@ -29,19 +29,6 @@
         <p>Scan to open this portfolio on a phone, or pass it to a colleague.<br><a href="/contact.vcf">Save my contact card</a></p>
       </div>
     </aside>
-  </div>
-  <div class="wrap">
-    <dl class="stats">
-      <div><dt>years building software</dt><dd><span data-count="7">7</span>+</dd></div>
-      <div><dt>projects written up here</dt><dd><span data-count="<%= total %>"><%= total %></span></dd></div>
-      <div><dt>kinds of service</dt><dd><span data-count="<%= services.groups.reduce(function (a, g) { return a + g.items.length; }, 0) %>"><%= services.groups.reduce(function (a, g) { return a + g.items.length; }, 0) %></span></dd></div>
-      <div><dt>repositories behind them</dt><dd><span data-count="<%= archiveCount %>"><%= archiveCount %></span></dd></div>
-    </dl>
-  </div>
-  <div class="strip" aria-hidden="true">
-    <div class="strip-run">
-      <% for (var r = 0; r < 2; r++) { services.strip.forEach(function (w) { %><span><%= w %></span><% }); } %>
-    </div>
   </div>
 </section>
 

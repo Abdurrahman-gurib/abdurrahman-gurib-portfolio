@@ -1,0 +1,40 @@
+<%- include('partials/head') %>
+<section class="page-top">
+  <div class="wrap">
+    <h1>Search</h1>
+    <p>Type what your business needs, a kind of system or a line of business. It looks through every service and every project on this site.</p>
+    <form class="search" action="/search" method="get" role="search">
+      <label class="sr" for="q">Search this site</label>
+      <input id="q" name="q" type="search" value="<%= q %>" maxlength="80" placeholder="For example: stock, hotel, payroll, CCTV" required>
+      <button class="btn" type="submit">Search</button>
+    </form>
+  </div>
+</section>
+<section>
+  <div class="wrap results">
+    <% if (q && !any) { %>
+      <div class="notice"><p><strong>Nothing on the site matches "<%= q %>".</strong> That does not mean I cannot do it. Tell me what you need and I will answer you directly.</p>
+      <p><a class="btn" href="/contact?looking=<%= encodeURIComponent(q) %>">Ask me for it</a></p></div>
+    <% } %>
+    <% if (found.services.length) { %>
+      <h2>Services</h2>
+      <ul class="hits">
+        <% found.services.forEach(function (s) { %><li><a href="/services#<%= s.key %>"><strong><%= s.title %></strong></a><span><%= s.line %></span><a class="hit-more" href="/work?service=<%= s.key %>">Projects for this service</a></li><% }) %>
+      </ul>
+    <% } %>
+    <% if (found.industries.length) { %>
+      <h2>By type of business</h2>
+      <ul class="hits">
+        <% found.industries.forEach(function (i) { %><li><a href="/services#industries"><strong><%= i.name %></strong></a><span><%= i.offers.join(', ') %>.</span></li><% }) %>
+      </ul>
+    <% } %>
+    <% if (found.projects.length) { %>
+      <h2>Projects</h2>
+      <ul class="hits">
+        <% found.projects.forEach(function (p) { %><li><a href="/work/<%= p.slug %>"><strong><%= p.title %></strong></a><span><%= p.oneLine %></span></li><% }) %>
+      </ul>
+    <% } %>
+    <% if (any) { %><p class="soft">Not what you were looking for? <a href="/contact?looking=<%= encodeURIComponent(q) %>">Ask me for it directly</a>, and attach any document or picture that explains it.</p><% } %>
+  </div>
+</section>
+<%- include('partials/foot') %>
