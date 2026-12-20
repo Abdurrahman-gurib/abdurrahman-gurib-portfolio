@@ -2845,7 +2845,981 @@
         "name": "Valle-Connect-Backend",
         "public": false
       }
+    ],
+    "modules": [
+      "valle-connect-it-support",
+      "valle-connect-hr-requests",
+      "valle-connect-incident-reporting",
+      "valle-connect-board-room",
+      "valle-connect-hub"
     ]
+  },
+  {
+    "slug": "valle-connect-it-support",
+    "title": "IT support desk: staff tickets and equipment requests, tracked to closure",
+    "short": "IT support desk",
+    "oneLine": "Staff report an IT problem or ask for equipment without logging in, then follow progress while the IT team works the queue.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, IT, HR and health and safety",
+    "year": "2026",
+    "period": "July 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Deployed",
+    "summary": "A ticket desk for a company whose staff mostly do not sit at a computer. Anyone can raise a request from a shared screen or a phone, and IT handles assignment, replies, deadlines and reporting from one back office.",
+    "brief": [
+      "Vallé Connect is the staff platform I built for an adventure park. This part of it replaces phone calls and corridor requests to IT with a numbered ticket that both sides can see.",
+      "Two things shaped the design. Staff have no accounts, so the forms and the tracking page had to work without a login and still be safe. IT needed a record of who did what on every ticket."
+    ],
+    "built": [
+      {
+        "t": "Support ticket form",
+        "d": "Staff give their name, email, department, location, the type of problem, its effect on work and a description. Up to eight files can be attached."
+      },
+      {
+        "t": "Equipment request form",
+        "d": "A second form lists the items needed with quantity and purpose, the date they are needed by and the name of the manager who approved the request."
+      },
+      {
+        "t": "Tracking without login",
+        "d": "The ticket number and the email used on the form open a tracking page with a five step timeline, the technician and the target time. The requester can reply and add files."
+      },
+      {
+        "t": "IT back office",
+        "d": "Technicians sign in to one queue of support and equipment tickets, with filters for status, priority, type, department, assignee, dates and free text."
+      },
+      {
+        "t": "Assignment and deadlines",
+        "d": "IT sets the priority and the technician. The due time follows from the priority, from four hours for urgent tickets to seventy two for low ones, and overdue tickets are counted."
+      },
+      {
+        "t": "History on every ticket",
+        "d": "Each action is stored as an event with the person, the old and new value and a note. Internal notes stay inside IT, while public replies appear on the tracking page."
+      },
+      {
+        "t": "Reports and exports",
+        "d": "The reports tab totals tickets by department, technician, problem, status, priority, source and day. Lists export to Excel and CSV, and a ticket prints as a PDF."
+      },
+      {
+        "t": "Protection of public forms",
+        "d": "A hidden field catches simple bots, requests are limited per address, risky file types are refused and eight wrong emails lock tracking on that ticket for an hour."
+      },
+      {
+        "t": "Sign-in rules",
+        "d": "Passwords are hashed with bcrypt and must be at least twelve characters. Repeated failed logins are blocked, and a session ends when the password changes."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Staff open the form",
+        "text": "A member of staff opens the IT support page on any device and fills in who they are, where they work and what is wrong.",
+        "shot": "valle-connect-it-support-ticket-form.jpg"
+      },
+      {
+        "title": "A number is issued",
+        "text": "On sending, the ticket receives a number such as VIT-2026-00004 and the page shows it with a link to tracking.",
+        "shot": "valle-connect-it-support-confirmation.jpg"
+      },
+      {
+        "title": "IT acknowledges and assigns",
+        "text": "In the back office a technician acknowledges the ticket, sets the priority and takes it or assigns it to a colleague.",
+        "shot": "valle-connect-it-support-back-office.jpg"
+      },
+      {
+        "title": "Work is recorded",
+        "text": "Status changes, internal notes and replies to the requester are added on the ticket, each one saved to its history.",
+        "shot": "valle-connect-it-support-ticket-detail.jpg"
+      },
+      {
+        "title": "The requester follows progress",
+        "text": "With the number and their email, the requester sees the timeline, the technician and any public reply, and can answer back.",
+        "shot": "valle-connect-it-support-tracking.jpg"
+      },
+      {
+        "title": "Resolved, closed or reopened",
+        "text": "IT marks the ticket resolved and then closed, and a later reply from the requester reopens it automatically.",
+        "shot": null
+      },
+      {
+        "title": "Management reads the figures",
+        "text": "The reports tab shows volumes, overdue tickets and workload for a chosen period, and exports the same data to Excel.",
+        "shot": "valle-connect-it-support-reports.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-connect-it-support-ticket-form.jpg",
+        "caption": "The support form staff fill in to report an IT problem, with no account needed (demonstration data).",
+        "url": "valle connect / it support",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-it-support-confirmation.jpg",
+        "caption": "The confirmation shown after sending, with the ticket number to keep (demonstration data).",
+        "url": "valle connect / it support",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-it-support-back-office.jpg",
+        "caption": "The IT back office queue with its filters and the status of each ticket (demonstration data).",
+        "url": "valle connect / it support",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-it-support-ticket-detail.jpg",
+        "caption": "A single ticket in the back office, where IT assigns it, changes status and writes notes or replies (demonstration data).",
+        "url": "valle connect / it support",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-it-support-tracking.jpg",
+        "caption": "The tracking page where the requester follows the ticket and replies to IT (demonstration data).",
+        "url": "valle connect / it support",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-it-support-reports.jpg",
+        "caption": "The reports tab that totals tickets by department, technician, problem and day (demonstration data).",
+        "url": "valle connect / it support",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Staff member (no login)",
+      "IT technician",
+      "IT administrator"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "ExcelJS",
+      "PDFKit"
+    ],
+    "integrations": [
+      "Excel and CSV export",
+      "PDF ticket sheet",
+      "Signed, expiring file links"
+    ],
+    "quality": [
+      "Every form field is validated on the server and unknown fields are dropped.",
+      "Download links for attachments are signed and stop working after twelve hours.",
+      "Exports escape cell values that could run as spreadsheet formulas.",
+      "Login, upload, tracking and form requests are rate limited per address.",
+      "The IT screens are covered by an automated visual comparison suite in the browser."
+    ],
+    "suitedFor": [
+      "Hotels and resorts: staff IT problems logged from any department without accounts",
+      "Schools and colleges: teachers report classroom equipment faults and follow the repair",
+      "Retail chains: branches request equipment and IT tracks each request",
+      "Clinics: front desk and nursing staff raise IT issues from shared computers",
+      "Small IT teams: one queue with deadlines, history and monthly figures"
+    ],
+    "sectors": [
+      "Public sector and compliance",
+      "Education and training"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Connect-Frontend",
+        "public": false
+      },
+      {
+        "name": "Valle-Connect-Backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-connect"
+  },
+  {
+    "slug": "valle-connect-hr-requests",
+    "title": "HR requests: certificates, payroll queries and personal changes, tracked by reference",
+    "short": "HR request desk",
+    "oneLine": "Employees send a request to HR from any device and follow it with their reference number and employee code.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, IT, HR and health and safety",
+    "year": "2026",
+    "period": "July 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Deployed",
+    "summary": "A request desk for the HR office, where employees ask for certificates, report payroll issues or change personal details through one form. Only HR officers can open the back office where requests are assigned, answered and reported.",
+    "brief": [
+      "This module of Vallé Connect gives employees one place to ask HR for something and a reference to follow it with. Nine request types are offered, from employment certificates to a change of bank account, transport and uniforms.",
+      "HR matters are private, so the back office has its own role. IT accounts that run the rest of the platform are refused by the HR endpoints."
+    ],
+    "built": [
+      {
+        "t": "One request form",
+        "d": "The employee enters name, employee code, department, work location, contact number, the type of request and a description. Up to six supporting files can be attached."
+      },
+      {
+        "t": "Reference and expected time",
+        "d": "Each request receives a number such as VHR-2026-00001, and the confirmation states that HR processes requests within seventy two working hours."
+      },
+      {
+        "t": "Tracking by employee code",
+        "d": "The request number and the employee code open the status, the officer handling it and the public timeline. The employee can reply with files, which reopens a closed request."
+      },
+      {
+        "t": "Benefits survey",
+        "d": "A second form collects an employee benefits survey with ratings, the three benefits that matter most and suggestions. HR reads the answers and exports them to Excel."
+      },
+      {
+        "t": "HR back office",
+        "d": "HR officers see all requests with filters for status, priority, department, type, location, officer and date, plus quick views and search."
+      },
+      {
+        "t": "Handling a request",
+        "d": "An officer takes the request, sets priority and status, writes an internal note or a reply the employee can read, and attaches files."
+      },
+      {
+        "t": "Targets and overdue",
+        "d": "A target time is set from the priority, eight hours for urgent and twenty four for high, and requests past their target are marked overdue."
+      },
+      {
+        "t": "Reports for HR",
+        "d": "Charts show requests created and resolved per day, by type, department, location, priority and officer, with response time bands. Lists export to Excel and a request prints as a PDF."
+      },
+      {
+        "t": "Privacy by role",
+        "d": "Only accounts with the HR role reach HR data. Internal notes are removed before anything is shown on the tracking page."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Employee fills the form",
+        "text": "The employee chooses the type of request, gives the employee code and describes what is needed, with documents attached where relevant.",
+        "shot": "valle-connect-hr-requests-request-form.jpg"
+      },
+      {
+        "title": "Reference is given",
+        "text": "The confirmation shows the request number and tells the employee how long HR normally takes.",
+        "shot": "valle-connect-hr-requests-confirmation.jpg"
+      },
+      {
+        "title": "HR sees the new request",
+        "text": "The request appears in the HR back office list, where officers filter by type, department or status.",
+        "shot": "valle-connect-hr-requests-back-office.jpg"
+      },
+      {
+        "title": "An officer takes it",
+        "text": "Assigning the request acknowledges it, and the officer sets priority, moves the status and writes a note or a reply.",
+        "shot": "valle-connect-hr-requests-request-detail.jpg"
+      },
+      {
+        "title": "Employee checks progress",
+        "text": "On the tracking page the employee sees the current status, the officer and the replies from HR, and can answer.",
+        "shot": "valle-connect-hr-requests-tracking.jpg"
+      },
+      {
+        "title": "Request is resolved",
+        "text": "HR marks the request resolved and then closed, and any later reply from the employee reopens it.",
+        "shot": null
+      },
+      {
+        "title": "HR reviews the workload",
+        "text": "The reports tab shows volumes by type and department, response times and the load on each officer.",
+        "shot": "valle-connect-hr-requests-reports.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-connect-hr-requests-request-form.jpg",
+        "caption": "The form an employee uses to send a request to the HR office (demonstration data).",
+        "url": "valle connect / hr requests",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-hr-requests-confirmation.jpg",
+        "caption": "The confirmation with the request number the employee keeps for tracking (demonstration data).",
+        "url": "valle connect / hr requests",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-hr-requests-back-office.jpg",
+        "caption": "The HR back office list where officers filter and open requests (demonstration data).",
+        "url": "valle connect / hr requests",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-hr-requests-request-detail.jpg",
+        "caption": "One request in the back office, where an officer assigns it, sets status and replies (demonstration data).",
+        "url": "valle connect / hr requests",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-hr-requests-tracking.jpg",
+        "caption": "The tracking page, opened with the request number and employee code, showing status and HR replies (demonstration data).",
+        "url": "valle connect / hr requests",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-hr-requests-reports.jpg",
+        "caption": "The HR reports tab with request volumes by type, department and officer (demonstration data).",
+        "url": "valle connect / hr requests",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Employee (no login)",
+      "HR officer"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "ExcelJS",
+      "PDFKit"
+    ],
+    "integrations": [
+      "Excel export",
+      "PDF request sheet",
+      "In-app notifications for HR"
+    ],
+    "quality": [
+      "HR endpoints check the role on the server, so IT accounts cannot read HR requests.",
+      "Eight wrong employee codes lock tracking on a request for an hour.",
+      "A wrong number and a wrong code return the same message, so references cannot be guessed.",
+      "Every change to a request is stored as an event marked public or internal.",
+      "The HR screens are covered by an automated visual comparison suite in the browser."
+    ],
+    "suitedFor": [
+      "Hotels and resorts: staff ask for certificates and report payroll issues",
+      "Factories: shift workers send HR requests from a shared kiosk or phone",
+      "Retail groups: branch employees request transport, uniforms and record changes",
+      "Hospitals and clinics: a private channel to HR with a reference",
+      "Any employer with field staff: HR requests without giving everyone an account"
+    ],
+    "sectors": [
+      "Public sector and compliance",
+      "Education and training"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Connect-Frontend",
+        "public": false
+      },
+      {
+        "name": "Valle-Connect-Backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-connect"
+  },
+  {
+    "slug": "valle-connect-incident-reporting",
+    "title": "Incident reporting: digital accident form with a health and safety dashboard",
+    "short": "Incident reporting",
+    "oneLine": "Supervisors record an accident on a digital copy of the paper form, and the safety team reviews it on a live dashboard.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, IT, HR and health and safety",
+    "year": "2026",
+    "period": "July 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Deployed",
+    "summary": "The paper incident report used at the park, rebuilt as an online form with a drawn signature. Each report is graded for severity, emailed to HR and the safety officer, and followed through investigation on a dashboard with charts.",
+    "brief": [
+      "Accidents at the park were recorded on a paper quality form. I kept the same sections and wording, so supervisors recognise it, and moved it into Vallé Connect where a report reaches the right people straight away.",
+      "The form is completed by management or a representative, not by the injured person. Reports are read only by HR and health and safety accounts."
+    ],
+    "built": [
+      {
+        "t": "The form, section by section",
+        "d": "Report details, the injured person, date and time, part of body, nature of injury, type of incident, what happened and the action taken all follow the paper layout."
+      },
+      {
+        "t": "Care given",
+        "d": "Yes or no answers record whether first aid was given and whether the person was taken home, by ambulance or to hospital."
+      },
+      {
+        "t": "Supervisor report and signature",
+        "d": "The supervisor adds causes, how to prevent a repeat and comments, then signs on screen with a finger or mouse. The server checks the signature image."
+      },
+      {
+        "t": "Photos and documents",
+        "d": "Up to six photos or documents can be attached to a report, and the dashboard has a photo wall of everything received."
+      },
+      {
+        "t": "Severity worked out",
+        "d": "From the answers, the server grades each report as no injury, first aid, medical treatment, lost time or hospitalisation."
+      },
+      {
+        "t": "Alert emails",
+        "d": "Every report is emailed to the HR and safety inboxes. Lost time and hospital cases also go to an escalation inbox with an urgent subject line."
+      },
+      {
+        "t": "Safety dashboard",
+        "d": "Figures and charts cover the last twelve months, time of day, day of week, activity, location and severity. Clicking a figure or a bar filters the list."
+      },
+      {
+        "t": "Investigation record",
+        "d": "On each incident the team sets the status, assigns an officer, keeps investigation notes and timeline updates, and prints the report as a PDF."
+      },
+      {
+        "t": "Table and export",
+        "d": "A database view lists every report in a table with search and filters, and exports to Excel."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Supervisor opens the form",
+        "text": "After an accident, the supervisor opens the incident form and enters the location, activity, date and the injured person.",
+        "shot": "valle-connect-incident-reporting-report-form.jpg"
+      },
+      {
+        "title": "Injury and events described",
+        "text": "Tick boxes record the body part, injury and incident type, followed by what happened, the action taken and the care given.",
+        "shot": null
+      },
+      {
+        "title": "Supervisor signs",
+        "text": "The supervisor writes the causes and prevention, signs on screen and sends the report.",
+        "shot": "valle-connect-incident-reporting-supervisor-signature.jpg"
+      },
+      {
+        "title": "Reference and alerts",
+        "text": "The report receives a number such as VIR-2026-00001, and alert emails go to HR and the safety officer.",
+        "shot": "valle-connect-incident-reporting-confirmation.jpg"
+      },
+      {
+        "title": "Safety team sees it",
+        "text": "The new incident appears on the dashboard with its severity, and serious cases are counted separately.",
+        "shot": "valle-connect-incident-reporting-dashboard.jpg"
+      },
+      {
+        "title": "Investigation is recorded",
+        "text": "An officer is assigned, the status moves to investigating, and notes and updates are added until the case is closed.",
+        "shot": "valle-connect-incident-reporting-incident-detail.jpg"
+      },
+      {
+        "title": "Patterns are reviewed",
+        "text": "Charts by activity, location, time and severity show where incidents repeat, and the data exports to Excel.",
+        "shot": "valle-connect-incident-reporting-charts.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-connect-incident-reporting-report-form.jpg",
+        "caption": "The online incident form, laid out like the paper form supervisors already know (demonstration data).",
+        "url": "valle connect / incident report",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-incident-reporting-supervisor-signature.jpg",
+        "caption": "The supervisor section, where causes and prevention are written and the form is signed on screen (demonstration data).",
+        "url": "valle connect / incident report",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-incident-reporting-confirmation.jpg",
+        "caption": "The confirmation with the incident reference after the report is sent (demonstration data).",
+        "url": "valle connect / incident report",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-incident-reporting-dashboard.jpg",
+        "caption": "The health and safety dashboard with headline figures and the latest incidents (demonstration data).",
+        "url": "valle connect / incident report",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-incident-reporting-incident-detail.jpg",
+        "caption": "One incident opened from the dashboard, with status, assigned officer and the full report (demonstration data).",
+        "url": "valle connect / incident report",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-incident-reporting-charts.jpg",
+        "caption": "The dashboard charts that break incidents down by activity, location, time and severity (demonstration data).",
+        "url": "valle connect / incident report",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Supervisor or manager (no login)",
+      "HR officer",
+      "Health and safety officer"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "ExcelJS",
+      "PDFKit"
+    ],
+    "integrations": [
+      "Resend email alerts",
+      "Excel export",
+      "PDF incident report"
+    ],
+    "quality": [
+      "Dates in the future are refused, and the signature image is checked on the server.",
+      "A report is never blocked by email: if sending fails or is not configured, the report is still saved.",
+      "Unit tests cover activity detection, labels, the park time zone and photo link caching.",
+      "Each status change, assignment and note is kept in an activity log on the incident.",
+      "The form and dashboard are covered by an automated visual comparison suite."
+    ],
+    "suitedFor": [
+      "Leisure and adventure parks: accident reports from every activity in one register",
+      "Hotels: guest and staff incidents recorded with photos and a signature",
+      "Construction firms: site supervisors report injuries from a phone",
+      "Factories and workshops: safety officers follow each case through investigation",
+      "Schools and sports centres: an accident book that produces monthly figures"
+    ],
+    "sectors": [
+      "Public sector and compliance",
+      "Education and training"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Connect-Frontend",
+        "public": false
+      },
+      {
+        "name": "Valle-Connect-Backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-connect"
+  },
+  {
+    "slug": "valle-connect-board-room",
+    "title": "Board room booking: reserve the meeting room, invite guests, avoid clashes",
+    "short": "Board room booking",
+    "oneLine": "Staff see when the board room is free, reserve a slot without logging in and receive a meeting pass with a QR code.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, IT, HR and health and safety",
+    "year": "2026",
+    "period": "July 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Deployed",
+    "summary": "A booking page for the company meeting room that needs no login. It shows the day in half hour slots, prevents double bookings, emails a calendar invite to the booker and guests, and allows changes with a PIN.",
+    "brief": [
+      "This module of Vallé Connect shows who has the board room and when, and gives every booking a number. One room is set up today, and it is defined as data, so its hours and seats are not fixed in the screens.",
+      "Because nobody signs in, each booking comes with a six character PIN. The PIN is what allows a change later, from the same device or another one."
+    ],
+    "built": [
+      {
+        "t": "Availability by day",
+        "d": "The room is shown from 08:00 to 18:00 in thirty minute slots, up to sixty days ahead. Tapping a booked slot shows who has the room and for what."
+      },
+      {
+        "t": "Reserve a slot",
+        "d": "The booker picks a start time and a length from thirty minutes to four hours, the type of meeting, seats needed and an email address."
+      },
+      {
+        "t": "Room in 3D",
+        "d": "A three-dimensional model of the room can be turned and viewed from four angles. Clicking a chair sets the number of seats, and occupied chairs turn red."
+      },
+      {
+        "t": "Guests and calendar",
+        "d": "Up to thirty guest emails can be added. Booker and guests receive a calendar invite that opens in Outlook, and the room has a calendar feed to subscribe to."
+      },
+      {
+        "t": "Meeting pass",
+        "d": "The confirmation email carries a pass image with the room, booker, time and a QR code. The code opens the booking page and never contains the PIN."
+      },
+      {
+        "t": "My bookings",
+        "d": "Bookings made on a device are listed there. A booking made elsewhere is added with its number and PIN, then extended, ended early or cancelled."
+      },
+      {
+        "t": "No double booking",
+        "d": "The overlap check and the insert run in one serialisable database transaction. A clash is refused with a message naming the booking that holds the slot."
+      },
+      {
+        "t": "Reminder emails",
+        "d": "An email goes out fifteen minutes before the start and another five minutes before the end. Failed confirmation emails are retried by a background job."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Check the day",
+        "text": "The availability page shows free and booked slots for the chosen day, and a tap on a booked slot shows its details.",
+        "shot": "valle-connect-board-room-availability.jpg"
+      },
+      {
+        "title": "Pick time and length",
+        "text": "On the reserve tab the booker taps a start time, chooses how long, and fills in the meeting type and contact details.",
+        "shot": "valle-connect-board-room-reserve-form.jpg"
+      },
+      {
+        "title": "Choose the seats",
+        "text": "Seats are set with the number buttons or by clicking chairs in the 3D room, which turn green as they are selected.",
+        "shot": "valle-connect-board-room-room-view.jpg"
+      },
+      {
+        "title": "Booking is confirmed",
+        "text": "The page shows the booking number and PIN, and guests listed on the form are sent the invite.",
+        "shot": "valle-connect-board-room-confirmation.jpg"
+      },
+      {
+        "title": "Pass arrives by email",
+        "text": "The booker receives the meeting pass and a calendar file, and a reminder fifteen minutes before the meeting.",
+        "shot": "valle-connect-board-room-meeting-pass.jpg"
+      },
+      {
+        "title": "Change or cancel",
+        "text": "From My bookings the booker extends the meeting, ends it early or cancels, and guests are told of the change.",
+        "shot": "valle-connect-board-room-my-bookings.jpg"
+      },
+      {
+        "title": "Same thing on a phone",
+        "text": "The booking pages are laid out for a phone, so a meeting can be extended from the room itself.",
+        "shot": "valle-connect-board-room-my-bookings-phone.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-connect-board-room-availability.jpg",
+        "caption": "The availability page for one day, with a booked slot opened to show who has the room (demonstration data).",
+        "url": "valle connect / board room",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-board-room-reserve-form.jpg",
+        "caption": "The reserve tab with a start time and length chosen and the booking summary on the right (demonstration data).",
+        "url": "valle connect / board room",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-board-room-room-view.jpg",
+        "caption": "The 3D view of the room, where clicking chairs sets the seats needed (demonstration data).",
+        "url": "valle connect / board room",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-board-room-confirmation.jpg",
+        "caption": "The confirmation with the booking number and the PIN needed to change it (demonstration data).",
+        "url": "valle connect / board room",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-board-room-meeting-pass.jpg",
+        "caption": "The meeting pass image sent in the confirmation email, with a QR code that opens the booking (demonstration data).",
+        "url": "valle connect / board room",
+        "phone": true,
+        "w": 780,
+        "h": 1175
+      },
+      {
+        "file": "valle-connect-board-room-my-bookings.jpg",
+        "caption": "My bookings, where a meeting is extended, added to Outlook or cancelled (demonstration data).",
+        "url": "valle connect / board room",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-board-room-my-bookings-phone.jpg",
+        "caption": "My bookings on a phone, with the same extend and cancel actions (demonstration data).",
+        "url": "valle connect / board room",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      }
+    ],
+    "roles": [
+      "Booker (no login)",
+      "Invited guest"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "three.js",
+      "qrcode"
+    ],
+    "integrations": [
+      "Resend email",
+      "Outlook calendar invites (.ics)",
+      "Subscribable room calendar feed",
+      "QR meeting pass"
+    ],
+    "quality": [
+      "Booking and clash check share one serialisable transaction, so two people cannot take the same slot.",
+      "The PIN is generated with a cryptographic random source and is never placed in the QR code or sent to guests.",
+      "A booking never fails because of email: sends are logged, retried and skipped if mail is not configured.",
+      "New bookings are limited to twenty an hour per address, and a hidden field catches simple bots.",
+      "The board room screens are covered by an automated visual comparison suite."
+    ],
+    "suitedFor": [
+      "Offices with one shared meeting room: staff book it without an administrator",
+      "Hotels: internal meeting rooms reserved by department heads with guest invites",
+      "Co-working spaces: members reserve a room and receive a pass",
+      "Schools: staff book a conference room or lab by time slot",
+      "Clinics and practices: consultation or training rooms booked by slot"
+    ],
+    "sectors": [
+      "Public sector and compliance",
+      "Education and training"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Connect-Frontend",
+        "public": false
+      },
+      {
+        "name": "Valle-Connect-Backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-connect"
+  },
+  {
+    "slug": "valle-connect-hub",
+    "title": "Vallé Hub: company wall for news, documents, park knowledge and vacancies",
+    "short": "Company wall",
+    "oneLine": "A staff wall where anyone can post news, react and comment, find documents, learn the park and apply for internal vacancies.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, IT, HR and health and safety",
+    "year": "2026",
+    "period": "July 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Deployed",
+    "summary": "The internal noticeboard of Vallé Connect, where announcements, events, prayer times, photos and documents sit on one wall that every employee can read and post to. IT moderates the wall and HR receives applications for internal roles.",
+    "brief": [
+      "The Hub puts staff notices on one wall that opens on any phone or shared screen, with no account to create.",
+      "It also holds what a new joiner needs: a guide to the park taken from its official factsheet and price list, shared documents by department, and roles open to existing staff."
+    ],
+    "built": [
+      {
+        "t": "Posting to the wall",
+        "d": "Anyone can share an announcement, news item, event, prayer times, a backup list, documents or photos, with a title, message, department, tags and up to ten files."
+      },
+      {
+        "t": "Reactions and comments",
+        "d": "Each post takes six kinds of reaction and comments signed with a name. A reaction can be switched off again from the same device."
+      },
+      {
+        "t": "Side panels",
+        "d": "Prayer times, upcoming events, pinned posts and recent photos stay visible beside the wall, and a carousel rotates photos and videos from recent posts."
+      },
+      {
+        "t": "Find a post",
+        "d": "The wall filters by kind of post and by department, and has a search box for announcements, events and people."
+      },
+      {
+        "t": "Park guide",
+        "d": "A tab presents the walking trail map with tappable stops, the park story, activities with their rules, restaurants and rates, so staff can answer guests."
+      },
+      {
+        "t": "Shared documents",
+        "d": "Files attached to posts are grouped by department on their own tab, with search, a preview window, open and download."
+      },
+      {
+        "t": "Internal vacancies",
+        "d": "Open roles are listed with their details. An employee applies with name, employee code and a message, and HR and the applicant each receive an email."
+      },
+      {
+        "t": "Moderation by IT",
+        "d": "IT accounts can edit, pin, archive or delete a post and remove comments, and each of those actions is recorded against the post."
+      },
+      {
+        "t": "Assistant panel",
+        "d": "A chat panel can answer questions about the park and the platform through the Claude API. It is switched on only when an API key is configured."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open the wall",
+        "text": "Staff open the Hub and see pinned notices, the latest posts, prayer times and upcoming events.",
+        "shot": "valle-connect-hub-wall.jpg"
+      },
+      {
+        "title": "Share something",
+        "text": "A member of staff picks the kind of post, writes the title and message, adds files and publishes it at once.",
+        "shot": null
+      },
+      {
+        "title": "Colleagues respond",
+        "text": "Other teams react to the post and leave comments under it with their name.",
+        "shot": "valle-connect-hub-post-comments.jpg"
+      },
+      {
+        "title": "Read it on a phone",
+        "text": "The wall is laid out for a phone as well as for a desktop screen.",
+        "shot": "valle-connect-hub-post-phone.jpg"
+      },
+      {
+        "title": "Look something up",
+        "text": "The park tab answers guest questions with the trail map, activities, restaurants and rates.",
+        "shot": "valle-connect-hub-park-guide.jpg"
+      },
+      {
+        "title": "Fetch a document",
+        "text": "Procedures and forms shared on the wall are found on the documents tab, grouped by department.",
+        "shot": "valle-connect-hub-documents.jpg"
+      },
+      {
+        "title": "Apply for a role",
+        "text": "Internal vacancies are listed with an apply form, and the application goes to HR only.",
+        "shot": "valle-connect-hub-vacancies.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-connect-hub-wall.jpg",
+        "caption": "The top of the company wall with search, the media carousel, prayer times and upcoming events (demonstration data).",
+        "url": "valle connect / hub",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-hub-post-comments.jpg",
+        "caption": "An announcement on the wall with its reaction buttons and the comments from three teams (demonstration data).",
+        "url": "valle connect / hub",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-hub-post-phone.jpg",
+        "caption": "The same post read on a phone (demonstration data).",
+        "url": "valle connect / hub",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      },
+      {
+        "file": "valle-connect-hub-park-guide.jpg",
+        "caption": "The park tab, with the walking trail map and a description of each stop for staff who answer guests.",
+        "url": "valle connect / hub",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-hub-documents.jpg",
+        "caption": "The documents tab, where files shared on the wall are grouped by department (demonstration data).",
+        "url": "valle connect / hub",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-connect-hub-vacancies.jpg",
+        "caption": "The vacancies tab listing roles open to existing staff, each with an apply button (demonstration data).",
+        "url": "valle connect / hub",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Employee (no login)",
+      "IT moderator",
+      "HR officer"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Lucide icons"
+    ],
+    "integrations": [
+      "Resend email for vacancy applications",
+      "Browser notifications while the app is open",
+      "Claude API for the assistant panel"
+    ],
+    "quality": [
+      "Uploads are limited to twenty five megabytes each and risky file types are refused.",
+      "Map links on posts must be https, and post and comment lengths are capped on the server.",
+      "Applications are refused after the closing date of a vacancy.",
+      "Moderation actions are stored as events on the post.",
+      "The Hub screens are covered by an automated visual comparison suite."
+    ],
+    "suitedFor": [
+      "Hotels and resorts: daily notices and rosters for staff without email",
+      "Factories: announcements, safety notices and documents on one staff wall",
+      "Retail chains: head office news and procedures shared with every branch",
+      "Schools: staff noticeboard with events, documents and internal vacancies",
+      "Tourism operators: product knowledge for front line staff beside company news"
+    ],
+    "sectors": [
+      "Public sector and compliance",
+      "Education and training"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Connect-Frontend",
+        "public": false
+      },
+      {
+        "name": "Valle-Connect-Backend",
+        "public": false
+      }
+    ],
+    "parent": "valle-connect"
   },
   {
     "slug": "valle-transport-planner",
