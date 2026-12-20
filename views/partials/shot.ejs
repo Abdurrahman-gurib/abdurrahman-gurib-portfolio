@@ -1,8 +1,8 @@
-<% /* expects: shot {file, caption, url, phone} */ %>
-<figure<%- shot.wide ? ' class="wide"' : '' %>>
-  <a class="frame<%= shot.phone ? ' phone' : '' %>" href="/img/shots/<%= shot.file %>">
+<% /* expects: shot {file, caption, url, phone, w, h} */ %>
+<figure class="shot<%= shot.phone ? ' is-phone' : '' %><%= shot.wide ? ' wide' : '' %>">
+  <a class="frame<%= shot.phone ? ' phone' : '' %>" href="/img/shots/<%= shot.file %>" data-shot data-caption="<%= shot.caption %>">
     <span class="frame-bar"><i></i><%= shot.url || '' %></span>
-    <img src="/img/shots/<%= shot.file %>" alt="<%= shot.caption %>" loading="lazy" width="<%= shot.w || 1440 %>" height="<%= shot.h || 900 %>">
+    <img src="/img/shots/<%= shot.file %>" alt="<%= shot.caption %>" loading="lazy" decoding="async" width="<%= shot.w || 1440 %>" height="<%= shot.h || 900 %>">
   </a>
   <figcaption><%= shot.caption %></figcaption>
 </figure>

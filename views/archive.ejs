@@ -8,22 +8,21 @@
 <section>
   <div class="wrap">
     <% archive.groups.forEach(function (g) { var rows = archive.repos.filter(function (r) { return r.group === g.key; }); if (!rows.length) return; %>
-    <table class="register">
-      <caption><%= g.label %><small><%= rows.length %> <%= rows.length === 1 ? 'repository' : 'repositories' %>. <%= g.note || '' %></small></caption>
-    </table>
-    <table class="repos">
-      <thead><tr><th scope="col">Repository</th><th scope="col">Language</th><th scope="col">Updated</th><th scope="col">What it is</th></tr></thead>
-      <tbody>
+    <section class="reg-group" data-rise>
+      <header class="reg-title">
+        <h3><%= g.label %></h3>
+        <p><%= rows.length %> <%= rows.length === 1 ? 'repository' : 'repositories' %>. <%= g.note || '' %></p>
+      </header>
+      <ul class="repo-list">
       <% rows.forEach(function (r) { %>
-        <tr>
-          <td><% if (r.public) { %><a href="https://github.com/<%= r.owner || profile.githubLogin %>/<%= r.name %>" rel="noopener"><%= r.name %></a><% } else { %><%= r.name %><% } %><% if (r.case) { %> <a class="mono" href="/work/<%= r.case %>">case study</a><% } %></td>
-          <td class="m"><%= r.language || '' %></td>
-          <td class="m"><%= r.updated %><%= r.public ? '' : ' private' %></td>
-          <td class="d"><%= r.about || '' %></td>
-        </tr>
+        <li>
+          <div class="repo-name"><% if (r.public) { %><a href="https://github.com/<%= r.owner || profile.githubLogin %>/<%= r.name %>" rel="noopener"><%= r.name %></a><% } else { %><%= r.name %><% } %></div>
+          <div class="repo-meta"><%= [r.language, r.updated, r.public ? 'public' : 'private'].filter(Boolean).join(' · ') %></div>
+          <div class="repo-about"><%= r.about || '' %><% if (r.case) { %> <a href="/work/<%= r.case %>">Read the case study</a><% } %></div>
+        </li>
       <% }) %>
-      </tbody>
-    </table>
+      </ul>
+    </section>
     <% }) %>
   </div>
 </section>

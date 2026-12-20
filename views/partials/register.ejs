@@ -1,17 +1,22 @@
 <% groups.forEach(function (g) { %>
-<table class="register">
-  <caption><%= g.label %><small><%= g.blurb %></small></caption>
-  <thead><tr><th scope="col">Ref</th><th scope="col">Project</th><th scope="col">Built for</th><th scope="col">Year</th><th scope="col">Status</th></tr></thead>
-  <tbody>
+<section class="reg-group" data-rise>
+  <header class="reg-title">
+    <h3><%= g.label %></h3>
+    <p><%= g.blurb %></p>
+  </header>
+  <div class="reg-head" aria-hidden="true"><span>Ref</span><span>Project</span><span>Built for</span><span>Year</span><span>Status</span></div>
+  <ol class="reg">
   <% g.items.forEach(function (p) { %>
-    <tr>
-      <td class="ref"><%= p.ref %></td>
-      <td class="name"><a href="/work/<%= p.slug %>"><%= p.title %></a><span><%= p.oneLine %></span></td>
-      <td class="for"><%= p.client %></td>
-      <td class="when"><%= p.year %></td>
-      <td class="state"><span class="<%= p.liveUrl ? 'live' : '' %>"><%= p.status %></span></td>
-    </tr>
+    <li>
+      <a href="/work/<%= p.slug %>">
+        <span class="reg-ref"><%= p.ref %></span>
+        <span class="reg-name"><b><%= p.title %></b><span><%= p.oneLine %></span></span>
+        <span class="reg-for"><%= p.client %></span>
+        <span class="reg-year"><%= p.year %></span>
+        <span class="reg-state<%= p.liveUrl ? ' live' : '' %>"><%= p.status %></span>
+      </a>
+    </li>
   <% }) %>
-  </tbody>
-</table>
+  </ol>
+</section>
 <% }) %>

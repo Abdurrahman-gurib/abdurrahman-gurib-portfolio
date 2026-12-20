@@ -133,69 +133,30 @@
         "h": 1600
       }
     ],
-    "modules": [
-      "menu",
-      "reservations",
-      "orders",
-      "events (group and private room requests)",
-      "finance",
-      "calendar",
-      "sheet sync",
-      "chat",
-      "messages",
-      "club",
-      "specials",
-      "photos",
-      "social (Facebook)",
-      "applications (careers)",
-      "analytics",
-      "notify",
-      "exports",
-      "rates",
-      "backup",
-      "auth"
-    ],
     "roles": [
       "Guest (public website visitor)",
       "Restaurant staff (dashboard sign-in)",
       "Owner (reports, money, insights)"
     ],
     "stack": [
-      "React 19",
-      "TypeScript 5.7",
-      "Vite 6",
-      "React Router 7",
-      "three.js 0.170",
-      "yet-another-react-lightbox 3",
-      "qrcode 1.5",
-      "jsQR 1.4",
-      "NestJS 11",
-      "TypeORM 0.3",
-      "PostgreSQL (17 in local setup)",
-      "sharp 0.34",
-      "web-push 3.6",
-      "AWS SDK S3 client v3",
-      "Playwright 1.50",
-      "axe-core Playwright",
-      "Jest 29",
-      "ESLint 10",
-      "Prettier 3",
-      "Docker",
-      "GitHub Actions",
-      "Railway"
+      "React",
+      "TypeScript",
+      "Vite",
+      "React Router",
+      "three.js",
+      "yet-another-react-lightbox",
+      "qrcode",
+      "jsQR",
+      "NestJS",
+      "TypeORM"
     ],
     "integrations": [
-      "Google Sheets (read-only, public HTML view of the reservation workbook)",
-      "Facebook Graph API (page posts)",
-      "Resend (email, optional)",
-      "WhatsApp Cloud API (staff alerts, optional)",
-      "Telegram bot (optional)",
-      "Generic webhook for Slack, Make or Zapier (optional)",
-      "Web Push notifications",
-      "S3-compatible storage bucket on Railway for backups",
-      "Public exchange-rate feed",
-      "iCalendar feeds",
-      "Google Maps embed"
+      "Google Sheets",
+      "Facebook Graph API",
+      "Resend",
+      "WhatsApp Cloud API",
+      "Telegram bot",
+      "Generic webhook for Slack, Make or Zapier"
     ],
     "quality": [
       "Playwright browser tests on mobile, tablet and desktop profiles: site spec (about 41 tests), full-stack spec (about 27) and a live spec (about 10)",
@@ -332,32 +293,22 @@
         "phone": false
       }
     ],
-    "modules": [
-      "menu",
-      "orders (web takeaway and till)",
-      "reservations",
-      "messages",
-      "photos",
-      "auth",
-      "hours (single source for opening hours, phone, address)"
-    ],
     "roles": [
       "Customer (public website)",
       "Staff / cashier (back office and till)",
       "Owner"
     ],
     "stack": [
-      "React 19",
-      "TypeScript 5.7",
-      "Vite 6",
-      "React Router 7",
-      "NestJS 11",
-      "TypeORM 0.3",
+      "React",
+      "TypeScript",
+      "Vite",
+      "React Router",
+      "NestJS",
+      "TypeORM",
       "PostgreSQL",
-      "Jest 29",
+      "Jest",
       "Docker",
-      "GitHub Actions",
-      "Railway"
+      "GitHub Actions"
     ],
     "integrations": [
       "TikTok embedded player",
@@ -445,28 +396,21 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "vehicles",
-      "leads",
-      "stats",
-      "auth"
-    ],
     "roles": [
       "Buyer (public website)",
       "Showroom staff (back office)"
     ],
     "stack": [
-      "React 19",
-      "TypeScript 5.7",
-      "Vite 6",
-      "React Router 7",
-      "NestJS 11",
-      "TypeORM 0.3",
+      "React",
+      "TypeScript",
+      "Vite",
+      "React Router",
+      "NestJS",
+      "TypeORM",
       "PostgreSQL",
-      "Jest 29",
+      "Jest",
       "Docker",
-      "GitHub Actions",
-      "Railway (configured)"
+      "GitHub Actions"
     ],
     "integrations": [
       "WhatsApp click-to-chat links",
@@ -554,33 +498,23 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "public site",
-      "booking flow",
-      "my bookings",
-      "back office",
-      "AI desk",
-      "chat widget",
-      "i18n",
-      "charts"
-    ],
     "roles": [
       "Traveller (public site)",
       "Agency staff (back office)"
     ],
     "stack": [
-      "React 18.3",
-      "Vite 5.4",
-      "React Router 6",
-      "Recharts 3",
+      "React",
+      "Vite",
+      "React Router",
+      "Recharts",
       "Node.js",
-      "Express 5",
+      "Express",
       "Anthropic SDK",
-      "Render (render.yaml)"
+      "Render"
     ],
     "integrations": [
       "Anthropic Claude API",
-      "OpenAI API (images, voice)",
+      "OpenAI API",
       "WhatsApp contact link",
       "Wikimedia Commons demo imagery"
     ],
@@ -669,20 +603,6 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Online booking",
-      "Digital waivers",
-      "Check-in and bracelets",
-      "Cashier and day closing",
-      "Dispatch and zone stations",
-      "Guides and fleet",
-      "Command centre",
-      "Analytics and reports",
-      "Messaging",
-      "Cashless wallet and partner connect",
-      "Executive outlets view",
-      "Administration and system readiness"
-    ],
     "roles": [
       "admin",
       "ceo",
@@ -696,39 +616,24 @@
       "guest (public, no sign-in)"
     ],
     "stack": [
-      "React 18.3",
-      "TypeScript 5.8",
-      "Vite 7",
-      "react-router-dom 7",
+      "React",
+      "TypeScript",
+      "Vite",
+      "react-router-dom",
       "lucide-react",
-      "qrcode 1.5",
-      "jsqr 1.4",
+      "qrcode",
+      "jsqr",
       "hand-written CSS",
-      "Node.js 20+",
-      "Express 5",
-      "PostgreSQL 16 (pg 8)",
-      "zod 4",
-      "jsonwebtoken 9",
-      "bcryptjs 3",
-      "helmet 8",
-      "express-rate-limit 8",
-      "pdfkit 0.21",
-      "nodemailer",
-      "Playwright 1.64",
-      "Arduino (C++) and Python for the RFID kit",
-      "PowerShell and SQL for the POS feed agent"
+      "Node.js",
+      "Express"
     ],
     "integrations": [
-      "QR codes (generation and camera or USB scanning)",
-      "RFID bracelets (USB readers and an Arduino-based spot reader)",
-      "WhatsApp Business API (template messages, configurable)",
+      "QR codes",
+      "RFID bracelets",
+      "WhatsApp Business API",
       "SMTP email",
-      "Stripe card payment (configurable provider, off until connected)",
-      "PDF generation (waiver, morning report)",
-      "F&B Connect and Finance Connect APIs (read-only)",
-      "POS feed from the park's till system",
-      "Alert webhook",
-      "TripAdvisor link in the rating flow"
+      "Stripe card payment",
+      "PDF generation"
     ],
     "quality": [
       "Backend unit tests with node:test (15 test files: dispatch, money rules, payments, security, hardening, wallet and others)",
@@ -851,25 +756,6 @@
         "phone": false
       }
     ],
-    "modules": [
-      "Public website",
-      "Booking engine",
-      "Payments",
-      "Boarding pass and QR",
-      "Back office",
-      "Check-in",
-      "Slot board and closures",
-      "Skipper and sightings",
-      "Tour-operator portal",
-      "Concierge chat",
-      "Messaging and scheduler",
-      "Vouchers",
-      "Feedback",
-      "Reports and insights",
-      "Sea conditions",
-      "Sheet sync",
-      "Ops: backup and uptime"
-    ],
     "roles": [
       "Administrator",
       "Manager",
@@ -881,38 +767,24 @@
       "Guest (public)"
     ],
     "stack": [
-      "React 18.3",
-      "TypeScript 5.7",
-      "Vite 5.4",
-      "Tailwind CSS 4.3",
-      "React Router 6",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "React Router",
       "Leaflet 1.9 with react-leaflet",
-      "Motion 14",
+      "Motion",
       "jsQR",
       "nginx",
-      "NestJS 10.4",
-      "TypeORM 0.3",
-      "PostgreSQL",
-      "Swagger",
-      "helmet",
-      "@nestjs/throttler",
-      "@napi-rs/canvas",
-      "qrcode",
-      "PDFKit",
-      "Anthropic SDK",
-      "Jest 29",
-      "Playwright 1.63"
+      "NestJS"
     ],
     "integrations": [
-      "Stripe checkout (present, off until configured)",
+      "Stripe checkout",
       "Email via Resend",
       "WhatsApp Cloud API templates",
       "Claude API for the concierge chat",
       "OpenAI API key supported for voice features",
-      "QR boarding pass and camera check-in",
-      "Google Sheet import with Apps Script",
-      "Leaflet maps with CARTO tiles",
-      "Site analytics scripts"
+      "QR boarding pass and camera check-in"
     ],
     "quality": [
       "25 Jest spec files in the API (pricing, slots, chat rules, login lockout, operator balance, sheet parsing, vouchers, WhatsApp and others)",
@@ -1007,22 +879,6 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Dashboard",
-      "Vehicles and history",
-      "Assessments",
-      "Parts and inventory",
-      "Garage work",
-      "Wheel",
-      "Parts distribution and sale",
-      "Fuel (entry, refill, dip reading, calibration, reports)",
-      "Vehicles in and out",
-      "Vehicle checklist and tag-out",
-      "Guest drop-off",
-      "Reports and management reports",
-      "Support assistance",
-      "Settings, audit trail and backups"
-    ],
     "roles": [
       "Admin",
       "Mechanic",
@@ -1034,34 +890,24 @@
       "Guest (public drop-off form)"
     ],
     "stack": [
-      "React 18.3",
-      "Vite 5",
-      "react-router-dom 7",
-      "Recharts 2",
-      "SheetJS xlsx 0.20",
-      "Capacitor 8 (Android and iOS)",
-      "NestJS 11",
-      "Prisma 5.22",
+      "React",
+      "Vite",
+      "react-router-dom",
+      "Recharts",
+      "SheetJS xlsx",
+      "Capacitor",
+      "NestJS",
+      "Prisma",
       "PostgreSQL",
-      "TypeScript 5",
-      "Passport JWT",
-      "bcryptjs",
-      "class-validator",
-      "Swagger (OpenAPI)",
-      "Caddy",
-      "Docker",
-      "Playwright 1.65",
-      "Node.js 22",
-      "Tailwind CSS 3 (generation 1 prototype only)"
+      "TypeScript"
     ],
     "integrations": [
       "Android and iPhone apps through Capacitor",
       "Swagger UI for the API",
       "XLSX export and printable PDF sheets",
       "File attachments stored on a volume",
-      "Email (mail module present in the API)",
-      "Install QR code image for the app",
-      "Barcode scanner modal (generation 1 prototype, mock data)"
+      "Email",
+      "Install QR code image for the app"
     ],
     "quality": [
       "Playwright browser tests of every page for every role on laptop and phone sizes, plus store flows; they refuse to run against a non-local address",
@@ -1167,18 +1013,6 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "POS and shifts",
-      "Sales journal",
-      "Day closing",
-      "Requisitions",
-      "Main Store (stock, goods received, wastage, counts, suppliers)",
-      "Menu and recipes",
-      "Dashboard and outlets",
-      "Reports (Excel and PDF)",
-      "POS connect and imports",
-      "Staff, settings and activity log"
-    ],
     "roles": [
       "admin",
       "F&B manager",
@@ -1191,30 +1025,21 @@
       "park (read-only link account for the Park Management System)"
     ],
     "stack": [
-      "React 18.3",
-      "TypeScript 5.8",
-      "Vite 7",
+      "React",
+      "TypeScript",
+      "Vite",
       "react-router-dom",
       "lucide-react",
       "hand-written CSS and SVG charts",
-      "Node.js 20+",
-      "Express 5",
-      "PostgreSQL (pg 8)",
-      "zod 4",
-      "exceljs 4",
-      "pdfkit 0.21",
-      "jsonwebtoken 9",
-      "bcryptjs 3",
-      "helmet 8",
-      "express-rate-limit 8",
-      "Vitest 3",
-      "Playwright 1.64",
-      "PowerShell (sync agent)"
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "zod"
     ],
     "integrations": [
-      "Existing till system exports (Excel) through a Windows sync agent",
+      "Existing till system exports through a Windows sync agent",
       "POS connect API with X-POS-Key for external tills",
-      "Park Management System (read-only link account, cashless bracelet charging)",
+      "Park Management System",
       "Excel and PDF report generation",
       "CSV menu and sales imports"
     ],
@@ -1317,20 +1142,6 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Credit entries (cashier desk)",
-      "Finance reports and statements",
-      "POS report and consolidation",
-      "Operators and regions",
-      "Rates and price history",
-      "Taxi commission (entry, validation, payment, reconciliation)",
-      "Taxi PR (pipeline, roster, alerts, map)",
-      "Bookings and operations",
-      "Dashboard analytics and AI reading",
-      "F&B purchasing and stock",
-      "Issues",
-      "Administration (staff, settings, import, activity log)"
-    ],
     "roles": [
       "admin",
       "cashier (front desk)",
@@ -1342,39 +1153,24 @@
       "telephonist"
     ],
     "stack": [
-      "React 18.3",
-      "TypeScript 5.8",
-      "Vite 7",
-      "react-router-dom 6",
-      "Leaflet 1.9",
-      "three.js 0.187",
+      "React",
+      "TypeScript",
+      "Vite",
+      "react-router-dom",
+      "Leaflet",
+      "three.js",
       "lucide-react",
       "hand-written CSS",
-      "Node.js 20+",
-      "Express 5",
-      "PostgreSQL 16 (pg 8)",
-      "zod 4",
-      "exceljs 4",
-      "pdfkit 0.17",
-      "jszip 3",
-      "@napi-rs/canvas",
-      "@anthropic-ai/sdk",
-      "jsonwebtoken 9",
-      "bcryptjs 3",
-      "helmet 8",
-      "express-rate-limit 8",
-      "ESLint 10",
-      "Vitest 3",
-      "Playwright 1.56"
+      "Node.js",
+      "Express"
     ],
     "integrations": [
-      "Google Sheets (read-only sync of the booking sheet; the credit report mirror is retired)",
+      "Google Sheets",
       "Resend email API",
-      "Claude API (weekly analytics reading)",
-      "POS Excel exports and a POS feed agent (PowerShell plus SQL)",
+      "Claude API",
+      "POS Excel exports and a POS feed agent",
       "Bank EFT payment file generation",
-      "Excel and PDF exports",
-      "Leaflet map of Mauritius"
+      "Excel and PDF exports"
     ],
     "quality": [
       "About 53 backend test files with node:test, most running against a real PostgreSQL database (pricing, statements, taxi workflow, POS, imports, sessions)",
@@ -1476,22 +1272,6 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Register",
-      "Payments",
-      "Visits (24-hour notice)",
-      "Scan and check-in",
-      "Guest pass page",
-      "Pre-booking",
-      "Back office dashboard",
-      "Analytics and forecast",
-      "Day report",
-      "Compare days",
-      "Activity log",
-      "Staff",
-      "Feedback",
-      "Backup service"
-    ],
     "roles": [
       "sales (Sales and Reservations)",
       "cashier (Expo cashier and front office)",
@@ -1499,27 +1279,20 @@
       "guest (public pass page, no sign-in)"
     ],
     "stack": [
-      "React 18.3",
-      "TypeScript 5.8",
-      "Vite 7",
-      "React Router 6",
+      "React",
+      "TypeScript",
+      "Vite",
+      "React Router",
       "jsQR",
-      "Service worker (PWA)",
-      "Node.js 22",
-      "Express 5",
-      "PostgreSQL 18 (pg 8, plain SQL)",
-      "zod 4",
-      "jsonwebtoken",
-      "bcryptjs",
-      "@napi-rs/canvas",
-      "qrcode",
-      "ExcelJS 4",
-      "PDFKit",
-      "Vitest 3"
+      "Service worker",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "zod"
     ],
     "integrations": [
-      "WhatsApp Business API via 360dialog (templates, delivery receipts)",
-      "Email via Resend (with delivery webhooks)",
+      "WhatsApp Business API via 360dialog",
+      "Email via Resend",
       "QR code generation and camera scanning",
       "S3-compatible bucket for database backups",
       "Excel and PDF report generation"
@@ -1625,18 +1398,6 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Webhook server",
-      "Router (decision flow)",
-      "Menu bot",
-      "AI concierge",
-      "Voice",
-      "Human handover",
-      "WhatsApp back office",
-      "Web dashboard",
-      "QR and poster generators",
-      "Knowledge base and assets"
-    ],
     "roles": [
       "Guest (WhatsApp)",
       "Agent (sales and reservations)",
@@ -1644,26 +1405,24 @@
       "Dashboard viewer"
     ],
     "stack": [
-      "Node.js 20+",
-      "Express 5",
-      "PostgreSQL (pg 8)",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
       "Anthropic SDK",
       "sharp",
       "qrcode",
-      "ExcelJS 4",
-      "Chart.js 4",
+      "ExcelJS",
+      "Chart.js",
       "pdf-parse",
-      "pg-mem (tests)",
-      "Docker"
+      "pg-mem"
     ],
     "integrations": [
-      "WhatsApp Business via 360dialog coexistence (same number as the Business app)",
-      "Meta WhatsApp Cloud API (alternative)",
+      "WhatsApp Business via 360dialog coexistence",
+      "Meta WhatsApp Cloud API",
       "Claude API for the concierge",
       "OpenAI Whisper transcription and text-to-speech for voice notes",
       "QR codes",
-      "Email notifications",
-      "Link to the Expo QR system (notify module)"
+      "Email notifications"
     ],
     "quality": [
       "End-to-end test suite described as 134 checks running against an in-memory PostgreSQL, no network needed",
@@ -1764,26 +1523,6 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Public site",
-      "Experiences and packages catalog",
-      "My Day planner",
-      "Booking engine",
-      "Payments",
-      "Tickets and gate pass",
-      "Waivers",
-      "Photos",
-      "Staff back office",
-      "Live chat",
-      "Careers and HR",
-      "Table reservations",
-      "Quotes",
-      "Coupons",
-      "Notifications",
-      "Reports and forecast",
-      "SEO",
-      "Ops: backups and retention"
-    ],
     "roles": [
       "Visitor (public)",
       "Staff manager",
@@ -1792,42 +1531,24 @@
       "Front office or gate (scan)"
     ],
     "stack": [
-      "React 18.3",
-      "TypeScript 5.8",
-      "Vite 7",
-      "Tailwind CSS 4.3",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
       "shadcn/ui with Radix UI",
-      "Motion 14",
-      "Embla Carousel 8",
-      "Recharts 3",
-      "three.js 0.186",
-      "socket.io-client 4.8",
-      "NestJS 11",
-      "TypeORM 0.3",
-      "PostgreSQL 14+",
-      "socket.io 4.8",
-      "Nodemailer 7",
-      "PDFKit",
-      "qrcode",
-      "Anthropic SDK",
-      "nginx",
-      "Docker Compose",
-      "Vitest 3",
-      "Jest 29",
-      "Playwright 1.54",
-      "axe-core"
+      "Motion",
+      "Embla Carousel",
+      "Recharts",
+      "three.js",
+      "socket.io-client"
     ],
     "integrations": [
-      "Bank card gateway (MPGS provider) with sandbox mode",
-      "Email (SMTP via Nodemailer)",
+      "Bank card gateway with sandbox mode",
+      "Email",
       "SMS tickets",
       "WhatsApp templates",
       "Live chat over WebSocket",
-      "Claude API for chat replies",
-      "QR gate pass and camera scan",
-      "Weather from Open-Meteo",
-      "Currency rates service",
-      "Site analytics scripts with cookie consent"
+      "Claude API for chat replies"
     ],
     "quality": [
       "Frontend: about 46 unit test files (Vitest) and 20 Playwright spec files run at desktop, tablet and mobile viewports, including accessibility (axe), SEO, PWA, i18n and hydration specs",
@@ -1926,15 +1647,6 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "New winner",
-      "Vouchers",
-      "Scan and redeem",
-      "Public voucher page",
-      "Campaign settings",
-      "Staff accounts",
-      "Account"
-    ],
     "roles": [
       "admin",
       "marketing",
@@ -1943,23 +1655,19 @@
       "winner (public, no sign-in)"
     ],
     "stack": [
-      "React 18.3",
-      "TypeScript 5.8",
-      "Vite 7",
-      "React Router 6",
+      "React",
+      "TypeScript",
+      "Vite",
+      "React Router",
       "jsQR",
-      "Node.js 20+",
-      "Express 5",
-      "PostgreSQL (pg 8, plain SQL, no ORM)",
-      "zod 4",
-      "jsonwebtoken",
-      "bcryptjs",
-      "@napi-rs/canvas",
-      "qrcode",
-      "Vitest 3"
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "zod",
+      "jsonwebtoken"
     ],
     "integrations": [
-      "WhatsApp Business API via 360dialog (approved template)",
+      "WhatsApp Business API via 360dialog",
       "Email via Resend",
       "QR code generation and camera scanning"
     ],
@@ -2055,52 +1763,30 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Calendar",
-      "Task boards",
-      "Backlog",
-      "Workload",
-      "Timeline",
-      "Overview",
-      "Reports",
-      "Updates",
-      "Campaigns",
-      "Team",
-      "Email centre",
-      "Settings"
-    ],
     "roles": [
       "Admin",
       "Team member",
       "Leadership (read and comment)"
     ],
     "stack": [
-      "React 18.3",
-      "TypeScript 5.7",
-      "Vite 6",
-      "Tailwind CSS 3.4",
-      "Caddy (static serving)",
-      "Node.js 22",
-      "Express 4.21",
-      "Prisma 6.19",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Caddy",
+      "Node.js",
+      "Express",
+      "Prisma",
       "PostgreSQL",
-      "zod 4",
-      "node-cron",
-      "PDFKit",
-      "web-push",
-      "AWS S3 client",
-      "Anthropic SDK",
-      "Playwright 1.49"
+      "zod"
     ],
     "integrations": [
       "Email via Resend",
-      "WhatsApp via 360dialog (optional)",
+      "WhatsApp via 360dialog",
       "Web Push notifications",
       "S3-compatible bucket for files and backups",
-      "Claude API for drafting help (optional switch)",
-      "MCP server and OpenAPI for agents",
-      "Webhooks",
-      "Calendar feed (Outlook, Google Calendar)"
+      "Claude API for drafting help",
+      "MCP server and OpenAPI for agents"
     ],
     "quality": [
       "Playwright end-to-end suite described as 31 browser tests covering workflows and every page at desktop, tablet and phone sizes in light and dark",
@@ -2196,24 +1882,6 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "IT support tickets",
-      "IT equipment requests",
-      "Ticket tracking",
-      "IT admin console",
-      "HR requests",
-      "HR forms",
-      "Benefits survey",
-      "Incident reporting",
-      "Health and Safety dashboard",
-      "Board room booking",
-      "Vallé Hub wall",
-      "Knowledge hub and documents",
-      "Vacancies",
-      "Assistant",
-      "Reports",
-      "Search"
-    ],
     "roles": [
       "ADMIN",
       "TECHNICIAN",
@@ -2221,27 +1889,21 @@
       "Employee (public forms and tracking, no account)"
     ],
     "stack": [
-      "React 18.3",
-      "TypeScript 5.7",
-      "Vite 6",
-      "Tailwind CSS 3.4",
-      "three.js 0.170",
-      "NestJS 11",
-      "Prisma 5.22",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "three.js",
+      "NestJS",
+      "Prisma",
       "PostgreSQL",
       "Passport JWT",
-      "bcryptjs",
-      "Multer 2",
-      "ExcelJS 4",
-      "PDFKit",
-      "qrcode",
-      "@napi-rs/canvas",
-      "Swagger"
+      "bcryptjs"
     ],
     "integrations": [
       "Email via Resend",
       "QR codes on meeting passes and posters",
-      "Calendar invitations (ICS)",
+      "Calendar invitations",
       "Excel and PDF exports",
       "Service worker and web app manifest"
     ],
@@ -2330,16 +1992,6 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Public request form",
-      "Request tracking",
-      "Back office overview",
-      "Calendar",
-      "Requests",
-      "Fleet (vehicles and drivers)",
-      "Team",
-      "Audit log"
-    ],
     "roles": [
       "ADMIN",
       "DISPATCHER",
@@ -2347,25 +1999,16 @@
       "Requester (public, no sign-in)"
     ],
     "stack": [
-      "React 18.3",
-      "TypeScript 5.7",
-      "Vite 6",
-      "Tailwind CSS 3.4",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
       "lucide-react",
       "Caddy",
       "Docker",
-      "Node.js 22",
-      "Express 4.21",
-      "Prisma 6.19",
-      "PostgreSQL 16",
-      "zod 4",
-      "jsonwebtoken 9",
-      "bcryptjs",
-      "helmet 8",
-      "express-rate-limit 7",
-      "ESLint 9",
-      "Prettier 3",
-      "Playwright 1.49"
+      "Node.js",
+      "Express",
+      "Prisma"
     ],
     "integrations": [
       "OpenStreetMap place and street data bundled offline",
@@ -2463,51 +2106,25 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Portfolio and project dashboard",
-      "Gantt",
-      "Project controls",
-      "Schedule health (DCMA 14)",
-      "WBS",
-      "Look-ahead",
-      "Tasks and procurement",
-      "Critical path and timeline",
-      "Updates",
-      "Site dashboard and daily log",
-      "RFIs, submittals, punch list, safety, change orders, actions",
-      "Inspections and checklists",
-      "Meetings, documents, photos, directory",
-      "QA/QC and O&M (handover)",
-      "Guide",
-      "Administration (staff, activity, email reminders)"
-    ],
     "roles": [
       "admin",
       "rnd (R&D team, can update progress and move dates)",
       "viewer (read only)"
     ],
     "stack": [
-      "React 18.3",
-      "TypeScript 5.8",
-      "Vite 7",
-      "react-router-dom 6",
+      "React",
+      "TypeScript",
+      "Vite",
+      "react-router-dom",
       "lucide-react",
-      "hand-written CSS and SVG charts (no chart library)",
-      "Node.js 20+",
-      "Express 5",
-      "PostgreSQL 17 (pg 8)",
-      "zod 4",
-      "exceljs 4",
-      "jsonwebtoken 9",
-      "bcryptjs 3",
-      "helmet 8",
-      "express-rate-limit 8",
-      "Python with MPXJ (schedule import)",
-      "Vitest 3",
-      "Playwright 1.56"
+      "hand-written CSS and SVG charts",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "zod"
     ],
     "integrations": [
-      "Microsoft Project (.mpp) import through MPXJ",
+      "Microsoft Project import through MPXJ",
       "Resend email API",
       "Excel export",
       "Photo and file attachments stored in PostgreSQL"
@@ -2600,38 +2217,24 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Kiosk UI (camera and upload)",
-      "Search API",
-      "Face engine (detect, align, embed)",
-      "Index",
-      "Training pipeline",
-      "Photo server sync",
-      "Park map view"
-    ],
     "roles": [
       "Guest at the kiosk",
       "Kiosk operator or IT (training and indexing)"
     ],
     "stack": [
-      "React 19.3",
-      "TypeScript 7",
-      "Vite 8",
-      "MediaPipe Tasks Vision 1.2",
-      "Leaflet 1.9",
+      "React",
+      "TypeScript",
+      "Vite",
+      "MediaPipe Tasks Vision",
+      "Leaflet",
       "Python",
-      "FastAPI 0.162",
+      "FastAPI",
       "Uvicorn",
-      "OpenCV 5 (headless)",
-      "ONNX Runtime 1.32",
-      "NumPy 2.5",
-      "PyTorch 2.9+ (training)",
-      "scikit-learn",
-      "SQLite",
-      "pytest"
+      "OpenCV",
+      "ONNX Runtime"
     ],
     "integrations": [
-      "Face models: YuNet, SFace, FaceNet InceptionResnetV1 (ONNX)",
+      "Face models: YuNet, SFace, FaceNet InceptionResnetV1",
       "MediaPipe face landmarker in the browser",
       "Webcam",
       "Network photo share of the kiosk photo server",
@@ -2722,18 +2325,6 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Device software (Raspberry Pi)",
-      "Device firmware (ESP32)",
-      "Device API",
-      "Storage and folder naming",
-      "Office sync service",
-      "Admin dashboard",
-      "Devices",
-      "Sessions",
-      "Settings",
-      "Build guide"
-    ],
     "roles": [
       "Photographer (at the box)",
       "Dashboard admin (IME)",
@@ -2741,22 +2332,16 @@
       "Office sync service (key-authenticated)"
     ],
     "stack": [
-      "Python (Raspberry Pi uploader and kiosk)",
-      "Arduino C++ (ESP32 and Uno)",
-      "NestJS 11",
-      "TypeORM 0.3",
-      "PostgreSQL (pg 8)",
-      "Express 5",
-      "helmet 8",
-      "TypeScript 5.8",
-      "React 18.3",
-      "Vite 7",
-      "Tailwind CSS 4",
-      "react-router-dom 6",
-      "lucide-react",
-      "Node.js 20+",
-      "Docker Compose (local database)",
-      "PowerShell (service installer)"
+      "Python",
+      "Arduino C++",
+      "NestJS",
+      "TypeORM",
+      "PostgreSQL",
+      "Express",
+      "helmet",
+      "TypeScript",
+      "React",
+      "Vite"
     ],
     "integrations": [
       "Raspberry Pi with SD card reader, buttons, LEDs, buzzer and LCD",
@@ -2859,32 +2444,17 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Login",
-      "Day 1 Trail",
-      "Guest Arrival Journey",
-      "Final check and certificate",
-      "HOD sign-off",
-      "HR portal",
-      "SOPs",
-      "Academy",
-      "Immersive videos",
-      "Ask Vallé",
-      "Team and news",
-      "Photos",
-      "QR codes"
-    ],
     "roles": [
       "Employee (new joiner)",
       "HOD (head of department)",
       "HR (portal with passcode)"
     ],
     "stack": [
-      "Vanilla JavaScript with Vite 5.4",
-      "three.js 0.182",
-      "Spark (Gaussian splat renderer) 2.4",
-      "Node.js 20+ (no framework)",
-      "PostgreSQL (pg 8)",
+      "Vanilla JavaScript with Vite",
+      "three.js",
+      "Spark",
+      "Node.js",
+      "PostgreSQL",
       "Anthropic SDK",
       "qrcode",
       "Python scripts for content and image pipelines"
@@ -2976,30 +2546,20 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Intro",
-      "Ride engine",
-      "Profile sections",
-      "Maps and PDF downloads",
-      "Enquiry form",
-      "Sound and narration",
-      "Content API",
-      "Usage events and admin summary"
-    ],
     "roles": [
       "Visitor (public)",
       "Admin (summary endpoint with token)"
     ],
     "stack": [
-      "TypeScript 5.9",
-      "Vite 7",
-      "three.js 0.180",
+      "TypeScript",
+      "Vite",
+      "three.js",
       "Web Audio API",
-      "Express 5",
-      "Node.js 20+",
-      "PostgreSQL (pg 8)",
+      "Express",
+      "Node.js",
+      "PostgreSQL",
       "helmet",
-      "Playwright 1.56",
+      "Playwright",
       "Docker"
     ],
     "integrations": [
@@ -3092,36 +2652,24 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Home",
-      "Order",
-      "Track",
-      "Plantation",
-      "Gallery",
-      "Contact",
-      "Staff area"
-    ],
     "roles": [
       "Customer (public)",
       "Staff (password-protected page)"
     ],
     "stack": [
-      "React 18.3",
-      "TypeScript 5.8",
-      "Vite 7",
-      "Tailwind CSS 4.1",
-      "React Router 6",
-      "Motion 14",
-      "Express 5",
-      "Node.js 20+",
-      "PostgreSQL (pg 8)",
-      "helmet",
-      "express-rate-limit",
-      "sharp",
-      "Playwright 1.54"
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "React Router",
+      "Motion",
+      "Express",
+      "Node.js",
+      "PostgreSQL",
+      "helmet"
     ],
     "integrations": [
-      "None external; orders are not notified automatically (staff check the staff page)"
+      "None external; orders are not notified automatically"
     ],
     "quality": [
       "Playwright suite at three screen sizes (desktop and two phones) with mocked API responses",
@@ -3203,28 +2751,15 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Map",
-      "Systems and modules",
-      "Outside access needed",
-      "Departments view",
-      "Limitations",
-      "Roadmap",
-      "Flow map",
-      "Overview",
-      "Platform view",
-      "Print and PDF",
-      "Deck generator"
-    ],
     "roles": [
       "Management and IT (single shared login)"
     ],
     "stack": [
-      "Node.js 20+ (no dependencies)",
+      "Node.js",
       "HTML, CSS and vanilla JavaScript",
       "SVG",
-      "Playwright (rendering PDF and PNG)",
-      "pptxgenjs (deck build)"
+      "Playwright",
+      "pptxgenjs"
     ],
     "integrations": [
       "PDF and PNG rendering",
@@ -3334,21 +2869,6 @@
         "phone": false
       }
     ],
-    "modules": [
-      "Sign-in",
-      "Dashboard",
-      "Datasets and import",
-      "Analysis runs",
-      "Transactions and detail",
-      "Account timeline",
-      "Review queue",
-      "Referrals",
-      "Rule configuration",
-      "Model information",
-      "User accounts",
-      "Audit log",
-      "Guided tour and video"
-    ],
     "roles": [
       "Analyst",
       "Supervisor",
@@ -3356,26 +2876,20 @@
       "Administrator"
     ],
     "stack": [
-      "Angular 21",
-      "Angular Material 21",
-      "TypeScript 5.9",
+      "Angular",
+      "Angular Material",
+      "TypeScript",
       "Chart.js",
-      "ASP.NET Core 10",
+      "ASP.NET Core",
       "C#",
       "Entity Framework Core",
       "PostgreSQL",
       "Python",
-      "FastAPI",
-      "scikit-learn 1.9.1 (Isolation Forest)",
-      "nginx",
-      "Docker",
-      "Playwright",
-      "xUnit",
-      "pytest"
+      "FastAPI"
     ],
     "integrations": [
       "Private model service over internal networking",
-      "CaseDesk referral export (JSON envelope schema 1.0)"
+      "CaseDesk referral export"
     ],
     "quality": [
       "pytest (model service): 17 passed",
@@ -3498,21 +3012,6 @@
         "phone": false
       }
     ],
-    "modules": [
-      "Sign-in",
-      "Dashboard",
-      "Case list and search",
-      "Case overview",
-      "Notes",
-      "Tasks",
-      "Evidence references",
-      "History timeline",
-      "Referral import and review",
-      "Exports",
-      "Audit",
-      "Administration (users, teams)",
-      "Video walkthrough"
-    ],
     "roles": [
       "Administrator (IT and HR)",
       "Supervisor",
@@ -3520,22 +3019,20 @@
       "Auditor"
     ],
     "stack": [
-      "Angular 21",
-      "Angular Material 21",
+      "Angular",
+      "Angular Material",
       "TypeScript",
-      "ASP.NET Core 10 Web API (.NET SDK 10.0.402)",
-      "Entity Framework Core 10",
+      "ASP.NET Core 10 Web API",
+      "Entity Framework Core",
       "Npgsql",
-      "PostgreSQL 18 (live), 17 (local)",
+      "PostgreSQL 18,",
       "ASP.NET Core Identity",
-      "nginx 1.28",
-      "Docker",
-      "xUnit 2.9.3",
-      "Playwright 1.64"
+      "nginx",
+      "Docker"
     ],
     "integrations": [
-      "Referral import from RiskLens-style JSON envelope v1.0 (manual, supervisor approved, idempotent on sourceSystem and externalId)",
-      "EvidenceLedger by evidence identifier and link only (never called)"
+      "Referral import from RiskLens-style JSON envelope v1.0",
+      "EvidenceLedger by evidence identifier and link only"
     ],
     "quality": [
       "xUnit integration tests against a real PostgreSQL database: 29 passed, 0 failed",
@@ -3659,18 +3156,6 @@
         "phone": false
       }
     ],
-    "modules": [
-      "Auth",
-      "Overview",
-      "Evidence register",
-      "Files",
-      "Custody and pending transfers",
-      "Integrity checks",
-      "History and audit",
-      "Labels and reports",
-      "Admin (users, teams, cases, grants, system)",
-      "CaseDesk integration"
-    ],
     "roles": [
       "Administrator",
       "Evidence Custodian",
@@ -3680,23 +3165,19 @@
       "Guest (read-only demo)"
     ],
     "stack": [
-      "Angular 22 (standalone components, signals, zoneless)",
-      "Angular Material 22",
+      "Angular",
+      "Angular Material",
       "TypeScript",
       "ASP.NET Core 10 Web API",
       "C#",
-      "Entity Framework Core 10",
-      "PostgreSQL 18",
+      "Entity Framework Core",
+      "PostgreSQL",
       "ASP.NET Core Identity",
-      "ClamAV 1.5",
-      "nginx",
-      "Docker and Docker Compose",
-      "xUnit v3",
-      "Playwright 1.64",
-      "Vitest"
+      "ClamAV",
+      "nginx"
     ],
     "integrations": [
-      "ClamAV (clamd INSTREAM) for malware scanning",
+      "ClamAV for malware scanning",
       "CaseDesk JSON import and export"
     ],
     "quality": [
@@ -3818,27 +3299,17 @@
         "phone": false
       }
     ],
-    "modules": [
-      "Dashboard",
-      "Web Security Scan",
-      "Web Crawler",
-      "Security Fuzzer",
-      "File Analyzer",
-      "Analytics",
-      "Reports",
-      "API and Keys"
-    ],
     "roles": [
       "Single operator (optional API key); no user accounts"
     ],
     "stack": [
-      "Python 3.12",
+      "Python",
       "Flask",
       "SQLite3",
       "gunicorn",
       "Docker",
       "pytest",
-      "HTML, CSS and JavaScript ES modules (no framework, no build step)",
+      "HTML, CSS and JavaScript ES modules",
       "OpenAPI / Swagger UI",
       "GitHub Actions",
       "GitHub Pages"
@@ -3942,39 +3413,25 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Login and registration",
-      "Organisations",
-      "Dashboard",
-      "Assets",
-      "Assessments (Evidence, AI Analysis, Risks tabs)",
-      "Risk register",
-      "Actions",
-      "Alerts",
-      "Reports",
-      "Controls catalogue"
-    ],
     "roles": [
       "Registered user (organisation owner and assessor)",
       "Reviewer for action verification (as described in the action lifecycle)"
     ],
     "stack": [
-      "React 18",
+      "React",
       "TypeScript",
-      "Vite 5",
-      "react-router-dom v6",
+      "Vite",
+      "react-router-dom",
       "Hand-written CSS",
-      "NestJS 10",
-      "Node.js 20+",
+      "NestJS",
+      "Node.js",
       "TypeORM",
-      "PostgreSQL (production)",
-      "SQLite via better-sqlite3 (local)",
-      "pdf-parse",
-      "mammoth"
+      "PostgreSQL",
+      "SQLite via better-sqlite3"
     ],
     "integrations": [
-      "OpenAI Chat Completions (draft analysis, JSON mode)",
-      "Anthropic Claude via @anthropic-ai/sdk (independent review)"
+      "OpenAI Chat Completions",
+      "Anthropic Claude via @anthropic-ai/sdk"
     ],
     "quality": [
       "No automated test suite or CI workflow found in either repo tree",
@@ -4071,20 +3528,6 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Citizen report",
-      "Conversational intake",
-      "Case tracking",
-      "Demo tour",
-      "Staff dashboard",
-      "Review queue",
-      "Case detail",
-      "Work orders and RPA",
-      "Audit log",
-      "Evaluation",
-      "Ontology",
-      "Admin"
-    ],
     "roles": [
       "Resident (no account)",
       "Clerk",
@@ -4093,27 +3536,22 @@
       "Admin"
     ],
     "stack": [
-      "React 19",
-      "TypeScript 6",
-      "Vite 8",
-      "Tailwind CSS 4",
-      "React Router 7",
-      "Leaflet (OpenStreetMap)",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "React Router",
+      "Leaflet",
       "Recharts",
-      "NestJS 11",
-      "Node 22",
-      "PostgreSQL",
-      "Zod",
-      "Jest",
-      "Vitest and Testing Library",
-      "GitHub Actions",
-      "Railway"
+      "NestJS",
+      "Node",
+      "PostgreSQL"
     ],
     "integrations": [
-      "Anthropic Claude API (NLP, chat, vision)",
+      "Anthropic Claude API",
       "OpenAI speech-to-text",
       "OpenStreetMap tiles via Leaflet",
-      "Simulated legacy maintenance system (RPA target, built into the API)",
+      "Simulated legacy maintenance system",
       "Swagger API documentation"
     ],
     "quality": [
@@ -4220,31 +3658,23 @@
         "phone": false
       }
     ],
-    "modules": [
-      "Notebooks 01 to 06",
-      "ML core library",
-      "Flask web app",
-      "Results and figures",
-      "Report and slides",
-      "Browser tests"
-    ],
     "roles": [
       "Visitor to the web app",
       "Researcher running notebooks"
     ],
     "stack": [
-      "Python 3.12",
+      "Python",
       "scikit-learn",
       "Flask",
       "PostgreSQL",
-      "SQLite (local)",
+      "SQLite",
       "Jupyter",
       "Playwright",
       "pytest",
       "Render"
     ],
     "integrations": [
-      "UCI Online Shoppers Purchasing Intention dataset (CC BY 4.0)"
+      "UCI Online Shoppers Purchasing Intention dataset"
     ],
     "quality": [
       "19 test functions in tests/test_app.py driving a headless Chromium browser against a temporary PostgreSQL server",
@@ -4347,20 +3777,12 @@
         "phone": false
       }
     ],
-    "modules": [
-      "Data download",
-      "Notebooks 01 to 06",
-      "Models",
-      "Results and figures",
-      "Streamlit demo app",
-      "Report and presentation"
-    ],
     "roles": [
       "Researcher or assessor running notebooks",
       "Demo app viewer"
     ],
     "stack": [
-      "Python 3.12",
+      "Python",
       "scikit-learn",
       "TensorFlow / Keras",
       "pandas",
@@ -4370,7 +3792,7 @@
       "Render"
     ],
     "integrations": [
-      "PhysioNet/Computing in Cardiology Challenge 2019 dataset (CC BY 4.0)"
+      "PhysioNet/Computing in Cardiology Challenge 2019 dataset"
     ],
     "quality": [
       "Patient-level train, validation and test split",
@@ -4476,24 +3898,14 @@
         "phone": false
       }
     ],
-    "modules": [
-      "Theory notes",
-      "MCQ bank",
-      "Timed mock tests",
-      "Scenario and written mock papers",
-      "Worked examples",
-      "Calculation lab",
-      "Narrated lessons",
-      "Flashcards"
-    ],
     "roles": [
       "Student"
     ],
     "stack": [
       "HTML",
       "CSS",
-      "JavaScript (no framework, no build step)",
-      "Web Speech API (browser text-to-speech)",
+      "JavaScript",
+      "Web Speech API",
       "GitHub Pages"
     ],
     "suitedFor": [
@@ -4587,27 +3999,19 @@
         "phone": false
       }
     ],
-    "modules": [
-      "Home",
-      "Login and register",
-      "Dashboard",
-      "Trips list",
-      "Create and edit trip",
-      "Trip details with AI generation"
-    ],
     "roles": [
       "Registered user",
       "Admin (demo account)"
     ],
     "stack": [
-      "Java 17",
+      "Java",
       "Spring Boot",
       "Spring MVC",
       "Spring Security",
       "Spring Data JPA / Hibernate",
       "Thymeleaf",
-      "SQLite 3",
-      "Bootstrap 5",
+      "SQLite",
+      "Bootstrap",
       "Gradle"
     ],
     "integrations": [
@@ -4685,14 +4089,6 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Onboarding and login",
-      "Fingerprint check",
-      "Home",
-      "Budget data collection",
-      "Sent requests",
-      "Back office design (documented)"
-    ],
     "roles": [
       "Field data collector",
       "Supervisor (referenced for password reset)",
@@ -4702,7 +4098,7 @@
       "Flutter",
       "Dart",
       "Google Fonts",
-      "Figma (screens exported to Flutter code)"
+      "Figma"
     ],
     "integrations": [
       "SMS transport and public/private key encryption are part of the documented design, not implemented in the committed code"
@@ -4779,12 +4175,6 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Image upload API",
-      "Soil type classifier",
-      "pH prediction",
-      "Crop and nutrient recommendation rules"
-    ],
     "roles": [
       "Farmer or field agent using the mobile app"
     ],
@@ -4796,7 +4186,7 @@
       "Pillow",
       "NumPy",
       "pickle model",
-      "Flutter (app configuration only)"
+      "Flutter"
     ],
     "integrations": [
       "None external. The model runs locally on the API server."
@@ -4880,15 +4270,6 @@
         "h": 900,
         "phone": false
       }
-    ],
-    "modules": [
-      "Home",
-      "Speakers and mentorship week",
-      "Our team",
-      "Blogs and gallery",
-      "Partners",
-      "Contact",
-      "Register"
     ],
     "roles": [
       "Student participant",
@@ -5060,24 +4441,15 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Authentication",
-      "Data migration",
-      "Orders",
-      "Invoices",
-      "Suppliers",
-      "Reports",
-      "Dashboards"
-    ],
     "roles": [
       "Registered user (role claim supported, default role \"User\")"
     ],
     "stack": [
       "C#",
-      "ASP.NET Core Web API (.NET 8)",
+      "ASP.NET Core Web API",
       "Entity Framework Core",
       "ADO.NET",
-      "SQL Server (T-SQL)",
+      "SQL Server",
       "Angular",
       "TypeScript",
       "JWT",
@@ -5176,12 +4548,6 @@
         "phone": false
       }
     ],
-    "modules": [
-      "Home",
-      "About",
-      "Siparah pages 1 to 30",
-      "Shared navbar and styles"
-    ],
     "roles": [
       "Reader (public, no login)"
     ],
@@ -5275,21 +4641,13 @@
         "h": 1690
       }
     ],
-    "modules": [
-      "Landing and home",
-      "Subject and life-skill topic pages",
-      "AI chatbot",
-      "Maths solver with OCR",
-      "Quiz generator",
-      "Settings"
-    ],
     "roles": [
       "Student (single user type, no login in the code)"
     ],
     "stack": [
       "Flutter",
       "Dart",
-      "OpenAI Chat Completions API (gpt-3.5-turbo)",
+      "OpenAI Chat Completions API",
       "Google ML Kit text recognition",
       "image_picker",
       "youtube_player_flutter",
@@ -5298,7 +4656,7 @@
     ],
     "integrations": [
       "OpenAI API",
-      "Google ML Kit (on-device OCR)",
+      "Google ML Kit",
       "YouTube player"
     ],
     "suitedFor": [
@@ -5383,12 +4741,6 @@
         "h": 896
       }
     ],
-    "modules": [
-      "Landing",
-      "Home",
-      "Explore and search",
-      "USGS data provider"
-    ],
     "roles": [
       "General public user (no login)"
     ],
@@ -5404,7 +4756,7 @@
       "Figma"
     ],
     "integrations": [
-      "USGS Earthquake Catalog API (earthquake.usgs.gov)"
+      "USGS Earthquake Catalog API"
     ],
     "suitedFor": [
       "Disaster management agencies",
@@ -5468,14 +4820,6 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Voter authentication",
-      "Nomination",
-      "Voting",
-      "Admin control panel",
-      "User management",
-      "Security tests"
-    ],
     "roles": [
       "Voter",
       "Administrator"
@@ -5484,7 +4828,7 @@
       "PHP",
       "MySQL",
       "HTML",
-      "Bootstrap 3",
+      "Bootstrap",
       "JavaScript",
       "Cypress"
     ],
@@ -5559,17 +4903,6 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Authentication",
-      "Students",
-      "Courses",
-      "Enrolments",
-      "Grades and GPA",
-      "Documents",
-      "Issues",
-      "Admin analytics and reports",
-      "Settings"
-    ],
     "roles": [
       "Administrator",
       "Student"
@@ -5577,7 +4910,7 @@
     "stack": [
       "C#",
       ".NET 6 Windows Forms",
-      "SQLite (Microsoft.Data.Sqlite)",
+      "SQLite",
       "ADO.NET",
       "Visual Studio"
     ],
@@ -5655,22 +4988,14 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "Public home",
-      "Registration",
-      "Login",
-      "Forgot password",
-      "Customer dashboard",
-      "Data seeding"
-    ],
     "roles": [
       "Bank customer"
     ],
     "stack": [
-      "Java 11",
+      "Java",
       "Java Servlets",
       "JSP and JSTL",
-      "Hibernate ORM 5.6",
+      "Hibernate ORM",
       "SQLite",
       "jBCrypt",
       "Maven",
@@ -5739,12 +5064,6 @@
       }
     ],
     "shots": [],
-    "modules": [
-      "booking",
-      "admin",
-      "contacts",
-      "team page"
-    ],
     "roles": [
       "Passenger",
       "Admin"
@@ -5752,10 +5071,10 @@
     "stack": [
       "HTML",
       "CSS / SCSS",
-      "JavaScript (AJAX)",
+      "JavaScript",
       "PHP",
       "MySQL",
-      "Bootstrap and jQuery (team page)"
+      "Bootstrap and jQuery"
     ],
     "suitedFor": [
       "Taxi and shuttle operators",

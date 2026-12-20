@@ -1,5 +1,14 @@
 <%- include('partials/head') %>
-<% var shots = p.shots || []; var used = (p.flow || []).map(function (f) { return f.shot; }).filter(Boolean); var hero = shots.find(function (s) { return used.indexOf(s.file) === -1; }); var rest = shots.filter(function (s) { return s !== hero && used.indexOf(s.file) === -1; }); %>
+<%
+  var shots = p.shots || [];
+  var used = (p.flow || []).map(function (f) { return f.shot; }).filter(Boolean);
+  var hero = shots.find(function (s) { return used.indexOf(s.file) === -1 && !s.phone; }) || null;
+  var rest = shots.filter(function (s) { return s !== hero && used.indexOf(s.file) === -1; });
+  var restWide = rest.filter(function (s) { return !s.phone; });
+  var restPhone = rest.filter(function (s) { return s.phone; });
+  var item = function (b) { return typeof b === 'string' ? { t: null, d: b } : b; };
+%>
+<div class="progress" aria-hidden="true"></div>
 <article>
   <header class="case-top">
     <div class="wrap">
@@ -16,28 +25,32 @@
       <div><dt>my part</dt><dd><%= p.role %></dd></div>
       <div><dt>status</dt><dd><% if (p.liveUrl) { %><a class="live" href="<%= p.liveUrl %>" rel="noopener"><%= p.status %>: open it</a><% } else { %><%= p.status %><% } %></dd></div>
     </dl>
-    <% if (hero) { %><div class="hero-shot"><%- include('partials/shot', { shot: hero }) %></div><% } %>
+    <% if (hero) { %><div class="hero-shot" data-rise><%- include('partials/shot', { shot: hero }) %></div><% } %>
 
     <div class="case-body">
-      <div>
+      <div class="case-main">
         <% if (p.brief) { %>
-        <section>
+        <section data-rise>
           <h2>The brief</h2>
           <% [].concat(p.brief).forEach(function (t) { %><p><%= t %></p><% }) %>
         </section>
         <% } %>
 
-        <section>
+        <section data-rise>
           <h2>What I built</h2>
-          <ul class="done"><% (p.built || []).forEach(function (b) { %><li><span><%= b %></span></li><% }) %></ul>
+          <div class="feat">
+            <% (p.built || []).map(item).forEach(function (b) { %>
+              <div><% if (b.t) { %><h3><%= b.t %></h3><% } %><p><%= b.d %></p></div>
+            <% }) %>
+          </div>
         </section>
 
         <% if ((p.flow || []).length) { %>
         <section>
-          <h2>How it flows</h2>
+          <h2 data-rise>How it flows</h2>
           <ol class="flow">
             <% p.flow.forEach(function (f) { var s = f.shot && shots.find(function (x) { return x.file === f.shot; }); %>
-            <li><div>
+            <li data-rise><div>
               <% if (f.title) { %><h3><%= f.title %></h3><% } %>
               <p><%= f.text %></p>
               <% if (s) { %><%- include('partials/shot', { shot: s }) %><% } %>
@@ -48,23 +61,24 @@
         <% } %>
 
         <% if (rest.length) { %>
-        <section>
-          <h2>More screens</h2>
-          <div class="shots"><% rest.forEach(function (s) { %><%- include('partials/shot', { shot: s }) %><% }) %></div>
-        </section>
-        <% } %>
-
-        <% if ((p.quality || []).length) { %>
-        <section>
-          <h2>Quality and upkeep</h2>
-          <ul class="done"><% p.quality.forEach(function (b) { %><li><span><%= b %></span></li><% }) %></ul>
+        <section data-rise>
+          <h2><%= used.length ? 'More screens' : 'Screen by screen' %></h2>
+          <% if (restWide.length) { %><div class="shots<%= used.length ? '' : ' numbered' %>"><% restWide.forEach(function (s) { %><%- include('partials/shot', { shot: s }) %><% }) %></div><% } %>
+          <% if (restPhone.length) { %><div class="shots phones"><% restPhone.forEach(function (s) { %><%- include('partials/shot', { shot: s }) %><% }) %></div><% } %>
         </section>
         <% } %>
 
         <% if (p.results) { %>
-        <section>
+        <section data-rise>
           <h2>Result</h2>
           <% [].concat(p.results).forEach(function (t) { %><p><%= t %></p><% }) %>
+        </section>
+        <% } %>
+
+        <% if ((p.quality || []).length) { %>
+        <section data-rise>
+          <h2>Quality and upkeep</h2>
+          <ul class="done"><% p.quality.forEach(function (b) { %><li><span><%= b %></span></li><% }) %></ul>
         </section>
         <% } %>
 
@@ -74,11 +88,8 @@
       <aside class="aside">
         <section>
           <h2>suits these businesses</h2>
-          <ul class="suit"><% (p.suitedFor || []).forEach(function (s) { var parts = s.split(':'); %><li><% if (parts.length > 1) { %><strong><%= parts[0] %>:</strong><%= parts.slice(1).join(':') %><% } else { %><%= s %><% } %></li><% }) %></ul>
+          <ul class="suit"><% (p.suitedFor || []).forEach(function (s) { var parts = s.split(':'); %><li><% if (parts.length > 1) { %><strong><%= parts[0] %></strong><span><%= parts.slice(1).join(':').trim() %></span><% } else { %><strong><%= s %></strong><% } %></li><% }) %></ul>
         </section>
-        <% if ((p.modules || []).length) { %>
-        <section><h2>modules</h2><ul><% p.modules.forEach(function (m) { %><li><%= m %></li><% }) %></ul></section>
-        <% } %>
         <% if ((p.roles || []).length) { %>
         <section><h2>who uses it</h2><ul class="tags"><% p.roles.forEach(function (m) { %><li><%= m %></li><% }) %></ul></section>
         <% } %>
@@ -89,13 +100,13 @@
         <% if ((p.repos || []).length) { %>
         <section>
           <h2>source</h2>
-          <ul><% p.repos.forEach(function (r) { %><li><% if (r.public) { %><a href="https://github.com/<%= r.owner || profile.githubLogin %>/<%= r.name %>" rel="noopener"><%= r.name %></a><% } else { %><%= r.name %> <span class="soft">(private)</span><% } %></li><% }) %></ul>
+          <ul class="src"><% p.repos.forEach(function (r) { %><li><% if (r.public) { %><a href="https://github.com/<%= r.owner || profile.githubLogin %>/<%= r.name %>" rel="noopener"><%= r.name %></a><% } else { %><%= r.name %> <span class="soft">private</span><% } %></li><% }) %></ul>
           <% if (p.repos.some(function (r) { return !r.public; })) { %><p class="note">Private code can be walked through on a call.</p><% } %>
         </section>
         <% } %>
         <section>
           <h2>share this entry</h2>
-          <div class="qr"><img src="/qr/<%= p.slug %>.svg" alt="QR code for this case study" width="92" height="92"><p>Scan to open this page on a phone. Printing this page gives a clean PDF.</p></div>
+          <div class="qr"><img src="/qr/<%= p.slug %>.svg" alt="QR code for this case study" width="92" height="92"><p>Scan to open this page on a phone. Printing the page gives a clean PDF to send.</p></div>
         </section>
       </aside>
     </div>
@@ -103,8 +114,8 @@
 
   <nav class="wrap" aria-label="More entries">
     <div class="pager">
-      <% if (prev) { %><a href="/work/<%= prev.slug %>"><small>previous entry</small><b><%= prev.title %></b></a><% } else { %><span></span><% } %>
-      <% if (next) { %><a href="/work/<%= next.slug %>"><small>next entry</small><b><%= next.title %></b></a><% } %>
+      <% if (prev) { %><a href="/work/<%= prev.slug %>"><small>previous entry</small><b><%= prev.short %></b></a><% } else { %><span></span><% } %>
+      <% if (next) { %><a href="/work/<%= next.slug %>"><small>next entry</small><b><%= next.short %></b></a><% } %>
     </div>
   </nav>
 </article>

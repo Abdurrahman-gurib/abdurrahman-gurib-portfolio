@@ -3,7 +3,7 @@
 <section class="opening">
   <div class="wrap">
     <div>
-      <h1>I build the software a business <em>runs on.</em></h1>
+      <h1 class="rise-load">I build the software a business <em>runs on.</em></h1>
       <p class="lede"><%= profile.lede %></p>
       <p><%= profile.ledeSecond %></p>
       <div class="acts">
@@ -11,7 +11,7 @@
         <a class="btn plain" href="/work">See all <%= total %> projects</a>
       </div>
     </div>
-    <aside class="card" aria-label="Contact card">
+    <aside class="card rise-load late" aria-label="Contact card">
       <div class="card-top">
         <img src="/img/abdurrahman-gurib.jpg" alt="Portrait of <%= profile.name %>" width="84" height="84">
         <div><strong><%= profile.name %></strong><span><%= profile.role %><br><%= profile.location %></span></div>
@@ -40,7 +40,7 @@
       <a class="more" href="/work">Full work register</a>
     </div>
     <% featured.forEach(function (p) { var s = (p.shots || [])[0]; %>
-    <article class="pick">
+    <article class="pick" data-rise>
       <div class="pick-shot">
         <% if (s) { %>
           <a class="frame" href="/work/<%= p.slug %>">
@@ -75,13 +75,13 @@
       <div>
         <h3 class="sub">From first call to launch</h3>
         <ol class="steps">
-          <% profile.process.forEach(function (s) { %><li><div><h3><%= s.title %></h3><p><%= s.text %></p></div></li><% }) %>
+          <% profile.process.forEach(function (s) { %><li data-rise><div><h3><%= s.title %></h3><p><%= s.text %></p></div></li><% }) %>
         </ol>
       </div>
       <div>
         <h3 class="sub">What stays in place afterwards</h3>
         <ol class="steps">
-          <% profile.afterLaunch.forEach(function (s) { %><li><div><h3><%= s.title %></h3><p><%= s.text %></p></div></li><% }) %>
+          <% profile.afterLaunch.forEach(function (s) { %><li data-rise><div><h3><%= s.title %></h3><p><%= s.text %></p></div></li><% }) %>
         </ol>
       </div>
     </div>
@@ -100,7 +100,7 @@
       <% profile.sectors.forEach(function (s) {
            var hits = groups.flatMap(function (g) { return g.items; }).filter(function (p) { return (p.sectors || []).includes(s.key); });
            if (!hits.length) return; %>
-      <div>
+      <div data-rise>
         <dt><a href="/work?sector=<%= encodeURIComponent(s.key) %>"><%= s.key %></a></dt>
         <dd><%- hits.slice(0, 5).map(function (p) { return '<a href="/work/' + p.slug + '">' + p.short + '</a>'; }).join(', ') %><%= hits.length > 5 ? ' and ' + (hits.length - 5) + ' more' : '' %></dd>
       </div>

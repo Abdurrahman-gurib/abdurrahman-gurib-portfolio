@@ -21,7 +21,7 @@
         <a href="/work?<%= active.category ? 'type=' + active.category + '&' : '' %>sector=<%= encodeURIComponent(s) %>" aria-current="<%= active.sector === s %>"><%= s %></a>
       <% }) %>
     </div>
-    <p class="mono soft">Showing <%= count %> of <%= total %> entries</p>
+    <p class="count">Showing <%= count %> of <%= total %> entries</p>
     <% if (!count) { %><p>No entries match both filters. <a href="/work">Show everything</a>.</p><% } %>
     <%- include('partials/register', { groups: groups }) %>
   </div>

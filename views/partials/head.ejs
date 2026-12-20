@@ -15,13 +15,15 @@
 <link rel="icon" href="/img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/archivo/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast">
   <div class="wrap">
     <a class="mast-name" href="/"><%= profile.shortName %><span><%= profile.tagline %></span></a>
-    <nav aria-label="Main">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
       <a href="/work"<%- path.startsWith('/work') ? ' aria-current="page"' : '' %>>Work</a>
       <a href="/about"<%- path === '/about' ? ' aria-current="page"' : '' %>>About</a>
       <a href="/archive"<%- path === '/archive' ? ' aria-current="page"' : '' %>>Archive</a>
