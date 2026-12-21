@@ -370,3 +370,69 @@
     fill();
   }
 })();
+
+/* Finish: header that steps aside, headings that open, moving tape, flow that fills. */
+(function () {
+  'use strict';
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+  var mast = document.querySelector('.mast');
+
+  /* A reading line on every page, not only on project pages. */
+  if (!document.querySelector('.progress')) {
+    var bar = document.createElement('div'); bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+  }
+  var line = document.querySelector('.progress');
+  var tape = Array.prototype.slice.call(document.querySelectorAll('.tape-row'));
+  var hero = document.querySelector('.hero');
+  var last = window.scrollY, busy = false;
+
+  var frame = function () {
+    busy = false;
+    var y = window.scrollY;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (line) line.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
+    if (mast) {
+      var down = y > last + 4, up = y < last - 4;
+      if (y < 120) { mast.classList.remove('away'); document.body.classList.remove('mast-away'); }
+      else if (down && !document.body.classList.contains('menu-open')) { mast.classList.add('away'); document.body.classList.add('mast-away'); }
+      else if (up) { mast.classList.remove('away'); document.body.classList.remove('mast-away'); }
+      mast.classList.toggle('lifted', y > 8);
+    }
+    if (!calm) {
+      tape.forEach(function (row) { row.style.setProperty('--tx', (y * 0.35).toFixed(1)); });
+      if (hero && y < window.innerHeight * 1.2) {
+        hero.style.setProperty('--lag', (y * 0.07).toFixed(1));
+        hero.style.setProperty('--fade', Math.min(y / (window.innerHeight * 1.1), 0.55).toFixed(3));
+      }
+    }
+    last = y;
+  };
+  window.addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(frame); } }, { passive: true });
+  frame();
+  /* Keyboard users always get the header back. */
+  if (mast) mast.addEventListener('focusin', function () { mast.classList.remove('away'); document.body.classList.remove('mast-away'); });
+
+  /* Headings open, flow steps light up, the signature writes itself. */
+  if (!calm && 'IntersectionObserver' in window) {
+    root.classList.add('motion');
+    var heads = Array.prototype.slice.call(document.querySelectorAll('.head h2, .page-top:not(.hero) h1, .ask h2, .sign-name'));
+    heads.forEach(function (el) { el.classList.add('hx'); });
+    var open = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); open.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+    heads.forEach(function (el) { open.observe(el); });
+    var sweep = function () { heads = heads.filter(function (el) { if (el.getBoundingClientRect().top < window.innerHeight * 0.96) { el.classList.add('in'); return false; } return true; }); };
+    setTimeout(sweep, 1400);
+    window.addEventListener('scroll', function () { if (heads.length) requestAnimationFrame(sweep); }, { passive: true });
+
+    var steps = Array.prototype.slice.call(document.querySelectorAll('.flow > li'));
+    if (steps.length) {
+      var reach = new IntersectionObserver(function (en) {
+        en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('reached'); reach.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -35% 0px', threshold: 0 });
+      steps.forEach(function (li) { reach.observe(li); });
+    }
+  }
+})();

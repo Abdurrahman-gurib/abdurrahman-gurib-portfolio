@@ -43,6 +43,7 @@ app.use(
   })
 );
 app.use(compression());
+if (process.env.PREVIEW) app.use((req, res, next) => { res.set('X-Robots-Tag', 'noindex, nofollow'); next(); });
 app.use(express.urlencoded({ extended: false, limit: '20kb' }));
 
 const week = 7 * 24 * 3600 * 1000;
@@ -58,7 +59,7 @@ app.use('/fonts/plex-mono', express.static(path.join(__dirname, 'node_modules/@f
 
 app.use((req, res, next) => {
   res.locals.site = SITE_URL;
-  res.locals.statsDomain = /^https:/.test(SITE_URL) ? new URL(SITE_URL).host : null;
+  res.locals.statsDomain = !process.env.PREVIEW && /^https:/.test(SITE_URL) ? new URL(SITE_URL).host : null;
   res.locals.profile = content.profile();
   res.locals.categories = content.categories();
   res.locals.services = content.services();
@@ -291,6 +292,7 @@ app.get('/llms.txt', wrap(async (req, res) => {
   ];
   res.type('text/plain; charset=utf-8').send(out.join('\n'));
 }));
+
 
 app.get('/robots.txt', (req, res) => {
   const bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'Googlebot'];
