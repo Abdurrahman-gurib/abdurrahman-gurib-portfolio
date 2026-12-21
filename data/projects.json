@@ -955,7 +955,1599 @@
         "name": "Valle-Park-Management-Backend-API",
         "public": false
       }
+    ],
+    "modules": [
+      "valle-park-management-online-booking",
+      "valle-park-management-check-in",
+      "valle-park-management-cashier-closing",
+      "valle-park-management-zone-dispatch",
+      "valle-park-management-command-centre",
+      "valle-park-management-analytics-reports",
+      "valle-park-management-cashless-wallet",
+      "valle-park-management-bookings",
+      "valle-park-management-security"
     ]
+  },
+  {
+    "slug": "valle-park-management-online-booking",
+    "title": "Online booking and waivers: guests book, sign and get a QR code",
+    "short": "Booking and waivers",
+    "oneLine": "Guests of an adventure park book their day, sign each waiver on the phone and arrive with one QR code.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, park operations",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Completed, in trial",
+    "summary": "The public side of the park system: a four step booking form, a digital waiver per guest and a personal page with the QR code. Everything the front desk needs is done before the guest reaches the gate.",
+    "brief": [
+      "A guest chooses the day, the arrival time, the party and the activities, then pays online or at the park. The confirmation carries a QR code and a waiver link, sent on WhatsApp and by e-mail.",
+      "Each guest signs a waiver with a finger on the phone. The same page later shows the times of the day as the zones assign them, the receipt, and lets the guest change the date or the party before check-in."
+    ],
+    "built": [
+      {
+        "t": "Four step booking",
+        "d": "Day and party, activities, guest details and confirmation, in English or French, with visitor or resident prices and the total always visible."
+      },
+      {
+        "t": "Live availability",
+        "d": "Each activity shows whether seats are left for the chosen day. Fleet out of service and closures lower what can be sold online."
+      },
+      {
+        "t": "Pay now or later",
+        "d": "The guest pays by card through the payment gateway or chooses to pay at the park. The booking stands either way."
+      },
+      {
+        "t": "One QR per booking",
+        "d": "The confirmation page shows the QR code, the amount due and how many waivers are signed. The same link is sent on WhatsApp and by e-mail."
+      },
+      {
+        "t": "Waiver on the phone",
+        "d": "One form per guest: emergency contact, five statements to tick and a signature drawn with a finger. A PDF copy of each signed waiver is e-mailed."
+      },
+      {
+        "t": "Changes by the guest",
+        "d": "Before check-in the guest can move the date or arrival time and add or remove a guest. Capacity is checked again and the confirmation is sent again."
+      },
+      {
+        "t": "The day, live",
+        "d": "Once in the park the page lists each activity with its departure time and zone, updated as the zones dispatch, plus the receipt."
+      },
+      {
+        "t": "Rating after the visit",
+        "d": "The thank-you message links to a rating page with stars, a comment and an optional marketing consent."
+      },
+      {
+        "t": "Privacy built in",
+        "d": "The booking needs the privacy notice accepted, marketing consent is separate, and the secret link is the only way to reach a booking."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Choose day and party",
+        "text": "The guest picks the day, an arrival time, adults and children, and ticks the resident box if it applies.",
+        "shot": "valle-park-management-online-booking-day.jpg"
+      },
+      {
+        "title": "Pick the activities",
+        "text": "Activities are listed by zone with price, duration, minimum age and availability, and the total updates with each choice.",
+        "shot": "valle-park-management-online-booking-activities.jpg"
+      },
+      {
+        "title": "Confirm and pay",
+        "text": "After the guest names are entered, the summary shows every line and offers card payment now or payment at the park.",
+        "shot": "valle-park-management-online-booking-confirm.jpg"
+      },
+      {
+        "title": "Receive the QR code",
+        "text": "The booking page shows the QR code to present at the entrance and the buttons to sign the waivers or pay.",
+        "shot": "valle-park-management-online-booking-qr.jpg"
+      },
+      {
+        "title": "Sign the waivers",
+        "text": "Each guest ticks the statements and signs with a finger on the phone, two minutes per person.",
+        "shot": "valle-park-management-online-booking-waiver-sign-phone.jpg"
+      },
+      {
+        "title": "Follow the day",
+        "text": "After check-in the same page shows each activity time and zone as the park assigns them, and the receipt.",
+        "shot": "valle-park-management-online-booking-live-day.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-park-management-online-booking-day.jpg",
+        "caption": "The first step of the public booking form, where the guest chooses the day, the arrival time and the party.",
+        "url": "valle park / book",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-online-booking-activities.jpg",
+        "caption": "The activity step lists each activity with price, age limit and availability and keeps the running total (demonstration data).",
+        "url": "valle park / book",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-online-booking-confirm.jpg",
+        "caption": "The confirmation step shows every line of the booking and the two ways to pay (demonstration data).",
+        "url": "valle park / book",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-online-booking-qr.jpg",
+        "caption": "The guest page after booking, with the QR code for the entrance and the waiver and payment buttons (demonstration data).",
+        "url": "valle park / my booking",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-online-booking-waiver-sign-phone.jpg",
+        "caption": "The waiver on a phone, where each guest ticks the statements and signs with a finger (demonstration data).",
+        "url": "valle park / waiver",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      },
+      {
+        "file": "valle-park-management-online-booking-live-day.jpg",
+        "caption": "The same guest page during the visit, with the departure time and zone of each activity (demonstration data).",
+        "url": "valle park / my booking",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Guest",
+      "Parent or guardian",
+      "Front office hostess",
+      "Reservations team"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "Playwright"
+    ],
+    "integrations": [
+      "WhatsApp Business Cloud API",
+      "SMTP e-mail",
+      "Stripe Checkout",
+      "PDF waiver copies"
+    ],
+    "quality": [
+      "An end to end browser test books online, signs two waivers and checks the QR page.",
+      "Unit tests cover the self-service rules: when a booking can still change and how items change when a guest leaves.",
+      "Public routes are rate limited and each booking is reached only through its secret token.",
+      "The card payment webhook is verified by signature and writes one payment per checkout, whatever the number of retries.",
+      "Online card payment stays off until a gateway is configured, so no booking is ever marked paid by accident."
+    ],
+    "suitedFor": [
+      "Adventure and theme parks: selling timed activities with waivers signed before arrival",
+      "Tour and excursion operators: taking bookings with a QR code for boarding",
+      "Trampoline and leisure centres: collecting signed waivers on the phone",
+      "Museums and attractions: selling dated entry with pay now or at the door",
+      "Activity clubs and gyms: booking sessions with a consent form per person"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Park-Management-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Park-Management-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-park-management"
+  },
+  {
+    "slug": "valle-park-management-check-in",
+    "title": "Front office check-in: scan the QR, issue bracelets, admit the party",
+    "short": "Check-in and bracelets",
+    "oneLine": "The hostess scans a QR code, sees payment and waivers at once, and gives each guest an RFID bracelet.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, park operations",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Completed, in trial",
+    "summary": "The front office screen of the park system. One scan opens the booking with its payment, waivers and bracelets, so a party is admitted in a few taps or sent to the cashier.",
+    "brief": [
+      "The arrivals of the day are listed with their payment and waiver status. A scan of the QR code, a bracelet tap or a typed name opens the booking panel.",
+      "Each guest gets one bracelet, which then carries the booking through every zone. Walk-in guests are booked on the spot from the same desk."
+    ],
+    "built": [
+      {
+        "t": "Arrivals of the day",
+        "d": "Expected, in the park and all bookings, each with arrival time, channel, amount due and waivers signed out of the party size."
+      },
+      {
+        "t": "One search box",
+        "d": "The box takes a QR code, a bracelet tap, a name, a reference or a phone number. USB readers type into it, the camera reads QR codes."
+      },
+      {
+        "t": "Three status flags",
+        "d": "Paid or amount to pay, waivers signed and bracelets issued are shown at the top of every booking."
+      },
+      {
+        "t": "Waiver at the desk",
+        "d": "A guest who has not signed can sign on the front office tablet before the bracelet is given."
+      },
+      {
+        "t": "Bracelet per guest",
+        "d": "The hostess taps a bracelet for each guest or takes the next free one. The bracelet number appears next to the name."
+      },
+      {
+        "t": "Check-in rule",
+        "d": "Check-in is allowed only when every guest has a waiver and a bracelet. An unpaid party is sent to the cashier queue."
+      },
+      {
+        "t": "Walk-in booking",
+        "d": "A walk-in, phone or WhatsApp booking is entered with the party and activities and goes straight to check-in."
+      },
+      {
+        "t": "Bracelet register",
+        "d": "Every bracelet with its status, the guest wearing it and since when. Staff mark one lost or register new stock."
+      },
+      {
+        "t": "Exit and return",
+        "d": "At the exit the bracelet is taken back, becomes free again and any open ticket of the guest is closed."
+      }
+    ],
+    "flow": [
+      {
+        "title": "See who is expected",
+        "text": "The hostess opens the arrivals list with the counts still to arrive, checked in, ready to go and sent to the cashier.",
+        "shot": "valle-park-management-check-in-arrivals.jpg"
+      },
+      {
+        "title": "Scan the QR",
+        "text": "One scan opens the booking with its guests, activities and the three flags for payment, waivers and bracelets.",
+        "shot": "valle-park-management-check-in-scanned.jpg"
+      },
+      {
+        "title": "Give the bracelets",
+        "text": "A bracelet is tapped for each guest and its number is stored against the name.",
+        "shot": "valle-park-management-check-in-bracelets.jpg"
+      },
+      {
+        "title": "Check the party in",
+        "text": "The system confirms the check-in and, when money is due, tells the hostess to send the party to the cashier.",
+        "shot": "valle-park-management-check-in-done.jpg"
+      },
+      {
+        "title": "Book a walk-in",
+        "text": "A guest without a booking is entered at the desk with the party and activities at visitor or resident prices.",
+        "shot": "valle-park-management-check-in-walk-in.jpg"
+      },
+      {
+        "title": "Track every bracelet",
+        "text": "The register shows which bracelets are on guests, free, lost or retired.",
+        "shot": "valle-park-management-check-in-bracelet-register.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-park-management-check-in-arrivals.jpg",
+        "caption": "The check-in screen with the arrivals of the day and their payment and waiver status (demonstration data).",
+        "url": "valle park / check-in",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-check-in-scanned.jpg",
+        "caption": "A scanned booking with each guest, their activities and the flags for payment, waivers and bracelets (demonstration data).",
+        "url": "valle park / check-in",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-check-in-bracelets.jpg",
+        "caption": "Both guests now hold a bracelet and the party can be checked in (demonstration data).",
+        "url": "valle park / check-in",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-check-in-done.jpg",
+        "caption": "After check-in the hostess is told to send the party to the cashier for the balance (demonstration data).",
+        "url": "valle park / check-in",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-check-in-walk-in.jpg",
+        "caption": "The new booking form used at the desk for walk-in, phone and WhatsApp bookings (demonstration data).",
+        "url": "valle park / new booking",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-check-in-bracelet-register.jpg",
+        "caption": "The bracelet register lists every bracelet with its status and the guest wearing it (demonstration data).",
+        "url": "valle park / bracelets",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Front office hostess",
+      "Head of front office",
+      "Cashier",
+      "General manager"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "Playwright"
+    ],
+    "integrations": [
+      "USB RFID readers",
+      "Handheld QR scanners",
+      "Tablet camera QR reading",
+      "Phone NFC tap"
+    ],
+    "quality": [
+      "The end to end test scans the QR, issues two bracelets and checks the party in as the hostess account.",
+      "Hostess, cashier and zone accounts sign out after 15 minutes without activity, with a one minute warning.",
+      "Every bracelet tap and step is stored as a scan row, which forms the bracelet history of the booking.",
+      "Each desk role opens only its own screens, enforced on the server as well as in the menu."
+    ],
+    "suitedFor": [
+      "Adventure parks: admitting pre-booked parties with a wristband per guest",
+      "Water parks and resorts: issuing wristbands at reception",
+      "Event venues: scanning tickets and handing out access bands",
+      "Sports and leisure centres: checking members in and tracking who is inside",
+      "Festivals: registering visitors at the gate with a wristband"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Park-Management-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Park-Management-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-park-management"
+  },
+  {
+    "slug": "valle-park-management-cashier-closing",
+    "title": "Cashier and day closing: payments, receipts, refunds and Z report",
+    "short": "Cashier and closing",
+    "oneLine": "The cashier takes the balance by cash, card or mobile payment, then counts the till and closes the day.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, park operations",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Completed, in trial",
+    "summary": "The money side of the park system: a queue of checked-in guests with a balance, a payment panel with change and printed receipts. Pending refunds and an end of day Z report per cash point complete it.",
+    "brief": [
+      "Only guests who still owe money reach the cashier, already identified by name. Once paid, their activities become active on the bracelets.",
+      "At the end of the day the cashier counts each payment method against what the system expects, explains any variance and closes the cash point. Refunds of cancelled bookings wait in a list until the money is given back."
+    ],
+    "built": [
+      {
+        "t": "Queue by name",
+        "d": "Checked-in parties with a balance appear in the queue with their waiting time and amount. A bracelet tap opens the right one."
+      },
+      {
+        "t": "Three payment methods",
+        "d": "Cash, card and MCB Juice. For cash the cashier types the amount received and the change is calculated."
+      },
+      {
+        "t": "Receipt on screen",
+        "d": "Each payment produces a receipt with lines, VAT, method, change and bracelet numbers, ready to print."
+      },
+      {
+        "t": "Extras at the desk",
+        "d": "The cashier can add an activity to the booking before taking the payment."
+      },
+      {
+        "t": "Z report per cash point",
+        "d": "Payments, sales, refunds and expected amount per method, next to the counted amount and the variance."
+      },
+      {
+        "t": "Close and reopen",
+        "d": "Closing freezes the figures and blocks further payments at that cash point for the day. A manager can reopen it with a reason."
+      },
+      {
+        "t": "Refund list",
+        "d": "A cancelled booking that was paid creates a pending refund. The cashier chooses the method, marks it done or refuses it."
+      },
+      {
+        "t": "Payment rules",
+        "d": "Amounts are whole rupees. Card and mobile payments never exceed the balance, and cash above the balance is recorded as change."
+      },
+      {
+        "t": "End of day tidy-up",
+        "d": "After closing time a job marks unvisited bookings as no-shows, returns their bracelets and completes the visits of the day."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open the queue",
+        "text": "The cashier sees who is waiting to pay, how long, and the total taken at the desk today.",
+        "shot": "valle-park-management-cashier-closing-queue.jpg"
+      },
+      {
+        "title": "Take the payment",
+        "text": "The method is chosen, cash received is typed and the change to give is shown before confirming.",
+        "shot": "valle-park-management-cashier-closing-payment.jpg"
+      },
+      {
+        "title": "Print the receipt",
+        "text": "The receipt lists each line with VAT and confirms the booking is paid in full.",
+        "shot": "valle-park-management-cashier-closing-receipt.jpg"
+      },
+      {
+        "title": "Give back refunds",
+        "text": "Refunds of cancelled bookings are listed with the amount and reason until the cashier returns the money.",
+        "shot": "valle-park-management-cashier-closing-refunds.jpg"
+      },
+      {
+        "title": "Count the till",
+        "text": "Counted amounts are typed per method and the variance against the expected figure appears at once.",
+        "shot": "valle-park-management-cashier-closing-z-report.jpg"
+      },
+      {
+        "title": "Close the day",
+        "text": "The closed Z report keeps the figures, the note and who closed it, with print and CSV export.",
+        "shot": "valle-park-management-cashier-closing-closed.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-park-management-cashier-closing-queue.jpg",
+        "caption": "The cashier screen with the queue of guests who still have a balance (demonstration data).",
+        "url": "valle park / cashier",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-cashier-closing-payment.jpg",
+        "caption": "A cash payment with the amount received and the change to give (demonstration data).",
+        "url": "valle park / cashier",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-cashier-closing-receipt.jpg",
+        "caption": "The receipt of a paid booking, ready to print (demonstration data).",
+        "url": "valle park / cashier",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-cashier-closing-refunds.jpg",
+        "caption": "The pending refunds list, where the cashier gives back the money of a cancelled booking (demonstration data).",
+        "url": "valle park / day closing",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-cashier-closing-z-report.jpg",
+        "caption": "The Z report before closing, with counted amounts and the variance per method (demonstration data).",
+        "url": "valle park / day closing",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-cashier-closing-closed.jpg",
+        "caption": "The closed day with its frozen figures, the note and the payments of the day (demonstration data).",
+        "url": "valle park / day closing",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Cashier",
+      "Front office hostess",
+      "General manager",
+      "Finance"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "Playwright"
+    ],
+    "integrations": [
+      "Stripe Checkout",
+      "Receipt printing",
+      "CSV export"
+    ],
+    "quality": [
+      "Nine unit tests cover the payment rule: balance, change, and the limits on card and mobile payments.",
+      "A payment and its effect on the booking are written in one database transaction.",
+      "An online payment above the balance is recorded and the excess becomes a pending refund.",
+      "Closing a day needs every method counted, and each closing and reopening is written to the activity log.",
+      "The end to end test pays in cash, checks the change and opens the receipt as the cashier account."
+    ],
+    "suitedFor": [
+      "Leisure parks: taking balances at the desk and closing the till daily",
+      "Restaurants and cafes: counting cash, card and mobile money per till",
+      "Retail shops: end of day reports with variance per payment method",
+      "Clinics and salons: collecting payments on arrival with printed receipts",
+      "Event ticket desks: handling refunds through a controlled list"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Park-Management-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Park-Management-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-park-management"
+  },
+  {
+    "slug": "valle-park-management-zone-dispatch",
+    "title": "Zone stations and dispatch: departures, guides, displays and fleet capacity",
+    "short": "Zones and dispatch",
+    "oneLine": "Each zone sees who is waiting, fills its departures automatically and shows the times on a public screen.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, park operations",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Completed, in trial",
+    "summary": "The operations side of the park system: a station screen per zone, automatic assignment of guests to departures, a guide and driver app and a waiting area display. Capacity follows the fleet, shifts and closures.",
+    "brief": [
+      "Every activity runs as timed departures with a number of seats. When a guest is in the park and paid, the dispatch gives each activity the earliest departure that fits the rest of the day.",
+      "Zone staff tap bracelets as guests board, guides start and finish departures on a phone, and the guest is told the next time on WhatsApp and on the zone screen."
+    ],
+    "built": [
+      {
+        "t": "Station per zone",
+        "d": "Each of the three zones has a screen with guests waiting, riding now, slots booked in the next hour and activities done today."
+      },
+      {
+        "t": "Smart dispatch",
+        "d": "Ready guests get the earliest departure with free seats that starts after the walking time and does not clash with their other slots."
+      },
+      {
+        "t": "Parties stay together",
+        "d": "Guests of one booking are placed on the same departure when seats allow, and split only when they must be."
+      },
+      {
+        "t": "Manual override",
+        "d": "Zone staff can move a guest to another departure, or dispatch one guest to the next slot."
+      },
+      {
+        "t": "Bracelet tap to board",
+        "d": "A tap at the zone opens the guest with each activity and its time, and marks the guest boarded."
+      },
+      {
+        "t": "Guide and driver app",
+        "d": "On a phone the guide sees the departures with the names and taps finished when the group is back."
+      },
+      {
+        "t": "Waiting area display",
+        "d": "A screen per zone lists the next departures with first names and an initial, readable from a distance."
+      },
+      {
+        "t": "Fleet, shifts, closures",
+        "d": "Seats out of service lower each departure. A closure for weather or maintenance cancels its departures and the guests are placed again."
+      },
+      {
+        "t": "Next activity message",
+        "d": "When a guest is dispatched, a WhatsApp message gives the activity, the time and the zone to walk to."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open the zone",
+        "text": "The station shows the waiting list, the seats sold per activity and the departures of the day.",
+        "shot": "valle-park-management-zone-dispatch-station.jpg"
+      },
+      {
+        "title": "Tap the bracelet",
+        "text": "The guest taps in, staff see the activities with their times and the guest is boarded on the departure.",
+        "shot": "valle-park-management-zone-dispatch-guest-tapped.jpg"
+      },
+      {
+        "title": "Show the times",
+        "text": "The waiting area screen lists each departure with the guests called for it.",
+        "shot": "valle-park-management-zone-dispatch-display.jpg"
+      },
+      {
+        "title": "Run the departure",
+        "text": "The guide follows the group on a phone and taps finished when everyone is back.",
+        "shot": "valle-park-management-zone-dispatch-guide-phone.jpg"
+      },
+      {
+        "title": "Adjust the capacity",
+        "text": "A supervisor enters seats out of service per activity and the coming departures shrink.",
+        "shot": "valle-park-management-zone-dispatch-fleet.jpg"
+      },
+      {
+        "title": "Pause an activity",
+        "text": "A closure with a reason and a time window stops the activity and frees its guests for a later slot.",
+        "shot": "valle-park-management-zone-dispatch-closures.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-park-management-zone-dispatch-station.jpg",
+        "caption": "The station screen of the quad and buggy zone with the waiting list, seats per activity and departures (demonstration data).",
+        "url": "valle park / zone C1",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-zone-dispatch-guest-tapped.jpg",
+        "caption": "A guest tapped in at the zone, with each activity, its time and the bracelet numbers (demonstration data).",
+        "url": "valle park / zone C1",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-zone-dispatch-display.jpg",
+        "caption": "The waiting area display of a zone, listing the next departures and the guests called (demonstration data).",
+        "url": "valle park / display C1",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-zone-dispatch-guide-phone.jpg",
+        "caption": "The guide and driver app on a phone, with the group on the trail and the finished button (demonstration data).",
+        "url": "valle park / guide",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      },
+      {
+        "file": "valle-park-management-zone-dispatch-fleet.jpg",
+        "caption": "The fleet screen, where seats out of service are entered per activity for the day (demonstration data).",
+        "url": "valle park / fleet",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-zone-dispatch-closures.jpg",
+        "caption": "The closures tab, where an activity is paused for a time window with a reason.",
+        "url": "valle park / closures",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Zone operator",
+      "Guide",
+      "Driver",
+      "Head of department",
+      "Operations manager"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "Playwright"
+    ],
+    "integrations": [
+      "RFID bracelet readers",
+      "WhatsApp Business Cloud API",
+      "Zone display screens"
+    ],
+    "quality": [
+      "Eighteen unit tests cover the slot choice, which is a pure function with no database access.",
+      "Fleet and closure rules have their own tests, including the refusal to cut seats below guests already placed.",
+      "Guests who miss a departure return to the waiting list and are dispatched again.",
+      "The public display route shows first names with an initial only and is rate limited.",
+      "Open screens reload on a server-sent event instead of waiting for a timer."
+    ],
+    "suitedFor": [
+      "Adventure parks: filling timed departures across several activity zones",
+      "Quad, buggy and boat tours: assigning guests to guided departures",
+      "Zipline and climbing sites: managing waiting areas with a call screen",
+      "Race and ride tracks: scheduling heats and showing the next drivers",
+      "Shuttle and transfer desks: allocating seats per departure"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Park-Management-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Park-Management-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-park-management"
+  },
+  {
+    "slug": "valle-park-management-command-centre",
+    "title": "Live command centre: the whole park on one screen, in real time",
+    "short": "Command centre",
+    "oneLine": "Managers see who is in the park, who waits, which zone needs a hand and the money of the day.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, park operations",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Completed, in trial",
+    "summary": "The management view of the park system. Live figures for guests, waits, revenue and each zone sit above the guest flow, the items to deal with and a feed of every bracelet tap.",
+    "brief": [
+      "The command centre reads the same data the desks and zones write, so it needs no entry of its own. Figures refresh when something changes in the park.",
+      "A board of all zones lets a manager dispatch across the park, and a guest flow page explains the twelve steps of a visit to new staff."
+    ],
+    "built": [
+      {
+        "t": "Eight live figures",
+        "d": "Guests in the park, checked in, revenue with the amount still due, waivers signed, average wait, time to first activity, activities done and share paid before arrival."
+      },
+      {
+        "t": "Zone cards",
+        "d": "For each zone: guests waiting, on activity, slots booked, done, the average wait and the next departure."
+      },
+      {
+        "t": "Guest flow of the day",
+        "d": "Bars for booked, waiver signed, checked in, on activities and finished, with arrivals per hour underneath."
+      },
+      {
+        "t": "To deal with",
+        "d": "A list of arrivals with waivers missing, each with a remind button that sends the waiver link again."
+      },
+      {
+        "t": "Seats sold per activity",
+        "d": "Every activity with seats sold against the capacity of its departures and guests on it now."
+      },
+      {
+        "t": "Live feed",
+        "d": "Each bracelet tap, dispatch, payment and activity start appears in a feed with the time and the zone."
+      },
+      {
+        "t": "All zones board",
+        "d": "One station view for the whole park, with the waiting list of every zone and a dispatch button."
+      },
+      {
+        "t": "Presentation mode",
+        "d": "With demonstration data switched on, an autopilot moves sample guests through the day so the screens can be shown without real visitors."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Read the day",
+        "text": "The manager opens the command centre and reads guests, revenue, waits and the state of each zone.",
+        "shot": "valle-park-management-command-centre-live.jpg"
+      },
+      {
+        "title": "Check the flow",
+        "text": "The guest flow bars and arrivals per hour show where guests are and which parties still miss waivers.",
+        "shot": "valle-park-management-command-centre-flow-alerts.jpg"
+      },
+      {
+        "title": "Remind late signers",
+        "text": "One click on remind sends the waiver link again to a party arriving soon.",
+        "shot": "valle-park-management-command-centre-flow-alerts.jpg"
+      },
+      {
+        "title": "Help a busy zone",
+        "text": "The all zones board shows every waiting guest and lets the manager dispatch or move them.",
+        "shot": "valle-park-management-command-centre-all-zones.jpg"
+      },
+      {
+        "title": "Brief the team",
+        "text": "The guest flow page walks staff through each step of a visit and links to the screen that handles it.",
+        "shot": "valle-park-management-command-centre-guest-flow.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-park-management-command-centre-live.jpg",
+        "caption": "The command centre with the live figures of the day and a card per zone (demonstration data).",
+        "url": "valle park / command centre",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-command-centre-flow-alerts.jpg",
+        "caption": "The guest flow of the day, arrivals per hour and the list of parties to remind (demonstration data).",
+        "url": "valle park / command centre",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-command-centre-all-zones.jpg",
+        "caption": "The all zones board, with every waiting guest of the park and the dispatch button (demonstration data).",
+        "url": "valle park / all zones",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-command-centre-guest-flow.jpg",
+        "caption": "The guest flow page, which explains each step of a visit and what it replaces.",
+        "url": "valle park / guest flow",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Chief executive",
+      "Chief operating officer",
+      "General manager",
+      "Head of department"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "Playwright"
+    ],
+    "integrations": [
+      "Server-sent events",
+      "WhatsApp Business Cloud API",
+      "RFID bracelet scans"
+    ],
+    "quality": [
+      "Change events are coalesced to at most one every 400 milliseconds, so a burst of taps does not flood open screens.",
+      "The end to end test opens the command centre as the operations account and checks the live figures and the funnel.",
+      "Sample bookings are flagged as simulated, and the autopilot never moves a booking made from the screens.",
+      "The command centre is open to management roles only, checked on the server for every request."
+    ],
+    "suitedFor": [
+      "Adventure and theme parks: watching guests, waits and revenue live",
+      "Resorts: following arrivals and activity load across departments",
+      "Event organisers: monitoring entry, queues and sessions during the day",
+      "Multi-desk service centres: seeing which counter needs help",
+      "Tour operators: tracking groups through a day of excursions"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Park-Management-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Park-Management-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-park-management"
+  },
+  {
+    "slug": "valle-park-management-analytics-reports",
+    "title": "Analytics and reports: guest flow, waits, forecast and guest ratings",
+    "short": "Analytics and reports",
+    "oneLine": "Managers measure each step of the visit, compare periods, forecast the next two weeks and read guest ratings.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, park operations",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Completed, in trial",
+    "summary": "The insights screens of the park system. They turn bookings, bracelet scans and payments into a funnel, waiting times, revenue per day, a 14 day forecast and a ratings board.",
+    "brief": [
+      "Every figure comes from records the park already produces: bookings, waivers, scans and payments. Any figure can be opened to see the bookings behind it.",
+      "A daily management report is produced as a PDF, and guests rate their visit from the thank-you message."
+    ],
+    "built": [
+      {
+        "t": "Filters that combine",
+        "d": "Period presets or dates, channel, zone and activity apply to every figure on the page."
+      },
+      {
+        "t": "Guest flow funnel",
+        "d": "Booked, waiver signed, checked in, paid, first activity, all activities done and left the park, each as a share of guests booked."
+      },
+      {
+        "t": "Time between steps",
+        "d": "Median times from planned arrival to check-in, check-in to payment, check-in to first activity and between activities."
+      },
+      {
+        "t": "Drill to bookings",
+        "d": "A click on a figure opens the bookings behind it, for example the slowest ones, with an Excel export."
+      },
+      {
+        "t": "Period comparisons",
+        "d": "Each headline figure is compared with the previous period and with the same days last year when data exists."
+      },
+      {
+        "t": "Forecast for 14 days",
+        "d": "Guests already booked plus expected walk-ins, taken from the same weekday over the last eight weeks, against the seats of the day."
+      },
+      {
+        "t": "Reports page",
+        "d": "Revenue and guests per day, waits and waivers per day and a table per zone, with a CSV export."
+      },
+      {
+        "t": "Daily PDF",
+        "d": "A one day management report with guests, revenue and alerts can be downloaded or sent to managers by e-mail."
+      },
+      {
+        "t": "Guest ratings",
+        "d": "Average rating, distribution, latest comments and the count of marketing consents, with a CSV export."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Set the period",
+        "text": "The manager chooses 30 days and reads guests, revenue, waits and the change against the previous period.",
+        "shot": "valle-park-management-analytics-reports-analytics.jpg"
+      },
+      {
+        "title": "Follow the funnel",
+        "text": "The guest flow shows how many guests reach each step and how long each step takes.",
+        "shot": "valle-park-management-analytics-reports-flow.jpg"
+      },
+      {
+        "title": "Open the slow ones",
+        "text": "A click on a step lists the bookings behind the figure with their longest wait.",
+        "shot": "valle-park-management-analytics-reports-drill.jpg"
+      },
+      {
+        "title": "Plan the next weeks",
+        "text": "The forecast adds expected walk-ins to guests booked for each of the next 14 days.",
+        "shot": "valle-park-management-analytics-reports-forecast.jpg"
+      },
+      {
+        "title": "Share the report",
+        "text": "The reports page charts revenue and guests per day and exports the period to CSV.",
+        "shot": "valle-park-management-analytics-reports-reports.jpg"
+      },
+      {
+        "title": "Read the ratings",
+        "text": "Ratings and comments left after the visit are summarised with their distribution.",
+        "shot": "valle-park-management-analytics-reports-ratings.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-park-management-analytics-reports-analytics.jpg",
+        "caption": "The analytics page with its filters and the headline figures for 30 days (demonstration data).",
+        "url": "valle park / analytics",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-analytics-reports-flow.jpg",
+        "caption": "The guest flow funnel and the median time between each step of the visit (demonstration data).",
+        "url": "valle park / analytics",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-analytics-reports-drill.jpg",
+        "caption": "The bookings behind a figure, opened from the analytics page, with an Excel export (demonstration data).",
+        "url": "valle park / analytics",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-analytics-reports-forecast.jpg",
+        "caption": "Guests per day and the forecast of the next 14 days (demonstration data).",
+        "url": "valle park / analytics",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-analytics-reports-reports.jpg",
+        "caption": "The reports page with revenue and guests per day and the table per zone (demonstration data).",
+        "url": "valle park / reports",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-analytics-reports-ratings.jpg",
+        "caption": "The guest ratings board with the average, the distribution and the latest comments (demonstration data).",
+        "url": "valle park / guest ratings",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Chief executive",
+      "Chief operating officer",
+      "General manager",
+      "Head of department"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "Playwright",
+      "PDFKit"
+    ],
+    "integrations": [
+      "PDF report by e-mail",
+      "CSV and Excel export",
+      "TripAdvisor review link"
+    ],
+    "quality": [
+      "The forecast is labelled as an estimate on the screen and explains how expected walk-ins are calculated.",
+      "The end to end test opens the analytics page, a drill-down and the reports page as a manager.",
+      "Waiting time is measured from the moment a guest becomes ready to the start of the departure.",
+      "Charts are drawn in the application itself, without a charting library."
+    ],
+    "suitedFor": [
+      "Adventure parks: measuring waits and conversion from booking to exit",
+      "Attractions and museums: forecasting visitors for staffing",
+      "Hotels and resorts: reporting activity revenue by channel",
+      "Service desks: finding the slowest step in a customer journey",
+      "Event companies: collecting ratings after each visit"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Park-Management-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Park-Management-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-park-management"
+  },
+  {
+    "slug": "valle-park-management-cashless-wallet",
+    "title": "Cashless bracelet wallet: outlets charge purchases to the guest bracelet",
+    "short": "Cashless wallet",
+    "oneLine": "Restaurants and shops charge a purchase to the bracelet and the guest settles once at the cashier.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, park operations",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Completed, in trial",
+    "summary": "The bracelet doubles as a wallet inside the park. An outlet taps it, enters the amount, and the charge joins the booking balance, which the guest pays before leaving.",
+    "brief": [
+      "Outlets with a till system send charges through an API with their own key. Outlets without one use a staff screen: tap the bracelet, type the amount and what was bought.",
+      "A limit caps the unpaid balance of a booking. Past it, the outlet is told to ask the guest to settle at the cashier first."
+    ],
+    "built": [
+      {
+        "t": "Charge screen",
+        "d": "Tap or type the bracelet number to see the guest, the balance due and what can still be spent, then enter amount, outlet and item."
+      },
+      {
+        "t": "Balance on the booking",
+        "d": "A charge is added to the booking as an extra line, so the balance rises and the cashier sees it in the queue."
+      },
+      {
+        "t": "Void within 15 minutes",
+        "d": "An outlet can void its own charge for 15 minutes while it is unsettled. Managers can void at any time."
+      },
+      {
+        "t": "Wallet limit",
+        "d": "Managers set the highest unpaid balance a booking may reach. A charge that would pass it is refused."
+      },
+      {
+        "t": "Keys per outlet",
+        "d": "Each till or outlet gets its own key, shown once at creation. The park stores only its SHA-256 fingerprint and can deactivate it."
+      },
+      {
+        "t": "API for tills",
+        "d": "Three calls: read the balance of a bracelet, charge a purchase, void a charge. The screen shows ready examples for the till supplier."
+      },
+      {
+        "t": "No double charge",
+        "d": "A charge carries the receipt number of the till. Sending the same number twice returns the first charge and charges nothing."
+      },
+      {
+        "t": "Charges overview",
+        "d": "Outlet charges of the last seven days are listed per outlet with guest, item, staff member and amount."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Create an outlet key",
+        "text": "A manager names the till, chooses the outlet type and copies the key into the till system.",
+        "shot": "valle-park-management-cashless-wallet-pos-keys.jpg"
+      },
+      {
+        "title": "Tap the bracelet",
+        "text": "Outlet staff tap the bracelet and see the first name, the balance due and the amount still available.",
+        "shot": "valle-park-management-cashless-wallet-charge.jpg"
+      },
+      {
+        "title": "Charge the purchase",
+        "text": "Amount, outlet and item are entered and the charge is confirmed with the new balance.",
+        "shot": "valle-park-management-cashless-wallet-charged.jpg"
+      },
+      {
+        "title": "Void if needed",
+        "text": "The charge stays in the list of the day with a void button for mistakes.",
+        "shot": "valle-park-management-cashless-wallet-charged.jpg"
+      },
+      {
+        "title": "Settle at the cashier",
+        "text": "The party appears in the cashier queue with the balance and pays before returning the bracelets.",
+        "shot": "valle-park-management-cashless-wallet-settle.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-park-management-cashless-wallet-pos-keys.jpg",
+        "caption": "The cashless administration page with the outlet keys and the wallet limit (demonstration data).",
+        "url": "valle park / cashless",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-cashless-wallet-charge.jpg",
+        "caption": "The charge screen after a bracelet tap, with the balance, the limit and the purchase being entered (demonstration data).",
+        "url": "valle park / charge",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-cashless-wallet-charged.jpg",
+        "caption": "The charge is recorded, the balance is updated and the charge can be voided from the list (demonstration data).",
+        "url": "valle park / charge",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-cashless-wallet-settle.jpg",
+        "caption": "The cashier sees the party in the queue with the outlet charge as the balance to pay (demonstration data).",
+        "url": "valle park / cashier",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Outlet staff",
+      "Cashier",
+      "General manager",
+      "Finance",
+      "Till supplier"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "Playwright"
+    ],
+    "integrations": [
+      "F&B point of sale through a keyed API",
+      "RFID bracelet readers",
+      "Cashier and day closing"
+    ],
+    "quality": [
+      "Each charge and void runs in one transaction with the booking row locked.",
+      "Eight unit tests cover the wallet rules: the limit, the void window and the key handling.",
+      "The outlet API is limited to 120 calls a minute per key.",
+      "An outlet sees only the first name of the guest and the balance, never the booking details.",
+      "A reference reused by another outlet is refused in the same way as any reuse, so it reveals nothing."
+    ],
+    "suitedFor": [
+      "Adventure and water parks: letting guests buy food without carrying cash",
+      "Resorts and beach clubs: charging purchases to a wristband",
+      "Festivals and events: cashless spending settled at one desk",
+      "Golf and sports clubs: member tabs charged at several outlets",
+      "Cruise and day boats: on-board purchases paid on disembarking"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Park-Management-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Park-Management-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-park-management"
+  },
+  {
+    "slug": "valle-park-management-bookings",
+    "title": "Bookings and tour operators: every channel, one register and statement",
+    "short": "Bookings and operators",
+    "oneLine": "Reservations staff manage bookings from every channel, follow each file step by step and produce tour operator statements.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, park operations",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Completed, in trial",
+    "summary": "The back office of the park system. Online, walk-in, phone, WhatsApp and tour operator bookings share one register, one booking file with a full timeline, and one message history.",
+    "brief": [
+      "Staff search by name, reference, phone or operator and open a booking to see its guests, payments, messages and every bracelet scan.",
+      "Tour operator groups are booked on the operator account. A statement per operator and period is exported for the tour operator system."
+    ],
+    "built": [
+      {
+        "t": "One register",
+        "d": "Bookings by period with status, channel, guests, waivers, activities, total and amount to pay, filtered and exported to CSV."
+      },
+      {
+        "t": "Four staff channels",
+        "d": "New bookings are entered as walk-in, phone, WhatsApp or tour operator. A tour operator booking is charged to the operator account."
+      },
+      {
+        "t": "Booking file",
+        "d": "One page per booking with the guests and bracelets, the lines, the payments and the messages sent."
+      },
+      {
+        "t": "Timeline of the visit",
+        "d": "QR scans, bracelets issued, check-in, payment, dispatches, boardings and exits, each with the desk and the staff member."
+      },
+      {
+        "t": "Cancel with refund",
+        "d": "Cancelling a paid booking creates a pending refund for the cashier instead of moving money silently."
+      },
+      {
+        "t": "Message history",
+        "d": "Every confirmation, reminder, activity call and thank-you is stored, with a button to open it in WhatsApp."
+      },
+      {
+        "t": "Automatic sending",
+        "d": "With the WhatsApp Business API or SMTP connected, messages are queued and sent with retries. Without them staff send by hand."
+      },
+      {
+        "t": "Operator statement",
+        "d": "Bookings, guests, total and credit per tour operator for a period, with a CSV export."
+      },
+      {
+        "t": "Data requests",
+        "d": "From the booking file staff can export what is held about the guests or anonymise the booking on request."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Find a booking",
+        "text": "The register lists the bookings of the period and filters by status, channel or a search term.",
+        "shot": "valle-park-management-bookings-register.jpg"
+      },
+      {
+        "title": "Open the file",
+        "text": "The booking file shows the party, the bracelets, the payments and the messages already sent.",
+        "shot": "valle-park-management-bookings-file.jpg"
+      },
+      {
+        "title": "Read the timeline",
+        "text": "Each scan and step of the visit is listed with the time, the desk and the staff member.",
+        "shot": "valle-park-management-bookings-timeline.jpg"
+      },
+      {
+        "title": "Check the messages",
+        "text": "The message screen shows what each guest received, such as the call to the next activity.",
+        "shot": "valle-park-management-bookings-messages.jpg"
+      },
+      {
+        "title": "Issue the statement",
+        "text": "For a chosen period the statement totals bookings, guests and credit per tour operator.",
+        "shot": "valle-park-management-bookings-operator-statement.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-park-management-bookings-register.jpg",
+        "caption": "The bookings register with period, status and channel filters and the CSV export (demonstration data).",
+        "url": "valle park / bookings",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-bookings-file.jpg",
+        "caption": "A booking file with the guests, their bracelets, the payment and the messages sent (demonstration data).",
+        "url": "valle park / booking file",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-bookings-timeline.jpg",
+        "caption": "The lines of the booking and the timeline of every scan and step of the visit (demonstration data).",
+        "url": "valle park / booking file",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-bookings-messages.jpg",
+        "caption": "The message history, here filtered on the calls that send guests to their next activity (demonstration data).",
+        "url": "valle park / messages",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-bookings-operator-statement.jpg",
+        "caption": "The tour operator statement for the month, with a total per operator and a CSV export (demonstration data).",
+        "url": "valle park / partners",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Reservations agent",
+      "Front office hostess",
+      "Cashier",
+      "General manager",
+      "Finance"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "Playwright"
+    ],
+    "integrations": [
+      "WhatsApp Business Cloud API",
+      "SMTP e-mail",
+      "CSV export for the tour operator system"
+    ],
+    "quality": [
+      "Failed messages are retried a few minutes later up to a fixed number of attempts, then marked failed.",
+      "Messaging has its own unit tests, including the phone number format for Mauritian and international numbers.",
+      "Anonymising a booking keeps the visit, the payments and the fact that waivers were signed.",
+      "Staff changes to a booking are written to the activity log with the account that made them."
+    ],
+    "suitedFor": [
+      "Parks and attractions: handling direct and tour operator bookings together",
+      "Excursion companies: keeping a file per booking with its messages",
+      "Hotels with activity desks: statements for partner agencies",
+      "Transfer and tour providers: billing operators on credit by period",
+      "Event venues: following each group from booking to exit"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Park-Management-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Park-Management-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-park-management"
+  },
+  {
+    "slug": "valle-park-management-security",
+    "title": "Access and go-live controls: roles, two-step login, audit and readiness",
+    "short": "Access and readiness",
+    "oneLine": "Administrators control who opens what, protect guest data and check that the park system is ready for real guests.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, park operations",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Completed, in trial",
+    "summary": "The administration layer of the park system covers staff accounts by role, two-step login, an activity log and a data retention policy. A readiness page lists what is still to connect.",
+    "brief": [
+      "Each desk account opens only its own screen. Directors and the general manager see everything, while management screens stay closed to desk accounts.",
+      "Before opening to real guests, a readiness page checks messages, payments, security, operations and servers and says what is missing without showing any secret value."
+    ],
+    "built": [
+      {
+        "t": "Accounts by role",
+        "d": "Director, operations, general manager, head of department, hostess, cashier, zone operator and guide accounts, each tied to a department or a zone."
+      },
+      {
+        "t": "Two-step login",
+        "d": "Staff add a code from an authenticator app. The park can require it for managers, who are then sent to set it up after signing in."
+      },
+      {
+        "t": "Shared tablet sign-out",
+        "d": "Hostess, cashier and zone accounts are signed out after 15 minutes without a tap, after a one minute warning."
+      },
+      {
+        "t": "Activity log",
+        "d": "Every sign-in, check-in, payment and change is listed with the time, the account and the details."
+      },
+      {
+        "t": "Retention policy",
+        "d": "A manager sets for how many days guest data is kept. Older bookings lose names, contact details and signatures automatically."
+      },
+      {
+        "t": "Requests from guests",
+        "d": "A booking can be exported for a data access request or anonymised on request."
+      },
+      {
+        "t": "Readiness page",
+        "d": "Sixteen checks grouped by guests, money, security, operations and servers, each marked ready, to check or missing with what to do."
+      },
+      {
+        "t": "Health and alerts",
+        "d": "Health and readiness endpoints, server errors posted to a team channel at most once per ten minutes, and a nightly encrypted database backup."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Create the accounts",
+        "text": "An administrator adds each staff member with a role and a department or zone.",
+        "shot": null
+      },
+      {
+        "title": "Turn on two-step login",
+        "text": "The manager sets up an authenticator app and can require it for every manager.",
+        "shot": "valle-park-management-security-policy.jpg"
+      },
+      {
+        "title": "Set the retention",
+        "text": "The number of days guest data is kept is saved in the same policy card.",
+        "shot": "valle-park-management-security-policy.jpg"
+      },
+      {
+        "title": "Review the log",
+        "text": "Sign-ins and changes are read in the activity log with the account behind each one.",
+        "shot": "valle-park-management-security-activity-log.jpg"
+      },
+      {
+        "title": "Check readiness",
+        "text": "The readiness page shows which integrations are set and what is left before real guests.",
+        "shot": null
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-park-management-security-policy.jpg",
+        "caption": "The account page with two-step login, the security policy and the data retention period.",
+        "url": "valle park / account",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-management-security-activity-log.jpg",
+        "caption": "The activity log with sign-ins, a check-in and a payment and the account behind each (demonstration data).",
+        "url": "valle park / activity log",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Administrator",
+      "Chief executive",
+      "Chief operating officer",
+      "General manager"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "Playwright"
+    ],
+    "integrations": [
+      "Authenticator apps (TOTP)",
+      "Slack or Teams alert webhook",
+      "GitHub Actions backup and uptime checks"
+    ],
+    "quality": [
+      "Two-step secrets are stored encrypted with AES-256-GCM and a used code is refused a second time.",
+      "The session is an HTTP-only, same-site cookie, and sign-in is rate limited per address and per account.",
+      "The nightly backup is encrypted before upload and the job fails if the encryption key is missing.",
+      "Security has its own unit tests and a browser test for the sign-in and two-step set-up.",
+      "The readiness page reports only whether a setting exists, never its value."
+    ],
+    "suitedFor": [
+      "Parks and venues: giving each desk only the screens it needs",
+      "Businesses on shared tablets: automatic sign-out and an audit trail",
+      "Companies holding customer data: retention and deletion on request",
+      "Teams preparing a launch: one page that lists what is not connected",
+      "Multi-department operations: accounts tied to a department or a zone"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Park-Management-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Park-Management-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-park-management"
   },
   {
     "slug": "valle-wave",
@@ -2928,7 +4520,1461 @@
         "name": "Valle-FnB-Connect-Backend-API",
         "public": false
       }
+    ],
+    "modules": [
+      "valle-fnb-connect-pos",
+      "valle-fnb-connect-closing",
+      "valle-fnb-connect-store",
+      "valle-fnb-connect-requisitions",
+      "valle-fnb-connect-menu",
+      "valle-fnb-connect-reports",
+      "valle-fnb-connect-import",
+      "valle-fnb-connect-admin"
     ]
+  },
+  {
+    "slug": "valle-fnb-connect-pos",
+    "title": "Point of sale: shifts, baskets, split payments and receipts per outlet",
+    "short": "Point of sale",
+    "oneLine": "A browser till where a cashier opens a shift, rings up items from the outlet menu, takes payment and prints the receipt.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, food and beverage",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In use",
+    "summary": "The till screen of F&B Connect, used at the counter of each outlet. The server prices every line from the menu, takes stock out through the recipes and keeps the cash of each shift apart.",
+    "brief": [
+      "A counter has to sell quickly and still leave figures that finance can trust. This till keeps the cashier's part short: tap the items, choose how the bill is paid, hand over the change shown on screen.",
+      "Everything that matters for control happens on the server. The price comes from the menu and not from the browser, a discount above the limit needs a manager, and a sale on a closed day is refused."
+    ],
+    "built": [
+      {
+        "t": "Shift with opening float",
+        "d": "A cashier counts the drawer and opens a shift before the first sale. The shift bar then shows receipts, sales and the cash that should be in the drawer."
+      },
+      {
+        "t": "Menu grid and search",
+        "d": "Items are grouped by the outlet's menu categories, with a favourites tab and a search box. Tapping an item adds it to the current sale."
+      },
+      {
+        "t": "Prices set by the server",
+        "d": "The API reads each price from the outlet menu, applies the price level and discount, and works out the VAT included in the total. Totals sent by the browser are ignored."
+      },
+      {
+        "t": "Split payments and change",
+        "d": "A bill can be shared across cash, card, mobile wallet, staff account, package credit and voucher. Cash above the amount due becomes change; other methods cannot exceed the bill."
+      },
+      {
+        "t": "Discount limit",
+        "d": "Cashiers choose a discount up to the limit in the settings, 20 % by default. Larger discounts are offered to managers only and checked again by the API."
+      },
+      {
+        "t": "Numbered receipts",
+        "d": "Each receipt gets a number made of the outlet code, the day and a counter, such as CHA-261221-0004, and can be printed from the till."
+      },
+      {
+        "t": "Voids with a reason",
+        "d": "A cashier may void their own receipt within 15 minutes. After that, or once the shift is closed, only a manager can. A void puts the recipe quantities back in stock."
+      },
+      {
+        "t": "Stock through recipes",
+        "d": "Every sale takes the recipe quantities of what was sold out of the outlet's stock, in the same database transaction as the receipt."
+      },
+      {
+        "t": "Cash count at close",
+        "d": "Closing the shift compares the cash counted with the float plus cash sales and records the difference with a note."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open the shift",
+        "text": "The cashier enters the opening float for the outlet and the day before the till will sell.",
+        "shot": "valle-fnb-connect-pos-open-shift.jpg"
+      },
+      {
+        "title": "Build the sale",
+        "text": "Items are tapped from the favourites or a category, with the table number and the running total on the right.",
+        "shot": "valle-fnb-connect-pos-basket.jpg"
+      },
+      {
+        "title": "Use a narrow screen",
+        "text": "On a phone the same till stacks the shift bar above the menu grid.",
+        "shot": "valle-fnb-connect-pos-phone-menu.jpg"
+      },
+      {
+        "title": "Take the payment",
+        "text": "The cashier picks the method, types the cash given and sees the change before completing the sale.",
+        "shot": "valle-fnb-connect-pos-payment.jpg"
+      },
+      {
+        "title": "Hand over the receipt",
+        "text": "The receipt shows the items, the VAT included, the payment and the change, ready to print.",
+        "shot": "valle-fnb-connect-pos-receipt.jpg"
+      },
+      {
+        "title": "Review or void",
+        "text": "The receipts of the shift can be opened again or voided with a reason.",
+        "shot": "valle-fnb-connect-pos-shift-receipts.jpg"
+      },
+      {
+        "title": "Count the drawer",
+        "text": "At the end of the shift the cashier types the cash counted and the screen shows whether it is short or over.",
+        "shot": "valle-fnb-connect-pos-close-shift.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-fnb-connect-pos-open-shift.jpg",
+        "caption": "Opening a shift with the float counted in the drawer",
+        "url": "valle fnb connect / pos",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-pos-basket.jpg",
+        "caption": "Current sale with quantities, table number and VAT included",
+        "url": "valle fnb connect / pos",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-pos-phone-menu.jpg",
+        "caption": "The till on a phone, with the shift bar above the favourites",
+        "url": "valle fnb connect / pos",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      },
+      {
+        "file": "valle-fnb-connect-pos-payment.jpg",
+        "caption": "Payment dialog with six methods, keypad and change",
+        "url": "valle fnb connect / pos / payment",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-pos-receipt.jpg",
+        "caption": "Numbered receipt with the change to give back",
+        "url": "valle fnb connect / pos / receipt",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-pos-shift-receipts.jpg",
+        "caption": "Receipts of the shift, each with view and void",
+        "url": "valle fnb connect / pos / receipts",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-pos-close-shift.jpg",
+        "caption": "Closing the shift: expected cash against cash counted",
+        "url": "valle fnb connect / pos / close shift",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Cashier",
+      "Outlet manager",
+      "Head of department",
+      "F&B manager"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod"
+    ],
+    "integrations": [
+      "Outlet menu and price levels",
+      "Recipe stock consumption",
+      "Day closing lock",
+      "Sales journal",
+      "Activity log"
+    ],
+    "quality": [
+      "Unit tests cover VAT extraction, basket totals, price levels and the rules for change and overpayment.",
+      "A sale, its lines, its payments and its stock movements are written in one database transaction.",
+      "Sales, voids and the day closing of an outlet take the same database lock, so none can slip in while another is being saved.",
+      "Request bodies are validated against a schema before any query runs.",
+      "A cashier account is tied to one outlet and can open only its own receipts."
+    ],
+    "suitedFor": [
+      "Restaurants and cafes: counter and table sales with split payments and a cash count",
+      "Leisure parks: several food outlets on one till system and one database",
+      "Hotel outlets: bills charged to a package, a voucher or a staff account",
+      "Canteens: staff price levels and sales on a staff account",
+      "Kiosks and juice bars: a favourites screen with card and mobile wallet payments"
+    ],
+    "sectors": [
+      "Restaurants and food",
+      "Shops, stock and sales"
+    ],
+    "repos": [
+      {
+        "name": "Valle-FnB-Connect-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-FnB-Connect-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-fnb-connect"
+  },
+  {
+    "slug": "valle-fnb-connect-closing",
+    "title": "Day closing: X and Z reports, cash count and finance verification",
+    "short": "Day closing",
+    "oneLine": "Each outlet closes its day with a Z report and a cash count, and finance verifies it afterwards.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, food and beverage",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In use",
+    "summary": "A board lists every outlet day as open, to close, closed or verified. Closing freezes the day's figures and locks it against further sales and voids until someone with the right role reopens it.",
+    "brief": [
+      "End-of-day figures are only useful if they stop moving. Here the manager reads the live X report, banks the cash and locks the day. From then on the figures are a stored Z report and not a query that could change.",
+      "Finance then verifies each closed day. The person who closed a day cannot verify it, so two people see every closing."
+    ],
+    "built": [
+      {
+        "t": "Closing board",
+        "d": "One row per outlet and day with receipts, net sales, cash expected, cash counted, variance, who closed it and who verified it. Tiles count the days still to close."
+      },
+      {
+        "t": "Live X report",
+        "d": "For an open day the page shows net sales, VAT, receipts, average ticket, discounts and voids, payment methods, categories and each cashier's shift."
+      },
+      {
+        "t": "Shifts closed first",
+        "d": "A day cannot be closed while a shift is open, including one left open from an earlier day. A manager can close a forgotten shift here with the counted cash."
+      },
+      {
+        "t": "Cash count and variance",
+        "d": "The manager enters the cash banked. The dialog shows the difference against cash sales before confirming, and a note can be added."
+      },
+      {
+        "t": "Frozen Z report",
+        "d": "On closing, the totals, the payment split and the category split are stored with the closing. No sale or void is accepted for that day afterwards."
+      },
+      {
+        "t": "Two-person verification",
+        "d": "Finance marks a closed day as verified. The API refuses a verification by the person who closed it."
+      },
+      {
+        "t": "Reopen with a reason",
+        "d": "The F&B manager or finance can reopen a day by giving a reason, which is written to the activity log."
+      },
+      {
+        "t": "Excel and PDF",
+        "d": "The X or Z report of a day, and the closings of a period, download as Excel or PDF with the same figures."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Check the board",
+        "text": "The page lists the outlet days of the period and highlights the ones still to close.",
+        "shot": "valle-fnb-connect-closing-board.jpg"
+      },
+      {
+        "title": "Read the X report",
+        "text": "The outlet manager opens yesterday and checks sales, payment methods, categories and the cashiers' shifts.",
+        "shot": "valle-fnb-connect-closing-x-report.jpg"
+      },
+      {
+        "title": "Count the cash",
+        "text": "The cash banked is entered and compared with the cash sales before the day is locked.",
+        "shot": "valle-fnb-connect-closing-cash-count.jpg"
+      },
+      {
+        "title": "Lock the day",
+        "text": "The report becomes a Z report, marked as closed and waiting for finance.",
+        "shot": "valle-fnb-connect-closing-z-report.jpg"
+      },
+      {
+        "title": "Verify as finance",
+        "text": "A finance user reviews the same figures and verifies the closing, or reopens it with a reason.",
+        "shot": "valle-fnb-connect-closing-verified.jpg"
+      },
+      {
+        "title": "Follow the status",
+        "text": "The board now shows the day as verified, with the names of both people.",
+        "shot": "valle-fnb-connect-closing-board-verified.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-fnb-connect-closing-board.jpg",
+        "caption": "Closing board with the outlet days still to close",
+        "url": "valle fnb connect / closing",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-closing-x-report.jpg",
+        "caption": "Live X report of an open day with payment methods and shifts",
+        "url": "valle fnb connect / closing / day",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-closing-cash-count.jpg",
+        "caption": "Closing the day: cash banked against cash sales",
+        "url": "valle fnb connect / closing / close",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-closing-z-report.jpg",
+        "caption": "Z report of the closed day, waiting for finance",
+        "url": "valle fnb connect / closing / day",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-closing-verified.jpg",
+        "caption": "The same closing verified by a finance user",
+        "url": "valle fnb connect / closing / day",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-closing-board-verified.jpg",
+        "caption": "Board showing who closed and who verified the day",
+        "url": "valle fnb connect / closing",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Cashier",
+      "Outlet manager",
+      "F&B manager",
+      "Finance"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "ExcelJS",
+      "PDFKit"
+    ],
+    "integrations": [
+      "Point of sale shifts",
+      "Sales journal",
+      "Dashboard alerts",
+      "Excel and PDF reports",
+      "Activity log"
+    ],
+    "quality": [
+      "Closing a day takes the same database lock as sales and voids, so the frozen figures cannot miss a receipt.",
+      "The rule that another person verifies a closing is enforced in the update query itself.",
+      "Close, verify and reopen are each written to the activity log with the user.",
+      "A cash difference above the threshold in the settings is raised on the dashboard."
+    ],
+    "suitedFor": [
+      "Restaurants: a nightly Z report with cash banked and variance",
+      "Multi-outlet operators: one board showing which sites have not closed",
+      "Finance teams: verifying takings without keying till reports again",
+      "Concession sites: locked daily figures that cannot be edited afterwards"
+    ],
+    "sectors": [
+      "Restaurants and food",
+      "Shops, stock and sales"
+    ],
+    "repos": [
+      {
+        "name": "Valle-FnB-Connect-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-FnB-Connect-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-fnb-connect"
+  },
+  {
+    "slug": "valle-fnb-connect-store",
+    "title": "Main store and stock: goods received, stock on hand, wastage and counts",
+    "short": "Store and stock",
+    "oneLine": "A central store ledger where every delivery, issue, sale, write-off and count is a recorded stock movement.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, food and beverage",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In use",
+    "summary": "Goods enter the main store from suppliers, leave for the outlets and are used up through recipes. The page shows what each place holds, what it is worth and what has fallen under its reorder level.",
+    "brief": [
+      "The store keeper works from one list: item, quantity on hand, reorder level, par level, weekly use, unit cost and supplier. Items under their reorder level are flagged and can be filtered.",
+      "Nothing changes a quantity directly. A delivery, an issue, a sale, a write-off or a count each adds a movement row, so any item can be traced back line by line."
+    ],
+    "built": [
+      {
+        "t": "Stock on hand",
+        "d": "Quantity, value, reorder level, par level and average weekly use for each item, at the main store or at any outlet, with search and category filters."
+      },
+      {
+        "t": "Reorder flags",
+        "d": "Items at or under their reorder level are marked low and counted in a tile. One tick narrows the list to those items."
+      },
+      {
+        "t": "Goods received notes",
+        "d": "A delivery is recorded against a supplier with the invoice reference and the lines delivered. Each note gets a GRN number."
+      },
+      {
+        "t": "Weighted average cost",
+        "d": "Receiving goods recalculates the item's unit cost as a weighted average of what the store holds and what arrived."
+      },
+      {
+        "t": "Item history",
+        "d": "Clicking an item lists every movement with its day, place, kind, reference number, quantity and the person who made it."
+      },
+      {
+        "t": "Wastage records",
+        "d": "Stock thrown away is recorded per place with a quantity and a reason, and totalled by value for the period."
+      },
+      {
+        "t": "Stock counts",
+        "d": "A count is typed by category against the system quantity. Each difference becomes an adjustment with its value."
+      },
+      {
+        "t": "Supplier records",
+        "d": "Each supplier has what it supplies, a contact, payment terms, the number of items and the value bought over 90 days."
+      },
+      {
+        "t": "Valuation exports",
+        "d": "Stock valuation, goods received and wastage download as Excel or PDF."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Record a delivery",
+        "text": "The store manager lists goods received notes for the period and adds a new one for a supplier delivery.",
+        "shot": "valle-fnb-connect-store-goods-received.jpg"
+      },
+      {
+        "title": "Watch reorder levels",
+        "text": "Stock on hand is filtered to the items under their reorder level, with weekly use and supplier.",
+        "shot": "valle-fnb-connect-store-reorder-list.jpg"
+      },
+      {
+        "title": "Trace an item",
+        "text": "Opening an item shows each receipt and issue with its reference number.",
+        "shot": "valle-fnb-connect-store-item-history.jpg"
+      },
+      {
+        "title": "Record wastage",
+        "text": "Spoiled or expired stock is written off with a reason and a value.",
+        "shot": "valle-fnb-connect-store-wastage.jpg"
+      },
+      {
+        "title": "Count the shelves",
+        "text": "A stock count is entered by category, and only the items counted are adjusted.",
+        "shot": "valle-fnb-connect-store-stock-count.jpg"
+      },
+      {
+        "title": "Review suppliers",
+        "text": "The supplier list shows terms, items supplied and the value bought in the last 90 days.",
+        "shot": "valle-fnb-connect-store-suppliers.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-fnb-connect-store-goods-received.jpg",
+        "caption": "Goods received notes by supplier, invoice and value",
+        "url": "valle fnb connect / store / goods received",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-store-reorder-list.jpg",
+        "caption": "Main store stock filtered to items under their reorder level",
+        "url": "valle fnb connect / store",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-store-item-history.jpg",
+        "caption": "Movement history of one item with requisition and GRN numbers",
+        "url": "valle fnb connect / store / item",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-store-wastage.jpg",
+        "caption": "Wastage records with reason and value thrown away",
+        "url": "valle fnb connect / store / wastage",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-store-stock-count.jpg",
+        "caption": "Stock count sheet by category against the system quantity",
+        "url": "valle fnb connect / store / counts",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-store-suppliers.jpg",
+        "caption": "Suppliers with terms, item count and 90-day purchases",
+        "url": "valle fnb connect / store / suppliers",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Store manager",
+      "F&B manager",
+      "Outlet manager",
+      "Head of department",
+      "Finance"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "ExcelJS",
+      "PDFKit"
+    ],
+    "integrations": [
+      "Requisitions",
+      "Recipes and point of sale",
+      "Food cost report",
+      "Dashboard alerts",
+      "Excel and PDF reports"
+    ],
+    "quality": [
+      "Every quantity change is a movement row with its kind, reference, user and day.",
+      "Receiving goods and saving a count each run in one database transaction.",
+      "An outlet account sees the main store and its own outlet only.",
+      "When the same item is typed twice in a count, the last figure is used."
+    ],
+    "suitedFor": [
+      "Restaurants with a central store: deliveries in, issues out and stock value at any time",
+      "Hotels: one store supplying several kitchens and bars",
+      "Catering companies: wastage and counts with a value on each difference",
+      "Small retail chains: reorder levels and purchase totals per supplier"
+    ],
+    "sectors": [
+      "Restaurants and food",
+      "Shops, stock and sales"
+    ],
+    "repos": [
+      {
+        "name": "Valle-FnB-Connect-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-FnB-Connect-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-fnb-connect"
+  },
+  {
+    "slug": "valle-fnb-connect-requisitions",
+    "title": "Requisitions: outlets ask, the manager approves, the store issues stock",
+    "short": "Store requisitions",
+    "oneLine": "An outlet requests stock from the main store and the request moves through approval, issue and receipt, with stock updated at each step.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, food and beverage",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In use",
+    "summary": "A requisition goes from draft to waiting approval, approved, issued and received. Each step belongs to a different role, and stock only moves when goods are issued and when they are received.",
+    "brief": [
+      "The head of an outlet builds the list on screen, or lets the system suggest it from what the outlet used over the last two weeks and what it still holds.",
+      "The F&B manager can reduce quantities before approving, the store can only issue what it holds, and the outlet confirms what arrived. Differences stay on the requisition for the report."
+    ],
+    "built": [
+      {
+        "t": "Suggested quantities",
+        "d": "One button fills the list from the outlet's consumption and wastage over 14 days, for four days of cover plus 15 %, less the stock it already holds."
+      },
+      {
+        "t": "Requisition form",
+        "d": "Outlet, date needed, priority, a note for the store and items found by name or SKU. Each line shows what the main store holds and its value."
+      },
+      {
+        "t": "Status tracker",
+        "d": "The requisition page shows who asked, approved, issued and received, with the time of each step."
+      },
+      {
+        "t": "Approval with changes",
+        "d": "The F&B manager sees store stock and outlet stock beside each line and can lower a quantity, approve, or reject with a reason."
+      },
+      {
+        "t": "Issue from the store",
+        "d": "The store manager confirms the quantities leaving. The API never issues more than was approved or more than the store holds."
+      },
+      {
+        "t": "Receipt at the outlet",
+        "d": "The outlet confirms what arrived, up to the quantity issued, and that quantity enters its stock."
+      },
+      {
+        "t": "Work queues",
+        "d": "Tabs split requisitions into waiting approval, to issue, to receive and received, with a count on each."
+      },
+      {
+        "t": "PDF and report",
+        "d": "Each requisition prints as a PDF. A report gives the fill rate and the average hours to approve and to issue per outlet."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Build the list",
+        "text": "The head chef asks for suggested quantities and adjusts any line before sending.",
+        "shot": "valle-fnb-connect-requisitions-suggested.jpg"
+      },
+      {
+        "title": "Send for approval",
+        "text": "The requisition gets a number and shows the four steps it will go through.",
+        "shot": "valle-fnb-connect-requisitions-submitted.jpg"
+      },
+      {
+        "title": "Approve or reduce",
+        "text": "The F&B manager compares store stock, outlet stock and the quantity asked, then approves.",
+        "shot": "valle-fnb-connect-requisitions-approve.jpg"
+      },
+      {
+        "title": "Issue the goods",
+        "text": "The store manager confirms what leaves the main store, and its stock drops by that amount.",
+        "shot": "valle-fnb-connect-requisitions-issue.jpg"
+      },
+      {
+        "title": "Confirm receipt",
+        "text": "The outlet manager confirms the delivery and the items enter the outlet's stock.",
+        "shot": "valle-fnb-connect-requisitions-received.jpg"
+      },
+      {
+        "title": "Follow the queue",
+        "text": "The list keeps open requisitions on top, sorted by status and priority.",
+        "shot": "valle-fnb-connect-requisitions-list.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-fnb-connect-requisitions-suggested.jpg",
+        "caption": "New requisition filled from the outlet's recent consumption",
+        "url": "valle fnb connect / requisitions / new",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-requisitions-submitted.jpg",
+        "caption": "Requisition waiting for approval, with its four steps",
+        "url": "valle fnb connect / requisitions / detail",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-requisitions-approve.jpg",
+        "caption": "Approval view with store stock, outlet stock and quantity to approve",
+        "url": "valle fnb connect / requisitions / detail",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-requisitions-issue.jpg",
+        "caption": "Store manager setting the quantities to issue",
+        "url": "valle fnb connect / requisitions / detail",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-requisitions-received.jpg",
+        "caption": "Received requisition with asked, approved, issued and received columns",
+        "url": "valle fnb connect / requisitions / detail",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-requisitions-list.jpg",
+        "caption": "Requisition queues by status with counts",
+        "url": "valle fnb connect / requisitions",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Head of department",
+      "Outlet manager",
+      "F&B manager",
+      "Store manager"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "PDFKit"
+    ],
+    "integrations": [
+      "Main store stock",
+      "Outlet stock",
+      "Dashboard alerts",
+      "Requisition report",
+      "Activity log"
+    ],
+    "quality": [
+      "Each status change checks the current status first, so a requisition cannot skip a step or be issued twice.",
+      "Issuing locks the store's stock rows for the items, so two issues at once cannot both take the last units.",
+      "Approved, issued and received quantities are each capped on the server by the step before.",
+      "Issue and receipt steps are written to the activity log with the user."
+    ],
+    "suitedFor": [
+      "Hotels and resorts: kitchens and bars ordering from a central store",
+      "Restaurant groups: branch requests approved before stock leaves the warehouse",
+      "Hospitals and schools: ward or canteen supplies with a named trail",
+      "Maintenance stores: parts requests that need a supervisor's approval"
+    ],
+    "sectors": [
+      "Restaurants and food",
+      "Shops, stock and sales"
+    ],
+    "repos": [
+      {
+        "name": "Valle-FnB-Connect-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-FnB-Connect-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-fnb-connect"
+  },
+  {
+    "slug": "valle-fnb-connect-menu",
+    "title": "Menus and recipes: prices, portion costs and margins for each outlet",
+    "short": "Menus and recipes",
+    "oneLine": "Each outlet's menu with its price, the recipe behind every item, the cost of a portion and the margin.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, food and beverage",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In use",
+    "summary": "Products are loaded from the outlet's till export and grouped by category. A recipe links each product to store items, which gives the portion cost, the margin and the stock used by every sale.",
+    "brief": [
+      "A price list alone does not say whether a dish earns money. Linking each product to the ingredients it takes from stock gives a cost per portion that follows the store's current unit costs.",
+      "The same recipes drive stock: when the till sells a portion, those quantities leave the outlet. A menu engineering view then ranks items by popularity and margin."
+    ],
+    "built": [
+      {
+        "t": "Menu by outlet",
+        "d": "Products are listed by category with their till code, price, cost per portion, margin and recipe size. The header shows items on sale and the average margin."
+      },
+      {
+        "t": "Recipe editor",
+        "d": "A recipe is a list of store items with quantities. The editor shows each line's cost, the cost of a portion and the margin on the price before VAT."
+      },
+      {
+        "t": "Product editing",
+        "d": "The F&B manager changes a name, category or price, takes an item off sale, or marks it as a favourite for the till screen."
+      },
+      {
+        "t": "Price levels",
+        "d": "A product can carry a second price per level, such as a staff price, which the till applies when that level is chosen."
+      },
+      {
+        "t": "Raw materials kept apart",
+        "d": "Rows that a till export lists as raw materials are stored without a price and stay hidden unless asked for."
+      },
+      {
+        "t": "Menu engineering",
+        "d": "Items are classed as star, plowhorse, puzzle or dog from their share of items sold and their margin per portion against the average."
+      },
+      {
+        "t": "Role limits",
+        "d": "Only the F&B manager edits products and prices. Heads of department can edit recipes, and other managers read them."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open an outlet menu",
+        "text": "The menu is listed by category with price, portion cost and margin for each product.",
+        "shot": "valle-fnb-connect-menu-outlet-menu.jpg"
+      },
+      {
+        "title": "Edit a recipe",
+        "text": "The recipe lists the store items a portion takes, with unit costs and the resulting margin.",
+        "shot": "valle-fnb-connect-menu-recipe.jpg"
+      },
+      {
+        "title": "Change a product",
+        "text": "Name, category, price, on-sale status and the till favourite flag are edited in one dialog.",
+        "shot": "valle-fnb-connect-menu-edit-product.jpg"
+      },
+      {
+        "title": "Switch outlet",
+        "text": "Each outlet has its own products, categories and average margin.",
+        "shot": "valle-fnb-connect-menu-second-outlet.jpg"
+      },
+      {
+        "title": "Rank the items",
+        "text": "The menu engineering table classes each product from units sold, sales mix and margin per portion.",
+        "shot": "valle-fnb-connect-menu-engineering.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-fnb-connect-menu-outlet-menu.jpg",
+        "caption": "Outlet menu by category with price, portion cost and margin",
+        "url": "valle fnb connect / menu",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-menu-recipe.jpg",
+        "caption": "Recipe editor with quantities, unit costs and margin before VAT",
+        "url": "valle fnb connect / menu / recipe",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-menu-edit-product.jpg",
+        "caption": "Editing a product: price, on sale and till favourite",
+        "url": "valle fnb connect / menu / product",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-menu-second-outlet.jpg",
+        "caption": "A second outlet with its own categories and prices",
+        "url": "valle fnb connect / menu",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-menu-engineering.jpg",
+        "caption": "Menu engineering table: class, units sold, mix and margin",
+        "url": "valle fnb connect / reports / menu engineering",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "F&B manager",
+      "Head of department",
+      "Outlet manager",
+      "Store manager",
+      "Finance"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL"
+    ],
+    "integrations": [
+      "Point of sale",
+      "Store items and unit costs",
+      "Till menu import",
+      "Menu engineering report"
+    ],
+    "quality": [
+      "A unit test checks that a menu row with a price that is not a number is flagged, not imported without a price.",
+      "Product and recipe changes are restricted by role on the API.",
+      "Margins are calculated on the amount before VAT and after discount."
+    ],
+    "suitedFor": [
+      "Restaurants: recipe costing and margin per dish",
+      "Cafes and bars: drink recipes tied to stock",
+      "Multi-outlet food businesses: a separate menu and prices per site",
+      "Caterers: portion costs that follow supplier prices"
+    ],
+    "sectors": [
+      "Restaurants and food",
+      "Shops, stock and sales"
+    ],
+    "repos": [
+      {
+        "name": "Valle-FnB-Connect-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-FnB-Connect-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-fnb-connect"
+  },
+  {
+    "slug": "valle-fnb-connect-reports",
+    "title": "Dashboards and reports: sales, targets, margins and food cost by outlet",
+    "short": "Dashboards and reports",
+    "oneLine": "Group and outlet dashboards plus twelve reports that each download as Excel and PDF with the same figures.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, food and beverage",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In use",
+    "summary": "Managers pick a period and an outlet and see net sales, receipts, average ticket, margin and progress against the monthly target. The report centre covers sales, products, closings, stock, requisitions and wastage.",
+    "brief": [
+      "The dashboard answers the morning questions: how much was sold, how each outlet compares, which hours are busy and what still needs someone, such as days not closed or requisitions waiting.",
+      "Each report is written once as a definition of tiles and tables. The Excel writer and the PDF writer both read that definition, so the two files cannot disagree."
+    ],
+    "built": [
+      {
+        "t": "Group dashboard",
+        "d": "Net sales, receipts, average ticket, gross margin and voids for any period, each compared with the period before, plus a daily chart stacked by outlet."
+      },
+      {
+        "t": "Targets and forecast",
+        "d": "Month-to-date sales are set against the monthly target of each outlet, with a forecast for the month end."
+      },
+      {
+        "t": "Busy hours and best sellers",
+        "d": "A weekday-by-hour heat map, top categories, best sellers and the payment split for the chosen period."
+      },
+      {
+        "t": "Things to deal with",
+        "d": "A list of days not closed, cash differences, requisitions waiting and low stock, each with a link to the page that settles it."
+      },
+      {
+        "t": "Outlet dashboard",
+        "d": "The same figures for one outlet, with every product sold, its quantity, sales, cost and margin."
+      },
+      {
+        "t": "Report centre",
+        "d": "Twelve reports, among them sales summary, product mix, prices paid, items given free, day closings, stock valuation and wastage, each viewable on screen."
+      },
+      {
+        "t": "Food cost control",
+        "d": "Per outlet, the recipe cost of what was sold is set against what the outlet really used, with stock change and wastage shown apart."
+      },
+      {
+        "t": "Sales journal",
+        "d": "Every receipt of every outlet with its items, payments, source and till invoice number, searchable and exportable."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Read the dashboard",
+        "text": "Daily sales by outlet, the outlet table and progress against the month target sit on one page.",
+        "shot": "valle-fnb-connect-reports-dashboard.jpg"
+      },
+      {
+        "title": "Check on a phone",
+        "text": "On a phone the dashboard stacks its filters and tiles into one column.",
+        "shot": "valle-fnb-connect-reports-phone-dashboard.jpg"
+      },
+      {
+        "title": "Clear the alerts",
+        "text": "Top categories, best sellers, busy hours and the list of things to deal with follow below.",
+        "shot": "valle-fnb-connect-reports-alerts.jpg"
+      },
+      {
+        "title": "Open one outlet",
+        "text": "An outlet dashboard gives its sales, margin, target and best sellers for the period.",
+        "shot": "valle-fnb-connect-reports-outlet.jpg"
+      },
+      {
+        "title": "Choose a report",
+        "text": "The report centre lists each report with Excel, PDF and an on-screen view.",
+        "shot": "valle-fnb-connect-reports-centre.jpg"
+      },
+      {
+        "title": "Preview the figures",
+        "text": "The sales summary shows totals by outlet and by day before it is downloaded.",
+        "shot": "valle-fnb-connect-reports-sales-summary.jpg"
+      },
+      {
+        "title": "Compare food cost",
+        "text": "Theoretical and actual food cost are compared per outlet, with stock change and wastage.",
+        "shot": "valle-fnb-connect-reports-food-cost.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-fnb-connect-reports-dashboard.jpg",
+        "caption": "Sales per day by outlet, outlet table and month target",
+        "url": "valle fnb connect / dashboard",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-reports-phone-dashboard.jpg",
+        "caption": "Group dashboard on a phone",
+        "url": "valle fnb connect / dashboard",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      },
+      {
+        "file": "valle-fnb-connect-reports-alerts.jpg",
+        "caption": "Best sellers, payment split, busy hours and things to deal with",
+        "url": "valle fnb connect / dashboard",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-reports-outlet.jpg",
+        "caption": "Dashboard of one outlet over 30 days",
+        "url": "valle fnb connect / outlets / detail",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-reports-centre.jpg",
+        "caption": "Report centre with Excel, PDF and view for each report",
+        "url": "valle fnb connect / reports",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-reports-sales-summary.jpg",
+        "caption": "Sales summary previewed on screen, by outlet and by day",
+        "url": "valle fnb connect / reports / sales summary",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-reports-food-cost.jpg",
+        "caption": "Food cost: theoretical against actual per outlet",
+        "url": "valle fnb connect / reports / food cost",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "F&B manager",
+      "Finance",
+      "Outlet manager",
+      "Head of department",
+      "Store manager"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "ExcelJS",
+      "PDFKit"
+    ],
+    "integrations": [
+      "Point of sale and connected tills",
+      "Day closing",
+      "Stock movements",
+      "Monthly targets",
+      "Excel and PDF export"
+    ],
+    "quality": [
+      "Excel and PDF files are produced from one report definition, so their figures match.",
+      "Margins count itemised receipts only, so an imported receipt without lines is left out of the cost figures.",
+      "Outlet accounts are limited to their own outlet by the API.",
+      "Every day of a period appears in the daily figures, including days without sales."
+    ],
+    "suitedFor": [
+      "Restaurant groups: daily sales and margin per site against target",
+      "Hotel food and beverage teams: outlet comparisons and food cost control",
+      "Owners and finance managers: month-end figures in Excel and PDF",
+      "Leisure venues: busy hours and best sellers for staffing and menus"
+    ],
+    "sectors": [
+      "Restaurants and food",
+      "Shops, stock and sales"
+    ],
+    "repos": [
+      {
+        "name": "Valle-FnB-Connect-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-FnB-Connect-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-fnb-connect"
+  },
+  {
+    "slug": "valle-fnb-connect-import",
+    "title": "POS connect and import: outside tills send receipts with a key",
+    "short": "POS connect",
+    "oneLine": "An outlet that keeps its own till sends each receipt with an API key, or loads menu and sales exports as CSV files.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, food and beverage",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In use",
+    "summary": "Each connected till gets a key tied to one outlet. Receipts it sends follow the same rules as the built-in till, and menu or sales files can be imported with a count of rows added and skipped.",
+    "brief": [
+      "Not every outlet will change its till. This module lets an existing till keep working and still feed the closing, the stock and the reports, either receipt by receipt or from exported files.",
+      "A separate sync account can also send the Excel exports of the till's report server. Those files are read without customer names, and days already closed or verified by a person are left untouched."
+    ],
+    "built": [
+      {
+        "t": "Keys per till",
+        "d": "The F&B manager creates a key for an outlet and a till name. The full key is shown once, only its hash is stored, and a key can be revoked."
+      },
+      {
+        "t": "Menu endpoint",
+        "d": "With its key, a till reads the outlet's products, till codes and prices per level."
+      },
+      {
+        "t": "Sales endpoint",
+        "d": "A till posts one receipt with its own number, lines and payments. Prices come from the outlet menu and a closed day is refused."
+      },
+      {
+        "t": "Safe retries",
+        "d": "Sending the same receipt number again returns the saved sale. The same number with different lines or payments is refused."
+      },
+      {
+        "t": "CSV menu import",
+        "d": "A menu export adds new products and updates names and prices by till code. Rows with a price that is not a number are skipped."
+      },
+      {
+        "t": "CSV sales import",
+        "d": "A sales export is grouped by receipt and matched to products by code, then by name. Receipts already imported are skipped."
+      },
+      {
+        "t": "Import history",
+        "d": "Each import is listed with its file name, rows read, rows added and updated, and the person who ran it."
+      },
+      {
+        "t": "Scheduled till sync",
+        "d": "A sync account uploads the till server's Excel exports. Receipts are written per outlet and period, and days a person closed or finance verified are kept as they are."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Create a till key",
+        "text": "The manager picks the outlet, names the till and copies the key, which is shown once.",
+        "shot": "valle-fnb-connect-import-till-key.jpg"
+      },
+      {
+        "title": "Send the receipts",
+        "text": "The till posts each receipt with its own number, product codes, quantities and payment method.",
+        "shot": null
+      },
+      {
+        "title": "Find them in the journal",
+        "text": "Receipts from the connected till and from imported files appear in the sales journal with their till invoice number.",
+        "shot": "valle-fnb-connect-import-journal.jpg"
+      },
+      {
+        "title": "Open a till receipt",
+        "text": "A receipt from a connected till carries the same item, cost, margin and VAT detail as one from the built-in till.",
+        "shot": "valle-fnb-connect-import-till-receipt.jpg"
+      },
+      {
+        "title": "Import export files",
+        "text": "Menu and sales files are loaded per outlet, the history shows what each import added, and a key no longer needed is revoked.",
+        "shot": "valle-fnb-connect-import-files.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-fnb-connect-import-till-key.jpg",
+        "caption": "A new till key, shown once, beside the notes for the till supplier",
+        "url": "valle fnb connect / admin / pos connect",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-import-journal.jpg",
+        "caption": "Sales journal with receipts from a connected till and from a CSV import",
+        "url": "valle fnb connect / sales",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-import-till-receipt.jpg",
+        "caption": "Receipt sent by a connected till, with its till invoice number",
+        "url": "valle fnb connect / sales / receipt",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-import-files.jpg",
+        "caption": "Import history for a menu file and a sales file, with a revoked key above",
+        "url": "valle fnb connect / admin / pos connect",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "F&B manager",
+      "Finance",
+      "Till sync account"
+    ],
+    "stack": [
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "ExcelJS",
+      "React",
+      "TypeScript"
+    ],
+    "integrations": [
+      "Outlet tills over HTTP",
+      "CSV menu exports",
+      "CSV sales exports",
+      "Excel exports from the till server",
+      "Sales journal and day closing"
+    ],
+    "quality": [
+      "Keys are stored as SHA-256 hashes and checked on every request.",
+      "A fingerprint of each receipt's lines and payments is kept, so a retry must carry the same receipt.",
+      "Uploaded Excel files are checked for their unpacked size first, and a test confirms a zip bomb is refused.",
+      "Tests cover CSV parsing with quotes, a byte order mark and Windows-1252 text.",
+      "A till cannot send a sale dated in the future or more than 31 days back."
+    ],
+    "suitedFor": [
+      "Businesses keeping an existing till: sales fed into one reporting system",
+      "Franchise sites: each till sends receipts with its own key",
+      "Companies changing systems: menus and past sales loaded from CSV exports",
+      "Till suppliers: a two-endpoint API to connect their software"
+    ],
+    "sectors": [
+      "Restaurants and food",
+      "Shops, stock and sales"
+    ],
+    "repos": [
+      {
+        "name": "Valle-FnB-Connect-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-FnB-Connect-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-fnb-connect"
+  },
+  {
+    "slug": "valle-fnb-connect-admin",
+    "title": "Administration: staff roles, till rules, sales targets and activity log",
+    "short": "Roles and settings",
+    "oneLine": "Accounts with one role and one outlet, the rules the tills follow, monthly targets and a log of who did what.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, food and beverage",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In use",
+    "summary": "The F&B manager and finance set up who can do what, per outlet. The same area holds the VAT rate, discount limit, cash difference threshold, requisition cut-off and each outlet's monthly sales target.",
+    "brief": [
+      "Many people share the system across several outlets, so each account has one role and, for outlet roles, one outlet. The page spells out in plain words what each role can do.",
+      "An activity log records sign-ins, sales, voids, closings, requisition steps and changes to prices or accounts. A second tab shows which pages each person opened."
+    ],
+    "built": [
+      {
+        "t": "Roles in plain words",
+        "d": "Seven staff roles, from cashier to administrator, and two system accounts are each described on the page with the number of active accounts."
+      },
+      {
+        "t": "Staff accounts",
+        "d": "Name, e-mail, role, outlet, last sign-in and status for each account. Deactivating an account or changing its password ends its sessions at once."
+      },
+      {
+        "t": "Till and closing rules",
+        "d": "VAT rate, the highest discount a cashier may give, the cash difference that raises an alert, the requisition cut-off time and the receipt footer."
+      },
+      {
+        "t": "Monthly targets",
+        "d": "A sales target per outlet and month, which the dashboards compare against."
+      },
+      {
+        "t": "Targets from a workbook",
+        "d": "Finance's monthly sales tracker can be uploaded as Excel. The targets are previewed before saving and a file that does not add up is refused."
+      },
+      {
+        "t": "Action log",
+        "d": "Each action is listed with time, user, role, action name and the record it touched, with a filter and an Excel export."
+      },
+      {
+        "t": "Page visits",
+        "d": "A second tab shows who is online, the pages each person opened, time on page and the device used."
+      },
+      {
+        "t": "Sign-in protection",
+        "d": "Passwords are hashed, sign-in attempts are rate limited, and the session lives in an HttpOnly cookie restricted to the same site."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Read the roles",
+        "text": "The staff page explains what each role may do and how many accounts hold it.",
+        "shot": "valle-fnb-connect-admin-roles.jpg"
+      },
+      {
+        "title": "Manage accounts",
+        "text": "Accounts are listed with role, outlet and last sign-in, and can be edited or deactivated.",
+        "shot": "valle-fnb-connect-admin-accounts.jpg"
+      },
+      {
+        "title": "Set the rules",
+        "text": "VAT, discount limit, cash difference threshold, requisition cut-off and receipt footer are kept in one form.",
+        "shot": "valle-fnb-connect-admin-rules.jpg"
+      },
+      {
+        "title": "Set monthly targets",
+        "text": "Targets are typed per outlet or loaded from the finance tracker workbook.",
+        "shot": "valle-fnb-connect-admin-targets.jpg"
+      },
+      {
+        "title": "Review the log",
+        "text": "The activity log shows each sign-in and requisition step with the person and the time.",
+        "shot": "valle-fnb-connect-admin-activity.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-fnb-connect-admin-roles.jpg",
+        "caption": "What each role can do, with the number of active accounts",
+        "url": "valle fnb connect / admin / staff",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-admin-accounts.jpg",
+        "caption": "Demonstration accounts with role, outlet and last sign-in",
+        "url": "valle fnb connect / admin / staff",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-admin-rules.jpg",
+        "caption": "Rules for VAT, discounts, cash differences and requisition cut-off",
+        "url": "valle fnb connect / admin / settings",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-admin-targets.jpg",
+        "caption": "Monthly targets per outlet and the tracker workbook import",
+        "url": "valle fnb connect / admin / settings",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-fnb-connect-admin-activity.jpg",
+        "caption": "Activity log of actions with user, role and record",
+        "url": "valle fnb connect / admin / activity",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Administrator",
+      "F&B manager",
+      "Finance"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "ExcelJS",
+      "Zod"
+    ],
+    "integrations": [
+      "All F&B Connect modules",
+      "Finance sales tracker workbook",
+      "Excel export"
+    ],
+    "quality": [
+      "A wrong e-mail takes as long to refuse as a wrong password, so the sign-in does not reveal which accounts exist.",
+      "Changing a password or deactivating an account ends every session of that account.",
+      "Tests cover reading the tracker workbook and refusing one that does not add up.",
+      "The logged address is the one the server trusts, not a forwarded header sent by the browser."
+    ],
+    "suitedFor": [
+      "Multi-site food businesses: one account per person, limited to their outlet",
+      "Finance teams: targets, VAT and discount rules set in one place",
+      "Owners: a record of who voided sales or reopened days",
+      "Businesses under audit: sign-in and action history exportable to Excel"
+    ],
+    "sectors": [
+      "Restaurants and food",
+      "Shops, stock and sales"
+    ],
+    "repos": [
+      {
+        "name": "Valle-FnB-Connect-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-FnB-Connect-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-fnb-connect"
   },
   {
     "slug": "valle-finance-connect",
