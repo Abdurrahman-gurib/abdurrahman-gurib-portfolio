@@ -30,6 +30,16 @@ function load() {
       ref: p.ref || `AG-${String(i + 1).padStart(3, '0')}`
     };
   });
+  // Screens chosen by hand for a project overview, taken from its own module pages.
+  const byFile = {};
+  for (const p of projects) for (const s of (p.shots || [])) if (!byFile[s.file]) byFile[s.file] = s;
+  for (const [slug, pick] of Object.entries(offers.screens || {})) {
+    const p = projects.find((x) => x.slug === slug);
+    if (!p) continue;
+    const shots = (pick.shots || []).map((f) => byFile[f]).filter(Boolean);
+    if (shots.length) p.shots = shots;
+    if (pick.flow && p.flow) p.flow = p.flow.map((st, i) => ({ ...st, shot: byFile[pick.flow[i]] ? pick.flow[i] : null }));
+  }
   const services = read('services.json');
   // Keep earlier and student work out of the "see it done" lists when a service has stronger examples.
   const old = new Set(projects.filter((x) => x.category === 'earlier').map((x) => x.slug));

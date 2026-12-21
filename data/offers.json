@@ -904,5 +904,52 @@
       "link": "/pricing#support",
       "go": "Monthly support"
     }
-  ]
+  ],
+  "screens": {
+    "valle-garage": {
+      "shots": [
+        "valle-garage-admin-dashboard.jpg",
+        "valle-garage-mechanic-assessments.jpg",
+        "valle-garage-store-issue-parts.jpg",
+        "valle-garage-mechanic-garage-work.jpg",
+        "valle-garage-fuel-entry.jpg",
+        "valle-garage-fuel-entry-phone.jpg",
+        "valle-garage-wheels-overview.jpg",
+        "valle-garage-vehicles-register.jpg",
+        "valle-garage-vehicles-out.jpg",
+        "valle-garage-checklist-sheets.jpg",
+        "valle-garage-checklist-pin-sign-in-phone.jpg"
+      ],
+      "flow": [
+        null,
+        "valle-garage-mechanic-assessments.jpg",
+        "valle-garage-store-issue-parts.jpg",
+        "valle-garage-mechanic-garage-work.jpg",
+        "valle-garage-fuel-entry.jpg",
+        "valle-garage-vehicles-out.jpg",
+        "valle-garage-checklist-sheets.jpg",
+        "valle-garage-admin-dashboard.jpg"
+      ]
+    },
+    "valle-fnb-connect": {
+      "shots": [
+        "valle-fnb-connect-pos-basket.jpg",
+        "valle-fnb-connect-pos-open-shift.jpg",
+        "valle-fnb-connect-pos-payment.jpg",
+        "valle-fnb-connect-requisition.jpg",
+        "valle-fnb-connect-main-store.jpg",
+        "valle-fnb-connect-day-closing.jpg",
+        "valle-fnb-connect-dashboard.jpg"
+      ],
+      "flow": [
+        "valle-fnb-connect-pos-open-shift.jpg",
+        "valle-fnb-connect-pos-basket.jpg",
+        "valle-fnb-connect-requisition.jpg",
+        null,
+        "valle-fnb-connect-main-store.jpg",
+        "valle-fnb-connect-day-closing.jpg",
+        "valle-fnb-connect-dashboard.jpg"
+      ]
+    }
+  }
 }
