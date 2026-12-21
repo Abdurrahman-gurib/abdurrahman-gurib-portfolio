@@ -8015,6 +8015,54 @@
         "phone": false,
         "w": 1440,
         "h": 900
+      },
+      {
+        "file": "valle-park-website-le-chamouze-hero.jpg",
+        "caption": "The top of the Le Chamouzé page, with the terrace photograph taken in front of the waterfall.",
+        "url": "valle park / dine / chamouze",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-le-chamouze-waterfall-film.jpg",
+        "caption": "The Inside the restaurant section, opening with a film still of the terrace beside the Chamouzé falls.",
+        "url": "valle park / dine / chamouze",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-le-chamouze-gallery.jpg",
+        "caption": "The photo carousel with a dish, the falls seen from a table and the terrace, above the start of the menu.",
+        "url": "valle park / dine / chamouze",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-le-chamouze-burgers.jpg",
+        "caption": "The burgers section of the menu, with its photograph taken against the waterfall and the sides below.",
+        "url": "valle park / dine / chamouze / menu",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-le-chamouze-park-map.jpg",
+        "caption": "The walking trail map on the Plan your visit page, with the Chamouzé Restaurant pin opened next to the two waterfalls.",
+        "url": "valle park / plan",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-le-chamouze-phone.jpg",
+        "caption": "The Le Chamouzé page on a phone, with the waterfall photograph filling the width.",
+        "url": "valle park / dine / chamouze",
+        "phone": true,
+        "w": 780,
+        "h": 1600
       }
     ],
     "roles": [
@@ -8185,6 +8233,38 @@
         "phone": false,
         "w": 1440,
         "h": 900
+      },
+      {
+        "file": "valle-park-website-la-bigarade-gallery.jpg",
+        "caption": "The Inside the restaurant carousel with the hall, a thali and the event stage, above the menu sections.",
+        "url": "valle park / dine / citronelle",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-la-bigarade-gallery-events.jpg",
+        "caption": "The same carousel moved on to canapés, the lawn lit at night and tables laid for an event.",
+        "url": "valle park / dine / citronelle",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-la-bigarade-curry-pasta.jpg",
+        "caption": "The Indian and Mauritian corner and the pasta section, each with a photograph of the dish and its prices.",
+        "url": "valle park / dine / citronelle / menu",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-la-bigarade-phone.jpg",
+        "caption": "The La Bigarade page on a phone, with the hall photograph, the badge and the opening description.",
+        "url": "valle park / dine / citronelle",
+        "phone": true,
+        "w": 780,
+        "h": 1600
       }
     ],
     "roles": [
@@ -8351,6 +8431,38 @@
         "phone": false,
         "w": 1440,
         "h": 900
+      },
+      {
+        "file": "valle-park-website-le-palmiste-latte-film.jpg",
+        "caption": "The Inside the café section, opening with a film still of a latte on the terrace.",
+        "url": "valle park / dine / palmiste",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-le-palmiste-gallery.jpg",
+        "caption": "The café photo carousel with pastries, the Arabian coffee being poured and a croissant, above the menu sections.",
+        "url": "valle park / dine / palmiste",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-le-palmiste-gallery-coffee.jpg",
+        "caption": "The same carousel moved on to more coffee photographs, with the quick bites prices below.",
+        "url": "valle park / dine / palmiste",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-le-palmiste-phone.jpg",
+        "caption": "The Le Palmiste page on a phone, with the coffee and croissant photograph and the opening description.",
+        "url": "valle park / dine / palmiste",
+        "phone": true,
+        "w": 780,
+        "h": 1600
       }
     ],
     "roles": [
@@ -8526,6 +8638,30 @@
         "phone": true,
         "w": 780,
         "h": 1600
+      },
+      {
+        "file": "valle-park-website-kazmael-drinks-gallery.jpg",
+        "caption": "The Drinks and the view carousel moved on to three of the juices, above the menu sections.",
+        "url": "valle park / dine / kazmael",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-kazmael-view-gallery.jpg",
+        "caption": "The same carousel further along, showing the hilltop pavilion and the sea behind it.",
+        "url": "valle park / dine / kazmael",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-kazmael-coffee-tea.jpg",
+        "caption": "The coffee and tea section with a photograph of the counter, and the cold brewed drinks below.",
+        "url": "valle park / dine / kazmael / menu",
+        "phone": false,
+        "w": 1440,
+        "h": 900
       }
     ],
     "roles": [
