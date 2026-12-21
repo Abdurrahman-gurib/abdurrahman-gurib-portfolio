@@ -13,7 +13,7 @@
   <header class="case-top">
     <div class="wrap">
       <p class="crumb"><a href="/work">Work register</a> / <a href="/work?type=<%= p.category %>"><%= cat ? cat.label : '' %></a> / <%= p.ref %></p>
-      <% if (parent) { %><p class="partof">One module of <a href="/work/<%= parent.slug %>"><%= parent.short %></a>, the park's staff platform.</p><% } %>
+      <% if (parent) { %><p class="partof">One module of <a href="/work/<%= parent.slug %>"><%= parent.short %></a>.</p><% } %>
       <h1><%= p.title %></h1>
       <p class="lede"><%= p.summary %></p>
     </div>
@@ -24,6 +24,7 @@
       <div><dt>built for</dt><dd><%= p.client %></dd></div>
       <div><dt>when</dt><dd><%= p.period %></dd></div>
       <div><dt>my part</dt><dd><%= p.role %></dd></div>
+      <% if (p.price) { %><div><dt>one like it</dt><dd><a href="/pricing#<%= p.price.key %>">from <%= money(p.price.from) %></a></dd></div><% } %>
       <div><dt>status</dt><dd><% if (p.liveUrl) { %><a class="live" href="<%= p.liveUrl %>" rel="noopener"><%= p.status %>: open it</a><% } else { %><%= p.status %><% } %></dd></div>
     </dl>
     <% if (hero) { %><div class="hero-shot" data-rise><%- include('partials/shot', { shot: hero }) %></div><% } %>
@@ -147,7 +148,7 @@
   <div class="wrap">
     <div>
       <h2>Need something like this for your own business?</h2>
-      <p>Tell me how you work today and I will say plainly what I would build, and what I would leave alone.</p>
+      <p><% if (p.price) { %><%= p.price.name %> starts from <b><%= money(p.price.from) %></b><%= p.price.unit !== 'one off' ? ' ' + p.price.unit : '' %>. <% } %>Tell me how you work today and I will say plainly what I would build, and what I would leave alone.</p>
     </div>
     <a class="btn" href="/contact?about=<%= p.slug %>">Ask about this project</a>
   </div>

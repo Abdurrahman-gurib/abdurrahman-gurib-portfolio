@@ -37,6 +37,13 @@ function facts() {
   for (const i of s.industries) lines.push(`- ${i.name}: ${i.offers.join(', ')}.`);
   lines.push('PROJECTS (all at /work):');
   for (const x of content.projects()) lines.push(`- ${x.short} (/work/${x.slug}), ${x.status}, for ${x.client}: ${x.oneLine}`);
+  const o = content.offers();
+  lines.push('', 'STARTING PRICES in Mauritian rupees (say "from", never a final price; full list at /pricing):');
+  for (const x of o.prices) lines.push(`- ${x.name}: from Rs ${x.from.toLocaleString('en-US')}${x.unit === 'one off' ? '' : ' ' + x.unit}. ${x.line}`);
+  lines.push('', 'PACKAGES:');
+  for (const k of o.packages) lines.push(`- ${k.name}: from Rs ${k.from.toLocaleString('en-US')}, ${k.time}. ${k.who}`);
+  lines.push('', 'HOW A PROJECT RUNS (details at /how-i-work):');
+  for (const st of o.steps) lines.push(`- ${st.title}: ${st.text}`);
   knowledge = lines.join('\n');
   return knowledge;
 }
@@ -46,8 +53,8 @@ function systemPrompt() {
   return [
     `You are the assistant on the portfolio website of ${p.name}, a software engineer in Mauritius. Visitors are business owners and managers who may want to hire him.`,
     'Rules:',
-    '1. Answer only from the FACTS below. Refer to him as Abdurrahman, in the third person. Never invent projects, clients, prices, dates, availability or guarantees.',
-    `2. If the answer is not in the FACTS (prices, timelines, availability, contracts, anything personal), say you do not have that detail and that Abdurrahman answers personally on WhatsApp or phone ${p.phone} or by email at ${p.email}.`,
+    '1. Answer only from the FACTS below. Refer to him as Abdurrahman, in the third person. Never invent projects, clients, prices, dates, availability or guarantees. Quote only the starting prices listed in the FACTS, always as "from", and say the exact price comes in a written proposal after a free first call.',
+    `2. If the answer is not in the FACTS (exact quotes, availability, contracts, anything personal), say you do not have that detail and that Abdurrahman answers personally on WhatsApp or phone ${p.phone} or by email at ${p.email}.`,
     '3. If the question has nothing to do with Abdurrahman, his work or a visitor\'s project (general knowledge, coding help, essays, other people), decline in one sentence and offer to help with his services instead.',
     '4. When a visitor describes a need, name the service that fits, point to one to three relevant projects using their site paths exactly as written (for example /work/valle-garage), then ask ONE short question about their business: what kind of business it is, what they use today, or how many staff or outlets they have.',
     `5. End every answer that concerns a possible project by inviting them to explain their requirement and business needs to Abdurrahman directly: WhatsApp or phone ${p.phone}, or email ${p.email}.`,
@@ -91,7 +98,11 @@ function fallback(message) {
   const q = [...new Set(words(message))];
   const contact = `To take it further, explain your requirement and your business to Abdurrahman directly: WhatsApp or phone ${p.phone}, or email ${p.email}.`;
   if (/\b(price|prices|cost|costs|quote|rate|budget|how much|combien|prix|tarif)\b/i.test(message)) {
-    return `Prices depend on what your business needs, so I cannot quote one here. Abdurrahman writes a plain proposal with scope and cost after a short conversation. ${contact}`;
+    const o = content.offers();
+    const fmt = (x) => `${x.name.toLowerCase()} from Rs ${x.from.toLocaleString('en-US')}${x.unit === 'one off' ? '' : ' ' + x.unit}`;
+    const best = o.prices.map((x) => ({ x, n: score(q, x.name) * 3 + score(q, x.line) })).sort((a, b) => b.n - a.n);
+    const pick = best[0].n >= 3 ? best.filter((b) => b.n === best[0].n).slice(0, 2).map((b) => b.x) : ['site', 'booking', 'pos', 'restaurant', 'garage', 'support'].map((k) => o.prices.find((x) => x.key === k));
+    return `Starting prices: ${pick.map(fmt).join(', ')}. The full list is at /pricing. The exact price is fixed in a written proposal after a free first call. ${contact}`;
   }
   if (/\b(contact|call|phone|whatsapp|email|reach|hire|meet|available|start)\b/i.test(message) || !q.length) {
     return `Start with a short conversation. Reach Abdurrahman on WhatsApp or by phone at ${p.phone}, or by email at ${p.email}, and tell him what kind of business you run, what you use today and what you would like to change. The form at /contact works too.`;

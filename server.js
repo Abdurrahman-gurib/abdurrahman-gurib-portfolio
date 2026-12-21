@@ -83,6 +83,238 @@ function groupByCategory(projects) {
     .filter((g) => g.items.length);
 }
 
+/* ---------- offers, pricing and pages written for search and answer engines ---------- */
+
+const money = (n) => 'Rs ' + Number(n).toLocaleString('en-US');
+const frMoney = (n) => 'Rs ' + Number(n).toLocaleString('en-US').replace(/,/g, ' ');
+const ld = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
+
+function businessLd() {
+  const p = content.profile();
+  const o = content.offers();
+  return {
+    '@type': 'ProfessionalService',
+    '@id': SITE_URL + '/#business',
+    name: p.shortName + ', freelance software engineer',
+    description: p.metaDescription,
+    url: SITE_URL + '/',
+    image: SITE_URL + '/img/abdurrahman-gurib-portrait.jpg',
+    logo: SITE_URL + '/img/mark.svg',
+    telephone: p.phone.replace(/\s+/g, ''),
+    email: p.email,
+    priceRange: 'Rs 1,500 to Rs 250,000 and above',
+    currenciesAccepted: 'MUR',
+    address: { '@type': 'PostalAddress', addressLocality: 'Surinam', addressRegion: 'Savanne', addressCountry: 'MU' },
+    geo: { '@type': 'GeoCoordinates', latitude: -20.51, longitude: 57.51 },
+    areaServed: [{ '@type': 'Country', name: 'Mauritius' }, { '@type': 'AdministrativeArea', name: 'Rodrigues' }],
+    knowsLanguage: ['en', 'fr', 'mfe', 'ar'],
+    sameAs: [p.github],
+    founder: { '@id': SITE_URL + '/#person' },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Software, web and IT services',
+      itemListElement: o.prices.map((x) => ({
+        '@type': 'Offer',
+        name: x.name,
+        description: x.line,
+        url: SITE_URL + '/pricing#' + x.key,
+        priceSpecification: { '@type': 'PriceSpecification', minPrice: x.from, priceCurrency: 'MUR' }
+      }))
+    }
+  };
+}
+
+function personLd() {
+  const p = content.profile();
+  return {
+    '@type': 'Person',
+    '@id': SITE_URL + '/#person',
+    name: p.name,
+    alternateName: p.shortName,
+    jobTitle: 'Freelance software engineer',
+    url: SITE_URL + '/about',
+    image: SITE_URL + '/img/abdurrahman-gurib-portrait.jpg',
+    address: { '@type': 'PostalAddress', addressLocality: 'Surinam', addressCountry: 'MU' },
+    knowsLanguage: ['en', 'fr', 'mfe', 'ar'],
+    sameAs: [p.github]
+  };
+}
+
+const faqLd = (items) => ({
+  '@type': 'FAQPage',
+  mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+});
+
+const crumbLd = (trail) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t[0], item: SITE_URL + t[1] }))
+});
+
+function graph(...nodes) {
+  return ld({
+    '@context': 'https://schema.org',
+    '@graph': [
+      businessLd(),
+      personLd(),
+      { '@type': 'WebSite', '@id': SITE_URL + '/#site', url: SITE_URL + '/', name: content.profile().shortName, inLanguage: 'en', publisher: { '@id': SITE_URL + '/#business' }, potentialAction: { '@type': 'SearchAction', target: SITE_URL + '/search?q={query}', 'query-input': 'required name=query' } },
+      ...nodes.filter(Boolean)
+    ]
+  });
+}
+
+app.use((req, res, next) => {
+  res.locals.offers = content.offers();
+  res.locals.money = money;
+  res.locals.jsonld = graph();
+  res.locals.lang = 'en';
+  next();
+});
+
+app.get('/pricing', track, wrap(async (req, res) => {
+  const all = await db.listProjects();
+  const o = content.offers();
+  const faq = [0, 1, 4, 5, 6, 7].map((i) => o.faq[i]);
+  res.render('pricing', {
+    title: 'Prices for websites, POS and business software in Mauritius',
+    description: 'Starting prices in rupees: website from Rs 25,000, booking from Rs 45,000, point of sale from Rs 55,000, restaurant system from Rs 90,000, garage system from Rs 120,000. Three packages by size of business.',
+    bySlug: Object.fromEntries(all.map((p) => [p.slug, p])),
+    faq,
+    jsonld: graph(faqLd(faq), crumbLd([['Home', '/'], ['Pricing', '/pricing']]))
+  });
+}));
+
+app.get('/how-i-work', track, (req, res) => {
+  res.render('process', {
+    title: 'How a project runs, from first call to support',
+    description: 'A free first call, a written fixed price, a 40 percent deposit, a working version every week, training for your staff and support after launch.',
+    jsonld: graph(crumbLd([['Home', '/'], ['How I work', '/how-i-work']]))
+  });
+});
+
+app.get('/faq', track, (req, res) => {
+  const o = content.offers();
+  res.render('faq', {
+    title: 'Questions businesses ask before hiring a developer in Mauritius',
+    description: 'Straight answers on cost, timing, payment, ownership of code and data, support and what can be connected to the tools you already use.',
+    faq: o.faq,
+    jsonld: graph(faqLd(o.faq), crumbLd([['Home', '/'], ['Questions', '/faq']]))
+  });
+});
+
+app.get('/for/:slug', track, wrap(async (req, res, next) => {
+  const o = content.offers();
+  const page = o.landings.find((l) => l.slug === req.params.slug);
+  if (!page) return next();
+  const all = await db.listProjects();
+  const price = o.prices.find((x) => x.key === page.price);
+  const faq = page.faq.map((i) => o.faq[i]).filter(Boolean);
+  res.render('landing', {
+    title: page.title,
+    description: page.answer.slice(0, 300),
+    page,
+    price,
+    faq,
+    projects: page.projects.map((s) => all.find((p) => p.slug === s)).filter(Boolean),
+    others: o.landings.filter((l) => l.slug !== page.slug),
+    jsonld: graph(
+      {
+        '@type': 'Service',
+        name: page.title,
+        description: page.answer,
+        serviceType: price.name,
+        provider: { '@id': SITE_URL + '/#business' },
+        areaServed: { '@type': 'Country', name: 'Mauritius' },
+        url: SITE_URL + '/for/' + page.slug,
+        offers: { '@type': 'Offer', priceCurrency: 'MUR', priceSpecification: { '@type': 'PriceSpecification', minPrice: price.from, priceCurrency: 'MUR' } }
+      },
+      faqLd(faq),
+      crumbLd([['Home', '/'], ['Services', '/services'], [page.title, '/for/' + page.slug]])
+    )
+  });
+}));
+
+app.get('/fr', track, wrap(async (req, res) => {
+  const all = await db.listProjects();
+  const o = content.offers();
+  res.render('fr', {
+    lang: 'fr',
+    title: o.fr.title,
+    description: o.fr.description,
+    fr: o.fr,
+    frMoney,
+    picks: ['volcan-restaurant', 'valle-garage', 'valle-fnb-connect', 'valle-park-website-booking', 'valle-wave', 'valle-connect'].map((s) => all.find((p) => p.slug === s)).filter(Boolean)
+  });
+}));
+
+app.get('/card', (req, res) => {
+  res.set('X-Robots-Tag', 'noindex');
+  res.render('card', { title: 'Services and prices on one page' });
+});
+
+app.get('/llms.txt', wrap(async (req, res) => {
+  const p = content.profile();
+  const o = content.offers();
+  const all = await db.listProjects();
+  const top = all.filter((x) => !x.parent);
+  const out = [
+    `# ${p.shortName}, freelance software engineer in Mauritius`,
+    '',
+    `> ${p.name} is a freelance software engineer based in Surinam, Mauritius. He builds websites, online booking, point of sale, restaurant, garage, fuel, tyre and fleet management systems, staff tools, mobile apps and WhatsApp or AI assistants, and does security checks, networks and CCTV, for businesses of any size. Prices are fixed in writing. Contact: WhatsApp or phone ${p.phone}, ${SITE_URL}/contact.`,
+    '',
+    'Languages: English, French, Mauritian Creole, Arabic. Area served: all of Mauritius and Rodrigues, remote work abroad.',
+    '',
+    '## Starting prices (Mauritian rupees)',
+    ...o.prices.map((x) => `- ${x.name}: from ${money(x.from)}${x.unit === 'one off' ? '' : ' ' + x.unit}. ${x.line}`),
+    '',
+    '## Packages',
+    ...o.packages.map((k) => `- ${k.name}: from ${money(k.from)}, ${k.time}. ${k.who}`),
+    '',
+    '## Key pages',
+    `- [Pricing](${SITE_URL}/pricing): packages and the full price list`,
+    `- [Services](${SITE_URL}/services): every service in detail`,
+    `- [How I work](${SITE_URL}/how-i-work): first call, proposal, deposit, weekly versions, training, support`,
+    `- [Questions](${SITE_URL}/faq): cost, timing, payment, ownership, support`,
+    `- [Work](${SITE_URL}/work): ${all.length} projects with screenshots`,
+    `- [Contact](${SITE_URL}/contact): enquiry form with file upload`,
+    `- [En français](${SITE_URL}/fr)`,
+    '',
+    '## Services by need',
+    ...o.landings.map((l) => `- [${l.title}](${SITE_URL}/for/${l.slug}): ${l.answer}`),
+    '',
+    '## Projects',
+    ...top.map((x) => `- [${x.short}](${SITE_URL}/work/${x.slug}): ${x.oneLine}`),
+    '',
+    '## Questions and answers',
+    ...o.faq.flatMap((f) => [`### ${f.q}`, f.a, ''])
+  ];
+  res.type('text/plain; charset=utf-8').send(out.join('\n'));
+}));
+
+app.get('/robots.txt', (req, res) => {
+  const bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'Googlebot'];
+  res.type('text/plain').send(
+    `User-agent: *\nAllow: /\nDisallow: /desk\nDisallow: /search\nDisallow: /card\n\n` +
+      bots.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /desk\n`).join('\n') +
+      `\nSitemap: ${SITE_URL}/sitemap.xml\n`
+  );
+});
+
+app.get('/sitemap.xml', wrap(async (req, res) => {
+  const projects = await db.listProjects();
+  const o = content.offers();
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = [
+    ['/', '1.0'], ['/pricing', '0.9'], ['/services', '0.9'], ['/how-i-work', '0.8'], ['/faq', '0.8'], ['/work', '0.8'], ['/contact', '0.8'], ['/fr', '0.8'], ['/about', '0.6'], ['/archive', '0.3'],
+    ...o.landings.map((l) => ['/for/' + l.slug, '0.9']),
+    ...projects.map((p) => [`/work/${p.slug}`, p.parent ? '0.5' : '0.7'])
+  ];
+  res.type('application/xml').send(
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+      urls.map(([u, pr]) => `  <url><loc>${SITE_URL}${u}</loc><lastmod>${today}</lastmod><priority>${pr}</priority></url>`).join('\n') +
+      '\n</urlset>\n'
+  );
+}));
+
 /* ---------- pages ---------- */
 
 app.get('/', track, wrap(async (req, res) => {
@@ -131,6 +363,20 @@ app.get('/work/:slug', track, wrap(async (req, res, next) => {
     description: project.summary,
     p: project,
     cat: content.category(project.category),
+    jsonld: graph(
+      {
+        '@type': 'CreativeWork',
+        name: project.title,
+        headline: project.short,
+        description: project.summary,
+        url: SITE_URL + '/work/' + project.slug,
+        creator: { '@id': SITE_URL + '/#person' },
+        dateCreated: String(project.year),
+        keywords: (project.stack || []).concat(project.sectors || []).join(', '),
+        image: (project.shots || []).slice(0, 3).map((x) => SITE_URL + '/img/shots/' + x.file)
+      },
+      crumbLd([['Home', '/'], ['Work', '/work'], [project.short, '/work/' + project.slug]])
+    ),
     parent: project.parent ? all.find((x) => x.slug === project.parent) || null : null,
     modules: (project.modules || []).map((m) => all.find((x) => x.slug === m)).filter(Boolean),
     prev: i > 0 ? all[i - 1] : null,
@@ -379,20 +625,6 @@ app.get('/healthz', (req, res) => {
   const s = db.status();
   res.json({ ok: true, database: s.ready ? 'connected' : 'fallback', projects: content.projects().length });
 });
-
-app.get('/robots.txt', (req, res) => {
-  res.type('text/plain').send(`User-agent: *\nDisallow: /desk\nSitemap: ${SITE_URL}/sitemap.xml\n`);
-});
-
-app.get('/sitemap.xml', wrap(async (req, res) => {
-  const projects = await db.listProjects();
-  const urls = ['/', '/services', '/work', '/about', '/archive', '/contact', ...projects.map((p) => `/work/${p.slug}`)];
-  res.type('application/xml').send(
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-      urls.map((u) => `  <url><loc>${SITE_URL}${u}</loc></url>`).join('\n') +
-      '\n</urlset>\n'
-  );
-}));
 
 app.use((req, res) => {
   res.status(404).render('404', { title: 'Not found' });

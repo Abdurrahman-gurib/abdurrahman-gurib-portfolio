@@ -1,0 +1,47 @@
+<%- include('partials/head') %>
+<section class="page-top dark-top">
+  <div class="wrap">
+    <p class="kicker">How I work</p>
+    <h1>What happens after you call me</h1>
+    <p>Hiring a freelancer should not be a gamble. This is the same sequence on every project, from a snack's website to a system used by a whole company.</p>
+    <div class="acts">
+      <a class="btn light" href="/contact">Book the free first call</a>
+      <a class="btn ghost" href="/pricing">See prices</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><div><h2>Six steps, in order</h2></div></div>
+    <ol class="steps long">
+      <% offers.steps.forEach(function (s) { %><li data-rise><div><h3><%= s.title %> <small><%= s.time %></small></h3><p><%= s.text %></p></div></li><% }) %>
+    </ol>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <div class="head"><div><h2>What you can hold me to</h2></div></div>
+    <ul class="promises">
+      <% offers.promises.forEach(function (x) { %><li data-rise><h3><%= x.title %></h3><p><%= x.text %></p></li><% }) %>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><div><h2>What stays in place after launch</h2></div></div>
+    <ol class="steps long">
+      <% profile.afterLaunch.forEach(function (s) { %><li data-rise><div><h3><%= s.title %></h3><p><%= s.text %></p></div></li><% }) %>
+    </ol>
+  </div>
+</section>
+
+<section class="ask">
+  <div class="wrap">
+    <div><h2>Ready to talk about your business?</h2><p>The first call is free and there is no obligation after it.</p></div>
+    <a class="btn" href="/contact">Start a conversation</a>
+  </div>
+</section>
+<%- include('partials/foot') %>

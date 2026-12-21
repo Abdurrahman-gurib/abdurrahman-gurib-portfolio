@@ -80,3 +80,7 @@ abdurrahmangurib@gmail.com
 ## Site assistant, search and back office
 
 The "Ask about my work" assistant answers from the content of this site. Set `OPENAI_API_KEY` (and optionally `OPENAI_MODEL`) in the environment to have the OpenAI API write the answers; without it the assistant answers from a keyword match. Every question, every search and every enquiry (with up to four attached files) is kept in PostgreSQL and listed at `/desk`, with the service and projects each one points to.
+
+## Prices, packages and search pages
+
+`data/offers.json` holds the starting prices, the three packages, the steps of a project, the questions and answers, the French page and the service pages under `/for/...`. Change a number there and the pricing page, project pages, assistant, `llms.txt` and the structured data for search engines all follow. The one-page PDF at `public/files/Abdurrahman-Gurib-Services.pdf` is a print of `/card`.

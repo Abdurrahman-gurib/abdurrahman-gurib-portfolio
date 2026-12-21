@@ -1,0 +1,78 @@
+<%- include('partials/head') %>
+<section class="page-top dark-top" lang="fr">
+  <div class="wrap">
+    <p class="kicker"><%= fr.title %></p>
+    <h1><%= fr.h1 %></h1>
+    <p><%= fr.lede %></p>
+    <div class="acts">
+      <a class="btn light" href="/contact"><%= fr.cta %></a>
+      <a class="btn ghost" href="<%= profile.whatsappUrl %>">WhatsApp <%= profile.phone %></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" lang="fr">
+  <div class="wrap">
+    <div class="head"><div><h2><%= fr.packagesTitle %></h2></div></div>
+    <div class="packs">
+      <% fr.packages.forEach(function (k) { %>
+      <article data-rise>
+        <h3><%= k.name %></h3>
+        <p class="pack-who"><%= k.who %></p>
+        <p class="pack-from"><small>à partir de</small> <b><%= frMoney(k.from) %></b></p>
+        <p class="pack-time"><%= k.time %></p>
+        <ul><% k.includes.forEach(function (x) { %><li><%= x %></li><% }) %></ul>
+        <a class="btn" href="/contact?looking=<%= encodeURIComponent(k.name) %>"><%= fr.cta %></a>
+      </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" lang="fr">
+  <div class="wrap">
+    <div class="head"><div><h2><%= fr.pricesTitle %></h2><p><%= fr.priceNote %></p></div></div>
+    <ul class="plist">
+      <% offers.prices.forEach(function (x) { %>
+      <li data-rise>
+        <div><h3><%= fr.priceNames[x.key] || x.name %></h3></div>
+        <p class="plist-from"><small>à partir de</small> <b><%= frMoney(x.from) %></b><% if (fr.units[x.unit]) { %> <span><%= fr.units[x.unit] %></span><% } %></p>
+        <a href="/contact?looking=<%= encodeURIComponent(fr.priceNames[x.key] || x.name) %>">Demander un devis</a>
+      </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<section class="band" lang="fr">
+  <div class="wrap">
+    <div class="head"><div><h2><%= fr.stepsTitle %></h2></div></div>
+    <ol class="steps long">
+      <% fr.steps.forEach(function (s) { %><li data-rise><div><h3><%= s.title %></h3><p><%= s.text %></p></div></li><% }) %>
+    </ol>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div class="head"><div><h2 lang="fr"><%= fr.workTitle %></h2></div><a class="more" href="/work" lang="fr"><%= fr.workLink %></a></div>
+    <div class="mods">
+      <% picks.forEach(function (m, i) { var ms = (m.shots || []).find(function (x) { return !x.phone; }); %>
+      <a href="/work/<%= m.slug %>">
+        <% if (ms) { %><img src="/img/shots/<%= ms.file %>" alt="<%= ms.caption %>" loading="lazy" width="<%= ms.w || 1440 %>" height="<%= ms.h || 900 %>"><% } %>
+        <span class="svc-no"><%= String(i + 1).padStart(2, '0') %></span>
+        <h3><%= m.short %></h3>
+        <p><%= m.oneLine %></p>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="ask" lang="fr">
+  <div class="wrap">
+    <div><h2><%= fr.ask %></h2><p><%= fr.askText %></p></div>
+    <a class="btn" href="/contact"><%= fr.cta %></a>
+  </div>
+</section>
+<%- include('partials/foot') %>

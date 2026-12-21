@@ -1,0 +1,22 @@
+<%- include('partials/head') %>
+<section class="page-top dark-top">
+  <div class="wrap">
+    <p class="kicker">Questions and answers</p>
+    <h1>What businesses ask before they hire me</h1>
+    <p>Short, direct answers. If yours is not here, ask it on WhatsApp or through the form.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="faq open">
+      <% faq.forEach(function (q) { %><article data-rise><h2><%= q.q %></h2><p><%= q.a %></p></article><% }) %>
+    </div>
+  </div>
+</section>
+<section class="ask">
+  <div class="wrap">
+    <div><h2>Still have a question?</h2><p>I answer personally, usually within a working day.</p></div>
+    <a class="btn" href="/contact">Ask me directly</a>
+  </div>
+</section>
+<%- include('partials/foot') %>

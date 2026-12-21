@@ -1,0 +1,72 @@
+<%- include('partials/head') %>
+<section class="page-top dark-top">
+  <div class="wrap">
+    <p class="kicker">Pricing</p>
+    <h1>Clear prices, whatever the size of your business</h1>
+    <p>Pick the package nearest to you, or go straight to the price list. Every project starts with a free call and a price fixed in writing.</p>
+    <div class="acts">
+      <a class="btn light" href="/contact">Ask for a quote</a>
+      <a class="btn ghost" href="<%= profile.whatsappUrl %>">WhatsApp <%= profile.phone %></a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><div><h2>Three packages by size of business</h2><p>Each one is a starting point. What you actually get is written in your proposal.</p></div></div>
+    <div class="packs">
+      <% offers.packages.forEach(function (k) { %>
+      <article id="<%= k.key %>" data-rise>
+        <h3><%= k.name %></h3>
+        <p class="pack-who"><%= k.who %></p>
+        <p class="pack-from"><small>from</small> <b><%= money(k.from) %></b></p>
+        <p class="pack-time"><%= k.time %></p>
+        <ul><% k.includes.forEach(function (x) { %><li><%= x %></li><% }) %></ul>
+        <% var ex = k.examples.filter(function (s) { return bySlug[s]; }); if (ex.length) { %>
+        <p class="pack-ex"><b>Already built:</b> <% ex.forEach(function (s, i) { %><a href="/work/<%= s %>"><%= bySlug[s].short %></a><%= i < ex.length - 1 ? ', ' : '' %><% }) %></p>
+        <% } %>
+        <a class="btn" href="/contact?looking=<%= encodeURIComponent(k.name + ' package') %>">Ask about this package</a>
+      </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="list">
+  <div class="wrap">
+    <div class="head"><div><h2>Price list</h2><p><%= offers.priceNote %></p></div></div>
+    <ul class="plist">
+      <% offers.prices.forEach(function (x) { %>
+      <li id="<%= x.key %>" data-rise>
+        <div><h3><%= x.name %></h3><p><%= x.line %></p></div>
+        <p class="plist-from"><small>from</small> <b><%= money(x.from) %></b><% if (x.unit !== 'one off') { %> <span><%= x.unit %></span><% } %></p>
+        <a href="/contact?looking=<%= encodeURIComponent(x.name) %>">Get a quote</a>
+      </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <div class="head"><div><h2>What every price includes</h2></div><a class="more" href="/how-i-work">How a project runs</a></div>
+    <ul class="promises">
+      <% offers.promises.forEach(function (x) { %><li data-rise><h3><%= x.title %></h3><p><%= x.text %></p></li><% }) %>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><div><h2>Questions about cost</h2></div><a class="more" href="/faq">All questions</a></div>
+    <div class="faq"><% faq.forEach(function (q) { %><details data-rise><summary><%= q.q %></summary><p><%= q.a %></p></details><% }) %></div>
+  </div>
+</section>
+
+<section class="ask">
+  <div class="wrap">
+    <div><h2>Not on the list?</h2><p>Describe what you need in a few lines, attach a photo or a file if it helps, and I will price it.</p></div>
+    <a class="btn" href="/contact">Request a quote</a>
+  </div>
+</section>
+<%- include('partials/foot') %>

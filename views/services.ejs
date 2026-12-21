@@ -6,6 +6,7 @@
     <p><%= services.intro %></p>
     <div class="acts">
       <a class="btn light" href="/contact">Tell me what you need</a>
+      <a class="btn ghost" href="/pricing">See prices</a>
       <a class="btn ghost" href="<%= profile.whatsappUrl %>">WhatsApp <%= profile.phone %></a>
     </div>
   </div>
@@ -28,6 +29,9 @@
         <span class="svc-no"><%= String(n).padStart(2, '0') %></span>
         <h3><%= s.title %></h3>
         <p><%= s.line %></p>
+        <% var prs = offers.prices.filter(function (x) { return x.service === s.key; }); if (prs.length) { %>
+        <ul class="svc-prices"><% prs.forEach(function (x) { %><li><a href="/pricing#<%= x.key %>"><%= x.name %></a> <b>from <%= money(x.from) %><%= x.unit !== 'one off' ? ' ' + x.unit : '' %></b></li><% }) %></ul>
+        <% } %>
         <% var seen = (s.seen || []).filter(function (k) { return bySlug[k]; }); if (seen.length) { %>
         <div class="svc-seen">
           <b>See it done</b>

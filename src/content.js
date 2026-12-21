@@ -15,18 +15,28 @@ function load() {
   if (cache) return cache;
   const profile = read('profile.json');
   const archive = read('archive.json');
-  const projects = read('projects.json').map((p, i) => ({
-    ...p,
-    position: i + 1,
-    ref: p.ref || `AG-${String(i + 1).padStart(3, '0')}`
-  }));
+  const offers = read('offers.json');
+  const freelance = new Set(offers.freelance || []);
+  const priceByKey = Object.fromEntries(offers.prices.map((x) => [x.key, x]));
+  const projects = read('projects.json').map((p, i) => {
+    // Projects delivered as freelance work sit with the other client projects.
+    const own = freelance.has(p.slug) || freelance.has(p.parent);
+    const priceKey = offers.projectPrice[p.slug] || (p.parent && offers.projectPrice[p.parent]) || null;
+    return {
+      ...p,
+      category: own ? 'client' : p.category,
+      price: priceKey ? priceByKey[priceKey] : null,
+      position: i + 1,
+      ref: p.ref || `AG-${String(i + 1).padStart(3, '0')}`
+    };
+  });
   const services = read('services.json');
-  cache = { profile, archive, projects, services };
+  cache = { profile, archive, projects, services, offers };
   return cache;
 }
 
 const CATEGORIES = [
-  { key: 'client', label: 'Freelance projects', blurb: 'Built by me, on my own account, for local businesses.' },
+  { key: 'client', label: 'Freelance and client projects', blurb: 'Built and delivered by me for businesses in Mauritius, from a family restaurant to the workshop, kitchens and outlets of an adventure park.' },
   { key: 'valle', label: 'Work projects, Vallé Advenature Park', blurb: 'Systems I design and build as the park\'s Lead Software Engineer. Shown with care: no operating data.' },
   { key: 'demo', label: 'Security and compliance', blurb: 'Working demonstrations on synthetic data, and security tools.' },
   { key: 'ai', label: 'AI and data', blurb: 'Applied machine learning and MSc work.' },
@@ -38,6 +48,7 @@ module.exports = {
   archive: () => load().archive,
   projects: () => load().projects,
   services: () => load().services,
+  offers: () => load().offers,
   categories: () => CATEGORIES,
   category: (key) => CATEGORIES.find((c) => c.key === key) || null
 };

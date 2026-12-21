@@ -32,11 +32,32 @@
     </ul>
     <a href="/qr.png" title="Open the QR code for this portfolio"><img src="/qr.svg" alt="QR code that opens this portfolio" width="84" height="84"></a>
   </div>
+  <div class="wrap foot-more">
+    <div>
+      <b>Find your way</b>
+      <ul>
+        <li><a href="/pricing">Pricing and packages</a></li>
+        <li><a href="/how-i-work">How I work</a></li>
+        <li><a href="/faq">Questions and answers</a></li>
+        <li><a href="/work">All projects</a></li>
+        <li><a href="/archive">Code archive</a></li>
+        <li><a href="/files/Abdurrahman-Gurib-Services.pdf">Services and prices (PDF)</a></li>
+        <li><a href="/fr" lang="fr">Version française</a></li>
+      </ul>
+    </div>
+    <div>
+      <b>What businesses ask me for</b>
+      <ul class="two">
+        <% offers.landings.forEach(function (l) { %><li><a href="/for/<%= l.slug %>"><%= l.title %></a></li><% }) %>
+      </ul>
+    </div>
+  </div>
   <div class="wrap legal">
     <p>&copy; 2016 to <%= year %> <%= profile.name %>. All rights reserved.</p>
     <p><%= services.credit %></p>
   </div>
 </footer>
+<a class="wa" href="<%= profile.whatsappUrl %>?text=<%= encodeURIComponent('Hello Abdurrahman, I saw your portfolio and I have a project to discuss.') %>" rel="noopener" aria-label="Message Abdurrahman on WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 4h18v13H10l-5 4v-4H3Z"/></svg><span>WhatsApp</span></a>
 <button class="chat-open" type="button" aria-controls="chat" aria-expanded="false">Ask about my work</button>
 <section id="chat" class="chat" aria-label="Questions about Abdurrahman's work" hidden>
   <header>

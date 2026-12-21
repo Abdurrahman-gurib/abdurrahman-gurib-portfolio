@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title><%= title %> | <%= profile.shortName %></title>
+<link rel="icon" href="/img/mark.svg?v=<%= v %>" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css?v=<%= v %>">
+</head>
+<body class="sheet-body">
+<main class="sheet">
+  <header>
+    <img src="/img/mark.svg" alt="" width="54" height="54">
+    <div>
+      <h1><%= profile.shortName %></h1>
+      <p>Freelance software engineer, <%= profile.location %></p>
+    </div>
+    <img class="sheet-qr" src="/qr.svg" alt="QR code that opens the portfolio" width="96" height="96">
+  </header>
+  <p class="sheet-lede">Websites, booking, point of sale, restaurant, garage and fleet systems, staff tools, mobile apps, WhatsApp and AI assistants, security and networks. For any business in Mauritius, at a price fixed in writing.</p>
+  <div class="sheet-packs">
+    <% offers.packages.forEach(function (k) { %>
+    <section><h2><%= k.name %></h2><p class="pack-from"><small>from</small> <b><%= money(k.from) %></b></p><p><%= k.who %></p><p class="soft"><%= k.time %></p></section>
+    <% }) %>
+  </div>
+  <h2 class="sheet-h">Starting prices</h2>
+  <ul class="sheet-list">
+    <% offers.prices.forEach(function (x) { %><li><span><%= x.name %></span><b><%= money(x.from) %><%= x.unit !== 'one off' ? ' ' + x.unit : '' %></b></li><% }) %>
+  </ul>
+  <h2 class="sheet-h">How it goes</h2>
+  <ol class="sheet-steps"><% offers.steps.forEach(function (s) { %><li><b><%= s.title %>.</b> <%= s.text.split('. ')[0].replace(/\.$/, '') %>.</li><% }) %></ol>
+  <footer>
+    <p><b>WhatsApp or phone</b> <%= profile.phone %></p>
+    <p><b>Email</b> <%= profile.email %></p>
+    <p><b>Portfolio</b> <%= site.replace(/^https?:\/\//, '') %></p>
+  </footer>
+</main>
+</body>
+</html>

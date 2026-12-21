@@ -1,0 +1,852 @@
+{
+  "note": "Starting prices in Mauritian rupees. Edit the numbers here and every page, the assistant and the search engine data follow.",
+  "currency": "Rs",
+  "priceNote": "Starting prices in Mauritian rupees for work in Mauritius. Your exact price is written in a proposal after a free first call, and it does not change unless you change the scope.",
+  "freelance": [
+    "valle-garage",
+    "valle-fnb-connect",
+    "valle-park-website",
+    "valle-finance-connect-taxi-commission",
+    "valle-finance-connect-taxi-pr"
+  ],
+  "packages": [
+    {
+      "key": "small",
+      "name": "Small business",
+      "who": "A shop, snack, salon, garage, guesthouse or a business run by its owner.",
+      "from": 25000,
+      "time": "1 to 3 weeks",
+      "includes": [
+        "A website with your services, prices, photos and map",
+        "WhatsApp and call buttons on every page",
+        "Online booking or ordering if you need it",
+        "A simple back office you edit yourself",
+        "Set up on Google so customers nearby find you",
+        "One month of support after launch"
+      ],
+      "examples": [
+        "volcan-restaurant",
+        "bello-grill-burgers",
+        "fayyaz-autos"
+      ]
+    },
+    {
+      "key": "growing",
+      "name": "Growing company",
+      "who": "A restaurant with several outlets, a workshop with a fleet, a tour or transport company, a team of 5 to 50.",
+      "from": 90000,
+      "time": "4 to 10 weeks",
+      "includes": [
+        "One system built around how your staff already work",
+        "Point of sale, stock, bookings, fleet or requests, as needed",
+        "A sign-in and a screen for each role",
+        "Reports and Excel exports for the owner and the accountant",
+        "Works on phone, tablet and computer",
+        "Staff training and three months of support"
+      ],
+      "examples": [
+        "valle-garage",
+        "valle-fnb-connect",
+        "valle-park-website-booking"
+      ]
+    },
+    {
+      "key": "large",
+      "name": "Large organisation",
+      "who": "A hotel, a group, a factory, a park or a company with several departments.",
+      "from": 250000,
+      "time": "From 3 months, delivered module by module",
+      "includes": [
+        "Several connected modules: operations, finance, HR, fleet, guests",
+        "Connections to your payment, accounting or door systems",
+        "Roles, approvals and a record of who changed what",
+        "Nightly backups, automated tests and a release process",
+        "Security review of the systems you already run",
+        "A support agreement with agreed response times"
+      ],
+      "examples": [
+        "valle-park-management",
+        "valle-connect",
+        "valle-finance-connect"
+      ]
+    }
+  ],
+  "prices": [
+    {
+      "key": "site",
+      "service": "web",
+      "name": "Company or brand website",
+      "from": 25000,
+      "unit": "one off",
+      "line": "Up to eight pages, your photos and prices, contact and map, set up on Google."
+    },
+    {
+      "key": "restaurant-site",
+      "service": "web",
+      "name": "Restaurant, bar or outlet website",
+      "from": 30000,
+      "unit": "one off",
+      "line": "Menu in several languages, photos, opening hours, table booking and a QR code for the tables."
+    },
+    {
+      "key": "booking",
+      "service": "booking",
+      "name": "Online booking and reservations",
+      "from": 45000,
+      "unit": "one off",
+      "line": "Live availability, confirmation by email or WhatsApp, QR pass and a desk screen for staff."
+    },
+    {
+      "key": "shop",
+      "service": "web",
+      "name": "Online shop",
+      "from": 60000,
+      "unit": "one off",
+      "line": "Catalogue, basket, checkout, delivery or collection and stock that goes down as you sell."
+    },
+    {
+      "key": "pos",
+      "service": "pos",
+      "name": "Point of sale and stock",
+      "from": 55000,
+      "unit": "one off",
+      "line": "Till screen, receipts, stock, daily cash-up and sales reports for one outlet."
+    },
+    {
+      "key": "restaurant",
+      "service": "pos",
+      "name": "Restaurant management system",
+      "from": 90000,
+      "unit": "one off",
+      "line": "Till, kitchen orders, recipes, store, requisitions, closing and reports across outlets."
+    },
+    {
+      "key": "garage",
+      "service": "fleet",
+      "name": "Garage and workshop system",
+      "from": 120000,
+      "unit": "one off",
+      "line": "Job cards, mechanic assessments, spare parts store, vehicle history and inspection checklists."
+    },
+    {
+      "key": "fuel",
+      "service": "fleet",
+      "name": "Fuel management",
+      "from": 45000,
+      "unit": "one off",
+      "line": "Fuel deliveries, issues per vehicle, tank levels, meter readings and consumption reports."
+    },
+    {
+      "key": "wheels",
+      "service": "fleet",
+      "name": "Wheel and tyre management",
+      "from": 35000,
+      "unit": "one off",
+      "line": "Every tyre tracked from purchase to scrap, with position, rotation and distance run."
+    },
+    {
+      "key": "fleet",
+      "service": "fleet",
+      "name": "Fleet and heavy vehicle management",
+      "from": 80000,
+      "unit": "one off",
+      "line": "Vehicle register, vehicle out and in, drivers, servicing due, documents and transport requests."
+    },
+    {
+      "key": "internal",
+      "service": "internal",
+      "name": "Staff tools: HR requests, IT desk, incidents, planning",
+      "from": 60000,
+      "unit": "one off",
+      "line": "Requests with approvals, a board for the team and reports for the manager."
+    },
+    {
+      "key": "commission",
+      "service": "payments",
+      "name": "Commission and partner statements",
+      "from": 70000,
+      "unit": "one off",
+      "line": "Taxi, agent or tour operator commission, statements and bank payment files."
+    },
+    {
+      "key": "mobile",
+      "service": "mobile",
+      "name": "Mobile app for Android and iPhone",
+      "from": 150000,
+      "unit": "one off",
+      "line": "One app for both stores, with sign-in, notifications and your back office behind it."
+    },
+    {
+      "key": "erp",
+      "service": "erp",
+      "name": "Accounting, payroll and ERP connections",
+      "from": 120000,
+      "unit": "one off",
+      "line": "Your sales, stock and staff data sent to the accounting or payroll system you already use."
+    },
+    {
+      "key": "whatsapp",
+      "service": "whatsapp",
+      "name": "WhatsApp assistant",
+      "from": 35000,
+      "unit": "one off",
+      "line": "Answers common questions, takes bookings and hands over to a person when needed."
+    },
+    {
+      "key": "ai",
+      "service": "ai",
+      "name": "AI assistant or data dashboard",
+      "from": 45000,
+      "unit": "one off",
+      "line": "A chatbot trained on your own content, or a dashboard that reads your figures."
+    },
+    {
+      "key": "security",
+      "service": "security",
+      "name": "Security check of a website or system",
+      "from": 20000,
+      "unit": "one off",
+      "line": "A written report of what is exposed, how serious it is and how to fix it."
+    },
+    {
+      "key": "network",
+      "service": "infra",
+      "name": "Network, Wi-Fi, CCTV and access control",
+      "from": 15000,
+      "unit": "plus equipment",
+      "line": "Site visit, plan, installation and a drawing of what was installed."
+    },
+    {
+      "key": "support",
+      "service": "devops",
+      "name": "Monthly support and hosting",
+      "from": 5000,
+      "unit": "per month",
+      "line": "Hosting, nightly backups, updates, small changes and a phone number that answers."
+    },
+    {
+      "key": "hour",
+      "service": "consult",
+      "name": "Advice, audit or taking over existing code",
+      "from": 1500,
+      "unit": "per hour",
+      "line": "A second opinion, a rescue of a stalled project or a review before you sign with a supplier."
+    }
+  ],
+  "projectPrice": {
+    "valle-garage": "garage",
+    "valle-garage-mechanic": "garage",
+    "valle-garage-store": "garage",
+    "valle-garage-checklist": "garage",
+    "valle-garage-admin": "garage",
+    "valle-garage-fuel": "fuel",
+    "valle-garage-wheels": "wheels",
+    "valle-garage-vehicles": "fleet",
+    "valle-transport-planner": "fleet",
+    "valle-fnb-connect": "restaurant",
+    "valle-fnb-connect-pos": "pos",
+    "valle-fnb-connect-store": "pos",
+    "valle-park-website-public-site": "site",
+    "valle-park-website-booking": "booking",
+    "valle-park-website-le-chamouze": "restaurant-site",
+    "valle-park-website-la-bigarade": "restaurant-site",
+    "valle-park-website-le-palmiste": "restaurant-site",
+    "valle-park-website-kazmael": "restaurant-site",
+    "valle-finance-connect-taxi-commission": "commission",
+    "valle-finance-connect-taxi-pr": "commission",
+    "volcan-restaurant": "restaurant-site",
+    "bello-grill-burgers": "restaurant-site",
+    "fayyaz-autos": "site",
+    "south-gate-travel": "site",
+    "valle-connect": "internal",
+    "valle-team-planner": "internal",
+    "valle-whatsapp-concierge": "whatsapp"
+  },
+  "steps": [
+    {
+      "title": "Free first call",
+      "time": "Day 1",
+      "text": "By phone, WhatsApp or at your premises anywhere in Mauritius. You explain how the business runs today and what is slowing it down. It costs nothing and commits you to nothing."
+    },
+    {
+      "title": "Written proposal",
+      "time": "Within 3 working days",
+      "text": "One document in plain language: what I will build, what is not included, the price, the dates and what I need from you. The price is fixed for that scope."
+    },
+    {
+      "title": "Deposit and start",
+      "time": "On signature",
+      "text": "Work starts on a 40 percent deposit. The rest is split between the first working version and handover, so you never pay everything before you have seen it work."
+    },
+    {
+      "title": "A working version every week",
+      "time": "Every week",
+      "text": "You get a private link to open on your own phone, with your own menu, stock or prices in it. You say what is wrong and I change it while it is still cheap to change."
+    },
+    {
+      "title": "Launch and training",
+      "time": "Launch week",
+      "text": "I train the people who will use it on their own screens, stay available during the first days of real use and leave a short written guide."
+    },
+    {
+      "title": "Support afterwards",
+      "time": "From launch",
+      "text": "Support is included for the period in your package. After that you choose a monthly agreement or call me when you need a change. The code and the data stay yours."
+    }
+  ],
+  "promises": [
+    {
+      "title": "A fixed price in writing",
+      "text": "No hourly meter running in the background. If the scope changes, you see the new price before the work is done."
+    },
+    {
+      "title": "You own the result",
+      "text": "The code, the domain, the accounts and the data are in your name and can be handed to anyone you choose."
+    },
+    {
+      "title": "One person, reachable",
+      "text": "The person you speak to is the person who writes the code. I answer on WhatsApp and by phone, in English, French or Creole."
+    },
+    {
+      "title": "Built to be looked after",
+      "text": "Nightly backups, tests before each release and a record of every change, on small projects as on large ones."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much does a website cost in Mauritius?",
+      "a": "A company website from Abdurrahman Gurib starts at Rs 25,000. A restaurant or outlet website with a menu and table booking starts at Rs 30,000, and an online shop at Rs 60,000. The exact price is written in a proposal after a free first call."
+    },
+    {
+      "q": "How much does a point of sale system cost?",
+      "a": "A point of sale with stock and daily cash-up for one outlet starts at Rs 55,000. A full restaurant management system with kitchen orders, recipes, store and reports across outlets starts at Rs 90,000."
+    },
+    {
+      "q": "Do you work with small businesses or only large companies?",
+      "a": "Both. The smallest jobs are a website for a snack or a salon. The largest is a set of connected systems used every day by an adventure park. There are three packages: small business, growing company and large organisation."
+    },
+    {
+      "q": "Where are you based and where do you work?",
+      "a": "Surinam, in the south of Mauritius. I travel to clients across the island, from Port Louis and Ebene to Grand Baie, Flacq, Mahebourg and the west coast, and I work remotely for clients abroad."
+    },
+    {
+      "q": "How long does a project take?",
+      "a": "A website takes one to three weeks. A system for a growing company takes four to ten weeks. Larger systems are delivered module by module, with the first module in use within about a month."
+    },
+    {
+      "q": "How do I pay?",
+      "a": "A 40 percent deposit to start, a second payment when the first working version is in your hands, and the balance at handover. Payment is by bank transfer."
+    },
+    {
+      "q": "Who owns the code and the data?",
+      "a": "You do. The source code sits in a private repository that is handed over to you, and your data exports to Excel or CSV at any time."
+    },
+    {
+      "q": "What happens after the launch?",
+      "a": "Support is included for one to three months depending on the package. After that, monthly support and hosting starts at Rs 5,000, or you call me only when you need a change."
+    },
+    {
+      "q": "Can you take over a system that another developer left unfinished?",
+      "a": "Yes. I start with a paid review of the code, tell you what can be kept and what should be rebuilt, and give a price for finishing it."
+    },
+    {
+      "q": "Can you connect to the tools I already use?",
+      "a": "Usually yes: accounting and payroll software, payment gateways, receipt printers, turnstiles, cameras, WhatsApp and Excel sheets. I confirm it in the proposal before you pay anything."
+    },
+    {
+      "q": "Do you build mobile apps?",
+      "a": "Yes, one app for both Android and iPhone, starting at Rs 150,000 with its back office. Many businesses are better served by a web system that works on a phone, and I will say so when that is the case."
+    },
+    {
+      "q": "What languages do you work in?",
+      "a": "English, French and Mauritian Creole for meetings, training and the screens themselves. Websites can be published in several languages."
+    }
+  ],
+  "landings": [
+    {
+      "slug": "freelance-software-developer-mauritius",
+      "title": "Freelance software developer in Mauritius",
+      "h1": "A freelance software developer in Mauritius for any size of business",
+      "answer": "Abdurrahman Gurib is a freelance software engineer based in Surinam, Mauritius. He builds websites, booking systems, point of sale, fleet and garage systems, staff tools and mobile apps for businesses of any size, at a fixed price agreed in writing. Websites start at Rs 25,000 and business systems at Rs 55,000.",
+      "price": "site",
+      "includes": [
+        "A free first call and a written proposal",
+        "One engineer from design to deployment",
+        "A working version to try every week",
+        "Staff training in English, French or Creole",
+        "Code and data that belong to you",
+        "Support after launch"
+      ],
+      "projects": [
+        "valle-garage",
+        "valle-fnb-connect",
+        "volcan-restaurant",
+        "valle-park-website-booking"
+      ],
+      "faq": [
+        0,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "slug": "web-developer-mauritius",
+      "title": "Web developer in Mauritius: websites that bring in customers",
+      "h1": "Website design and development in Mauritius",
+      "answer": "A business website built by Abdurrahman Gurib starts at Rs 25,000 and is ready in one to three weeks. It includes your services, prices, photos, map, WhatsApp and call buttons, and a back office so your own team edits the content. It is set up on Google so customers searching nearby can find you.",
+      "price": "site",
+      "includes": [
+        "Design made for your trade, not a template",
+        "Fast on a phone on mobile data",
+        "English and French, more on request",
+        "Contact, map, WhatsApp and call buttons",
+        "Google Business Profile and search set up",
+        "A back office you edit yourself"
+      ],
+      "projects": [
+        "volcan-restaurant",
+        "bello-grill-burgers",
+        "fayyaz-autos",
+        "south-gate-travel"
+      ],
+      "faq": [
+        0,
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "slug": "restaurant-website-mauritius",
+      "title": "Restaurant website and online menu in Mauritius",
+      "h1": "Restaurant, bar and snack websites in Mauritius",
+      "answer": "A restaurant website with a menu in several languages, photos, opening hours and table booking starts at Rs 30,000. Abdurrahman Gurib has built the sites for Volcan Restaurant, Bello Grill and Burgers and the four food outlets of an adventure park: Le Chamouzé, La Bigarade, Le Palmiste and the Kazmaël bar.",
+      "price": "restaurant-site",
+      "includes": [
+        "Menu with prices your staff update",
+        "Table booking with confirmation",
+        "QR code for the tables",
+        "Photo gallery and map",
+        "WhatsApp ordering or takeaway",
+        "Shown on Google Maps and search"
+      ],
+      "projects": [
+        "volcan-restaurant",
+        "valle-park-website-le-chamouze",
+        "valle-park-website-la-bigarade",
+        "valle-park-website-kazmael",
+        "bello-grill-burgers"
+      ],
+      "faq": [
+        0,
+        4,
+        7,
+        11
+      ]
+    },
+    {
+      "slug": "restaurant-management-system-mauritius",
+      "title": "Restaurant management system in Mauritius",
+      "h1": "Restaurant management system: till, kitchen, stock and closing",
+      "answer": "A restaurant management system from Abdurrahman Gurib starts at Rs 90,000. It covers the cashier till, kitchen orders, recipes and food cost, the main store, requisitions from each outlet, the nightly closing and sales reports. It is already in daily use across the food outlets of an adventure park in Mauritius.",
+      "price": "restaurant",
+      "includes": [
+        "Till screen for cashiers and waiters",
+        "Stock per outlet and a main store",
+        "Requisitions with approval",
+        "Recipes and food cost",
+        "Nightly closing with cash count",
+        "Reports and Excel exports"
+      ],
+      "projects": [
+        "valle-fnb-connect",
+        "valle-fnb-connect-pos",
+        "valle-fnb-connect-store",
+        "valle-fnb-connect-closing"
+      ],
+      "faq": [
+        1,
+        4,
+        9,
+        7
+      ]
+    },
+    {
+      "slug": "pos-system-mauritius",
+      "title": "POS system in Mauritius for shops, restaurants and outlets",
+      "h1": "Point of sale and stock control in Mauritius",
+      "answer": "A point of sale system with stock, receipts and daily cash-up for one outlet starts at Rs 55,000. It runs on a tablet, a phone or a computer and gives the owner the day's takings on their own phone.",
+      "price": "pos",
+      "includes": [
+        "Fast till screen with your products",
+        "Receipts and a cash drawer",
+        "Stock that goes down as you sell",
+        "Low stock alerts",
+        "Cash-up per cashier and per day",
+        "Sales reports by product and by hour"
+      ],
+      "projects": [
+        "valle-fnb-connect-pos",
+        "valle-fnb-connect-closing",
+        "valle-fnb-connect-reports",
+        "valle-park-management-cashier-closing"
+      ],
+      "faq": [
+        1,
+        9,
+        6,
+        7
+      ]
+    },
+    {
+      "slug": "garage-management-system-mauritius",
+      "title": "Garage management system in Mauritius",
+      "h1": "Garage and workshop management system",
+      "answer": "A garage management system from Abdurrahman Gurib starts at Rs 120,000. It records each vehicle that comes in, the mechanic's assessment, the parts issued from the store, the work done and the inspection before it leaves. It is in daily use in the workshop of an adventure park in Mauritius, with apps for Android and iPhone.",
+      "price": "garage",
+      "includes": [
+        "Job card for every vehicle",
+        "Mechanic assessments with photos",
+        "Spare parts store with issues and returns",
+        "Vehicle history and costs",
+        "Inspection checklists",
+        "Reports for the workshop manager"
+      ],
+      "projects": [
+        "valle-garage",
+        "valle-garage-mechanic",
+        "valle-garage-store",
+        "valle-garage-checklist"
+      ],
+      "faq": [
+        4,
+        9,
+        6,
+        7
+      ]
+    },
+    {
+      "slug": "fuel-management-system-mauritius",
+      "title": "Fuel management system in Mauritius",
+      "h1": "Fuel management for fleets, sites and stations",
+      "answer": "A fuel management system starts at Rs 45,000. It records every delivery into the tank and every litre issued to a vehicle or machine, keeps the tank level up to date and shows consumption per vehicle, so missing fuel is seen the same day.",
+      "price": "fuel",
+      "includes": [
+        "Deliveries and tank levels",
+        "Fuel issued per vehicle and driver",
+        "Meter readings and consumption",
+        "Alerts when the tank runs low",
+        "Daily and monthly reports",
+        "Works on a phone at the pump"
+      ],
+      "projects": [
+        "valle-garage-fuel",
+        "valle-garage-vehicles",
+        "valle-garage"
+      ],
+      "faq": [
+        4,
+        9,
+        6,
+        7
+      ]
+    },
+    {
+      "slug": "fleet-management-system-mauritius",
+      "title": "Fleet, heavy vehicle and tyre management in Mauritius",
+      "h1": "Fleet management for vehicles, heavy machines and tyres",
+      "answer": "A fleet management system starts at Rs 80,000, and wheel and tyre tracking alone at Rs 35,000. It keeps a register of every vehicle and heavy machine, who took it out and when it came back, servicing that is due, documents that expire and each tyre from purchase to scrap.",
+      "price": "fleet",
+      "includes": [
+        "Register of vehicles and heavy machines",
+        "Vehicle out and in with the driver",
+        "Servicing and documents due",
+        "Tyres by position, rotation and distance",
+        "Transport requests and a dispatch desk",
+        "Costs per vehicle"
+      ],
+      "projects": [
+        "valle-garage-vehicles",
+        "valle-garage-wheels",
+        "valle-transport-planner",
+        "valle-transport-planner-fleet"
+      ],
+      "faq": [
+        4,
+        9,
+        6,
+        7
+      ]
+    },
+    {
+      "slug": "online-booking-system-mauritius",
+      "title": "Online booking system in Mauritius",
+      "h1": "Online booking for tours, activities, tables and appointments",
+      "answer": "An online booking system starts at Rs 45,000. Customers see live availability, book from their phone and receive a QR pass. Your staff get a calendar, a check-in screen and a record of what was paid. Abdurrahman Gurib has built booking for an adventure park, a boat tour operator and restaurants in Mauritius.",
+      "price": "booking",
+      "includes": [
+        "Live availability and prices",
+        "Confirmation by email or WhatsApp",
+        "QR pass scanned at arrival",
+        "Calendar and desk screen for staff",
+        "Deposits, balances and vouchers",
+        "Sales and occupancy reports"
+      ],
+      "projects": [
+        "valle-park-website-booking",
+        "valle-wave-booking",
+        "valle-wave-reservations",
+        "valle-park-management-check-in"
+      ],
+      "faq": [
+        4,
+        5,
+        9,
+        7
+      ]
+    },
+    {
+      "slug": "taxi-commission-system-mauritius",
+      "title": "Taxi and agent commission system in Mauritius",
+      "h1": "Commission for taxis, agents and tour operators",
+      "answer": "A commission system starts at Rs 70,000. The desk records which driver or agent brought each client, the system works out the commission and tax, finance approves it and a bank payment file is produced. Each driver gets a statement, and the sales team sees which taxis and hotels send the most business.",
+      "price": "commission",
+      "includes": [
+        "A card for every driver and agent",
+        "Commission entry at the desk",
+        "Approval by finance",
+        "Bank payment files",
+        "Statements per driver or operator",
+        "Dashboard of who brings the clients"
+      ],
+      "projects": [
+        "valle-finance-connect-taxi-commission",
+        "valle-finance-connect-taxi-pr",
+        "valle-finance-connect-statements"
+      ],
+      "faq": [
+        4,
+        9,
+        6,
+        7
+      ]
+    },
+    {
+      "slug": "mobile-app-developer-mauritius",
+      "title": "Mobile app developer in Mauritius",
+      "h1": "Mobile apps for Android and iPhone",
+      "answer": "A mobile app for Android and iPhone from Abdurrahman Gurib starts at Rs 150,000 including its back office. One code base serves both stores. Where a web system on the phone would do the same job for less, he will say so before you spend the money.",
+      "price": "mobile",
+      "includes": [
+        "One app for Android and iPhone",
+        "Sign-in and roles",
+        "Notifications",
+        "Published on both stores",
+        "Back office behind it"
+      ],
+      "projects": [
+        "valle-garage",
+        "valle-garage-mechanic",
+        "earthquake-alert-app",
+        "valle-wave-boarding"
+      ],
+      "faq": [
+        10,
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "slug": "hr-and-staff-software-mauritius",
+      "title": "HR requests, IT desk and staff software in Mauritius",
+      "h1": "Staff tools: HR requests, IT support, incidents and planning",
+      "answer": "Staff tools start at Rs 60,000. Leave and HR requests with approvals, an IT help desk, incident reports, meeting room booking and a team planner, each with a screen for the employee and one for the manager. They replace paper forms and WhatsApp groups with a record of who asked for what and when it was done.",
+      "price": "internal",
+      "includes": [
+        "Requests with approvals",
+        "IT tickets with status",
+        "Incident reports with photos",
+        "Room and resource booking",
+        "Team calendar and workload",
+        "Reports for managers"
+      ],
+      "projects": [
+        "valle-connect-hr-requests",
+        "valle-connect-it-support",
+        "valle-connect-incident-reporting",
+        "valle-team-planner"
+      ],
+      "faq": [
+        4,
+        9,
+        6,
+        7
+      ]
+    },
+    {
+      "slug": "whatsapp-chatbot-mauritius",
+      "title": "WhatsApp chatbot and AI assistant in Mauritius",
+      "h1": "WhatsApp and AI assistants for your business",
+      "answer": "A WhatsApp assistant starts at Rs 35,000 and an AI assistant trained on your own content at Rs 45,000. It answers the questions your staff answer twenty times a day, takes bookings and passes the conversation to a person when it should.",
+      "price": "whatsapp",
+      "includes": [
+        "Answers from your own prices and rules",
+        "Bookings and enquiries taken in chat",
+        "Hand over to a person",
+        "English, French and Creole",
+        "A console for your team",
+        "A record of every conversation"
+      ],
+      "projects": [
+        "valle-whatsapp-concierge",
+        "valle-wave-concierge",
+        "valle-park-website-live-chat"
+      ],
+      "faq": [
+        4,
+        9,
+        11,
+        7
+      ]
+    },
+    {
+      "slug": "cyber-security-and-it-support-mauritius",
+      "title": "Cyber security, network and IT support in Mauritius",
+      "h1": "Security checks, networks, CCTV and IT support",
+      "answer": "A security check of a website or system starts at Rs 20,000 and ends with a written report: what is exposed, how serious it is and how to fix it. Network, Wi-Fi, CCTV and access control work starts at Rs 15,000 plus equipment. Abdurrahman Gurib also builds his own security tools, shown below.",
+      "price": "security",
+      "includes": [
+        "Website and system security check",
+        "Written report with fixes",
+        "Network and Wi-Fi set up",
+        "CCTV and access control",
+        "Backups that are tested",
+        "Monthly IT support"
+      ],
+      "projects": [
+        "web-vulnerability-scanner",
+        "risklens",
+        "cyberguard-ai",
+        "evidenceledger"
+      ],
+      "faq": [
+        8,
+        9,
+        3,
+        7
+      ]
+    }
+  ],
+  "fr": {
+    "title": "Développeur freelance à Maurice",
+    "description": "Abdurrahman Gurib, ingénieur logiciel freelance à Maurice : sites web, réservation en ligne, caisse, gestion de restaurant, garage, flotte et applications mobiles. Prix fixes à partir de Rs 25 000.",
+    "h1": "Je construis les logiciels qui font tourner votre entreprise.",
+    "lede": "Ingénieur logiciel freelance basé à Surinam, dans le sud de Maurice. Sites web, réservation en ligne, caisse, gestion de restaurant, garage, flotte, outils pour le personnel et applications mobiles, pour les commerces comme pour les grandes entreprises.",
+    "cta": "Parlez-moi de votre projet",
+    "packagesTitle": "Trois formules selon la taille de votre entreprise",
+    "packages": [
+      {
+        "name": "Petite entreprise",
+        "who": "Boutique, snack, salon, garage, maison d'hôtes.",
+        "from": 25000,
+        "time": "1 à 3 semaines",
+        "includes": [
+          "Site web avec services, prix, photos et plan",
+          "Boutons WhatsApp et appel",
+          "Réservation ou commande en ligne",
+          "Référencement sur Google",
+          "Un mois d'assistance"
+        ]
+      },
+      {
+        "name": "Entreprise en croissance",
+        "who": "Restaurant à plusieurs points de vente, atelier, agence, équipe de 5 à 50 personnes.",
+        "from": 90000,
+        "time": "4 à 10 semaines",
+        "includes": [
+          "Un système adapté à votre façon de travailler",
+          "Caisse, stock, réservations, flotte ou demandes",
+          "Un accès par rôle",
+          "Rapports et exports Excel",
+          "Formation et trois mois d'assistance"
+        ]
+      },
+      {
+        "name": "Grande organisation",
+        "who": "Hôtel, groupe, usine, parc, plusieurs départements.",
+        "from": 250000,
+        "time": "Dès 3 mois, module par module",
+        "includes": [
+          "Plusieurs modules reliés",
+          "Connexion à vos paiements et à votre comptabilité",
+          "Validations et historique des modifications",
+          "Sauvegardes et tests automatiques",
+          "Contrat d'assistance"
+        ]
+      }
+    ],
+    "pricesTitle": "Prix de départ",
+    "priceNames": {
+      "site": "Site web d'entreprise",
+      "restaurant-site": "Site de restaurant, bar ou snack",
+      "booking": "Réservation en ligne",
+      "shop": "Boutique en ligne",
+      "pos": "Caisse et gestion de stock",
+      "restaurant": "Système de gestion de restaurant",
+      "garage": "Système de gestion de garage",
+      "fuel": "Gestion du carburant",
+      "wheels": "Gestion des pneus",
+      "fleet": "Gestion de flotte et d'engins lourds",
+      "internal": "Outils pour le personnel : RH, informatique, incidents",
+      "commission": "Commissions taxis, agents et tour-opérateurs",
+      "mobile": "Application mobile Android et iPhone",
+      "erp": "Connexion comptabilité, paie et ERP",
+      "whatsapp": "Assistant WhatsApp",
+      "ai": "Assistant IA ou tableau de bord",
+      "security": "Audit de sécurité",
+      "network": "Réseau, Wi-Fi, caméras et contrôle d'accès",
+      "support": "Assistance et hébergement",
+      "hour": "Conseil, audit ou reprise de code existant"
+    },
+    "units": {
+      "one off": "",
+      "per month": "par mois",
+      "per hour": "par heure",
+      "plus equipment": "hors matériel"
+    },
+    "priceNote": "Prix de départ en roupies mauriciennes. Le prix exact est écrit dans une proposition après un premier appel gratuit, et il ne change pas si le périmètre ne change pas.",
+    "stepsTitle": "Comment je travaille",
+    "steps": [
+      {
+        "title": "Premier appel gratuit",
+        "text": "Par téléphone, WhatsApp ou chez vous, partout à Maurice. Vous m'expliquez comment l'entreprise fonctionne et ce qui la ralentit."
+      },
+      {
+        "title": "Proposition écrite",
+        "text": "Sous trois jours ouvrables : ce qui est inclus, ce qui ne l'est pas, le prix et les dates."
+      },
+      {
+        "title": "Acompte et démarrage",
+        "text": "Le travail commence avec un acompte de 40 pour cent. Le reste est payé à la première version puis à la livraison."
+      },
+      {
+        "title": "Une version à essayer chaque semaine",
+        "text": "Un lien privé à ouvrir sur votre téléphone, avec vos propres données. Vous corrigez, j'ajuste."
+      },
+      {
+        "title": "Mise en service et formation",
+        "text": "Je forme vos équipes sur leurs propres écrans, en français, en anglais ou en créole."
+      },
+      {
+        "title": "Assistance",
+        "text": "Incluse pendant un à trois mois, puis au mois ou à la demande. Le code et les données vous appartiennent."
+      }
+    ],
+    "workTitle": "Quelques réalisations",
+    "workLink": "Voir tous les projets (en anglais)",
+    "ask": "Un projet, une question, un système à reprendre ?",
+    "askText": "Écrivez-moi quelques lignes ou appelez-moi. Je réponds personnellement, en général dans la journée."
+  }
+}

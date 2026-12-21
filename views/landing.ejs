@@ -1,0 +1,76 @@
+<%- include('partials/head') %>
+<section class="page-top dark-top">
+  <div class="wrap">
+    <p class="kicker"><a href="/services">Services</a> / Mauritius</p>
+    <h1><%= page.h1 %></h1>
+    <p><%= page.answer %></p>
+    <div class="acts">
+      <a class="btn light" href="/contact?looking=<%= encodeURIComponent(price.name) %>">Get a quote</a>
+      <a class="btn ghost" href="<%= profile.whatsappUrl %>">WhatsApp <%= profile.phone %></a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap land">
+    <div>
+      <h2>What you get</h2>
+      <ul class="ticks"><% page.includes.forEach(function (x) { %><li><%= x %></li><% }) %></ul>
+    </div>
+    <aside class="quote-box">
+      <p class="pack-from"><small><%= price.name %>, from</small> <b><%= money(price.from) %></b><% if (price.unit !== 'one off') { %> <span><%= price.unit %></span><% } %></p>
+      <p><%= price.line %></p>
+      <p class="soft"><%= offers.priceNote %></p>
+      <a class="btn" href="/contact?looking=<%= encodeURIComponent(price.name) %>">Ask for your price</a>
+      <a class="plain-link" href="/pricing">Full price list</a>
+    </aside>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div class="head"><div><h2>Already built and running</h2><p>Open any of these to see the screens and how the work flows from one person to the next.</p></div><a class="more" href="/work">All projects</a></div>
+    <div class="mods">
+      <% projects.forEach(function (m, i) { var ms = (m.shots || []).find(function (x) { return !x.phone; }); %>
+      <a href="/work/<%= m.slug %>">
+        <% if (ms) { %><img src="/img/shots/<%= ms.file %>" alt="<%= ms.caption %>" loading="lazy" width="<%= ms.w || 1440 %>" height="<%= ms.h || 900 %>"><% } %>
+        <span class="svc-no"><%= String(i + 1).padStart(2, '0') %></span>
+        <h3><%= m.short %></h3>
+        <p><%= m.oneLine %></p>
+        <span class="go">See how it works</span>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><div><h2>How it goes</h2></div><a class="more" href="/how-i-work">In detail</a></div>
+    <ol class="steps long">
+      <% offers.steps.slice(0, 4).forEach(function (s) { %><li data-rise><div><h3><%= s.title %> <small><%= s.time %></small></h3><p><%= s.text %></p></div></li><% }) %>
+    </ol>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div class="head"><div><h2>Common questions</h2></div><a class="more" href="/faq">All questions</a></div>
+    <div class="faq"><% faq.forEach(function (q) { %><details data-rise><summary><%= q.q %></summary><p><%= q.a %></p></details><% }) %></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="sub">Other things businesses ask me for</h2>
+    <ul class="taglist"><% others.forEach(function (l) { %><li><a href="/for/<%= l.slug %>"><%= l.title %></a></li><% }) %></ul>
+  </div>
+</section>
+
+<section class="ask">
+  <div class="wrap">
+    <div><h2>Tell me about your business</h2><p>A few lines are enough. I reply personally with what I would build and what it would cost.</p></div>
+    <a class="btn" href="/contact?looking=<%= encodeURIComponent(price.name) %>">Start a conversation</a>
+  </div>
+</section>
+<%- include('partials/foot') %>
