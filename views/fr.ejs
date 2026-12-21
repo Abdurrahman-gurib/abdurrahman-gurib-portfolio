@@ -57,7 +57,7 @@
   <div class="wrap">
     <div class="head"><div><h2 lang="fr"><%= fr.workTitle %></h2></div><a class="more" href="/work" lang="fr"><%= fr.workLink %></a></div>
     <div class="mods">
-      <% picks.forEach(function (m, i) { var ms = (m.shots || []).find(function (x) { return !x.phone; }); %>
+      <% picks.forEach(function (m, i) { var ms = m.cover; %>
       <a href="/work/<%= m.slug %>">
         <% if (ms) { %><img src="/img/shots/<%= ms.file %>" alt="<%= ms.caption %>" loading="lazy" width="<%= ms.w || 1440 %>" height="<%= ms.h || 900 %>"><% } %>
         <span class="svc-no"><%= String(i + 1).padStart(2, '0') %></span>

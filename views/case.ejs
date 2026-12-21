@@ -2,7 +2,7 @@
 <%
   var shots = p.shots || [];
   var used = (p.flow || []).map(function (f) { return f.shot; }).filter(Boolean);
-  var hero = shots.find(function (s) { return used.indexOf(s.file) === -1 && !s.phone; }) || null;
+  var hero = (p.cover && used.indexOf(p.cover.file) === -1 ? p.cover : null) || shots.find(function (s) { return used.indexOf(s.file) === -1 && !s.phone; }) || null;
   var rest = shots.filter(function (s) { return s !== hero && used.indexOf(s.file) === -1; });
   var restWide = rest.filter(function (s) { return !s.phone; });
   var restPhone = rest.filter(function (s) { return s.phone; });
@@ -43,7 +43,7 @@
           <h2>The modules, one by one</h2>
           <p>Each module is written up as its own entry, with its screens and its flow from request to resolution.</p>
           <div class="mods">
-            <% modules.forEach(function (m, i) { var ms = (m.shots || []).find(function (x) { return !x.phone; }); %>
+            <% modules.forEach(function (m, i) { var ms = m.cover; %>
             <a href="/work/<%= m.slug %>">
               <% if (ms) { %><img src="/img/shots/<%= ms.file %>" alt="" loading="lazy" width="<%= ms.w %>" height="<%= ms.h %>"><% } %>
               <span class="svc-no"><%= String(i + 1).padStart(2, '0') %></span>

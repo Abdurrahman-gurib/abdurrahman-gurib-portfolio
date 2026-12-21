@@ -951,5 +951,28 @@
         "valle-fnb-connect-dashboard.jpg"
       ]
     }
+  },
+  "covers": {
+    "valle-fnb-connect-pos": "basket",
+    "valle-finance-connect": "overview",
+    "valle-finance-connect-admin": "close-days",
+    "valle-project-controls-admin": "projects",
+    "valle-basecamp": "trail",
+    "valle-park-website-public-site": "home",
+    "valle-park-website-booking": "build",
+    "valle-transport-planner": "desk",
+    "valle-transport-planner-request": "tracking",
+    "valle-wave-operators": "sales",
+    "valle-wave-finance": "money-overview",
+    "java-web-banking-demo": "dashboard",
+    "valle-connect-it-support": "reports",
+    "valle-connect-hr-requests": "reports",
+    "valle-connect-incident-reporting": "dashboard",
+    "valle-park-management": "command-centre",
+    "valle-park-website-le-chamouze": "hero",
+    "valle-park-website-kazmael": "gallery",
+    "valle-team-planner-boards": "team-board",
+    "valle-expo-qr": "analytics",
+    "valle-iot-photo-upload": "dashboard"
   }
 }

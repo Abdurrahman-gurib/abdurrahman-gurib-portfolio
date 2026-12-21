@@ -40,6 +40,12 @@ function load() {
     if (shots.length) p.shots = shots;
     if (pick.flow && p.flow) p.flow = p.flow.map((st, i) => ({ ...st, shot: byFile[pick.flow[i]] ? pick.flow[i] : null }));
   }
+  // The picture that stands for a project on cards: a chosen screen, else its first wide one.
+  for (const p of projects) {
+    const want = (offers.covers || {})[p.slug];
+    const sh = p.shots || [];
+    p.cover = (want && sh.find((s) => s.file === p.slug + '-' + want + '.jpg')) || sh.find((s) => !s.phone) || null;
+  }
   const services = read('services.json');
   // Keep earlier and student work out of the "see it done" lists when a service has stronger examples.
   const old = new Set(projects.filter((x) => x.category === 'earlier').map((x) => x.slug));

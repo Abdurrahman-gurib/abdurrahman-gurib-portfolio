@@ -70,7 +70,7 @@
         <% showcase.forEach(function (x, i) { %><button type="button" role="tab" id="st-<%= i %>" aria-controls="sp-<%= i %>" aria-selected="<%= i === 0 %>"><span><%= x.label %></span><i></i></button><% }) %>
       </div>
       <div class="show-panels">
-        <% showcase.forEach(function (x, i) { var p = x.p; var s = (p.shots || []).find(function (q) { return !q.phone; }); %>
+        <% showcase.forEach(function (x, i) { var p = x.p; var s = p.cover; %>
         <article class="show-panel" role="tabpanel" id="sp-<%= i %>" aria-labelledby="st-<%= i %>">
           <% if (s) { %>
           <a class="frame show-shot" href="/work/<%= p.slug %>">
