@@ -2725,7 +2725,1654 @@
         "name": "Valle-Wave-Backend-API",
         "public": false
       }
+    ],
+    "modules": [
+      "valle-wave-website",
+      "valle-wave-booking",
+      "valle-wave-reservations",
+      "valle-wave-boarding",
+      "valle-wave-finance",
+      "valle-wave-operators",
+      "valle-wave-reports",
+      "valle-wave-concierge",
+      "valle-wave-setup"
     ]
+  },
+  {
+    "slug": "valle-wave-website",
+    "title": "Public website: expeditions, prices, sea conditions and sightings for guests",
+    "short": "Public website",
+    "oneLine": "The site guests see first: eight expeditions, the price list, the boat, today's sea and a map of recent wildlife sightings.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, Vallé Wave boat expeditions",
+    "year": "2026",
+    "period": "October 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Live",
+    "summary": "The public side of Vallé Wave. Guests read each expedition hour by hour, compare prices for visitors and residents, and check the sea before they choose a day.",
+    "brief": [
+      "A private boat trip is sold on what the day will look like. The website shows each of the eight expeditions with its route, its stops and its price per boat, so a guest can decide without phoning the marina.",
+      "Trips, prices and add-ons come from the catalogue in the back office, and the sea panel mixes the crew's own reading with a marine forecast."
+    ],
+    "built": [
+      {
+        "t": "Eight expedition pages",
+        "d": "Each trip has its own page with the route stop by stop, an hour by hour plan, what is included and the price per boat."
+      },
+      {
+        "t": "Visitor and resident prices",
+        "d": "One switch changes every price on the trip pages and on the price list between the visitor rate and the Mauritian resident rate."
+      },
+      {
+        "t": "Price list page",
+        "d": "Packages lists every expedition with departure time, duration, price per boat and the charge per extra guest, followed by lunch and add-ons."
+      },
+      {
+        "t": "Sea today",
+        "d": "A panel answers whether the boat sails today and shows wind, swell, water temperature, tides and a seven day outlook."
+      },
+      {
+        "t": "Sightings map",
+        "d": "Dolphin, whale and turtle sightings logged by the crew appear on a map next to public scientific records for the same coast."
+      },
+      {
+        "t": "Content from the catalogue",
+        "d": "Trips, prices and add-ons are read from the API, so a price changed in the back office shows on the site at once."
+      },
+      {
+        "t": "Search engine files",
+        "d": "The build writes the sitemap, the robots file and canonical links for the public address."
+      },
+      {
+        "t": "Phone layout",
+        "d": "Every page is laid out for a phone as well as a desktop, and the layouts are checked by automated browser tests."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Land on the home page",
+        "text": "The guest sees the boat, the starting price and a line saying whether the boat sails today.",
+        "shot": "valle-wave-website-home.jpg"
+      },
+      {
+        "title": "Browse the expeditions",
+        "text": "Eight cards show each trip with its departure time, its duration and what it includes.",
+        "shot": "valle-wave-website-expeditions.jpg"
+      },
+      {
+        "title": "Read one expedition",
+        "text": "The trip page shows the route, the price for visitors or residents and a button to select and book.",
+        "shot": "valle-wave-website-expedition.jpg"
+      },
+      {
+        "title": "Compare prices",
+        "text": "The price list puts every expedition on one page with its price per boat and per extra guest.",
+        "shot": "valle-wave-website-packages.jpg"
+      },
+      {
+        "title": "Check the sea",
+        "text": "Wind, swell, tides and the week ahead are shown with the crew reading for the morning.",
+        "shot": "valle-wave-website-sea-today.jpg"
+      },
+      {
+        "title": "Same site on a phone",
+        "text": "On a phone the menu folds away and the sea line sits directly under the first picture.",
+        "shot": "valle-wave-website-home-phone.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-wave-website-home.jpg",
+        "caption": "The home page opens on the boat with the starting price and a line on today's sea.",
+        "url": "valle wave / home",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-website-expeditions.jpg",
+        "caption": "The expeditions page lists the eight trips as cards with time, duration and a link to the package.",
+        "url": "valle wave / expeditions",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-website-expedition.jpg",
+        "caption": "An expedition page shows the route, the price per boat and the button that starts a booking.",
+        "url": "valle wave / expeditions / dawn encounter",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-website-packages.jpg",
+        "caption": "The price list compares every expedition by departure, duration and price per boat.",
+        "url": "valle wave / packages",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-website-sea-today.jpg",
+        "caption": "The sea panel shows wind, swell, tides and a seven day outlook next to a map of the route.",
+        "url": "valle wave / sea today",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-website-home-phone.jpg",
+        "caption": "The home page on a phone, with the booking button and the sea line in the first screen.",
+        "url": "valle wave / home",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      }
+    ],
+    "roles": [
+      "Guests",
+      "Sales and reservations",
+      "Manager"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Leaflet",
+      "NestJS",
+      "PostgreSQL",
+      "Playwright"
+    ],
+    "integrations": [
+      "Open-Meteo forecast",
+      "GBIF sighting records",
+      "Leaflet maps",
+      "Back office catalogue"
+    ],
+    "quality": [
+      "Browser tests open the home page, the price list, the trip pages and the old addresses that redirect.",
+      "Responsive tests run the public pages at phone and desktop widths.",
+      "A page that fails to load its code shows a fallback instead of a blank screen.",
+      "Lint and type checks run before every build."
+    ],
+    "suitedFor": [
+      "Boat tour and charter operators: showing trips, routes and prices per boat",
+      "Diving and water sports centres: publishing today's sea conditions for guests",
+      "Whale and dolphin watching operators: a public map of recent sightings",
+      "Activity and excursion providers: a price list that follows the back office",
+      "Small hotels or lodges: one site for rooms, rates and local conditions"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Wave-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Wave-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-wave"
+  },
+  {
+    "slug": "valle-wave-booking",
+    "title": "Booking engine: three steps to a QR boarding pass",
+    "short": "Booking engine",
+    "oneLine": "A guest picks a trip and a free day, adds guests and lunch, gives contact details and receives a QR boarding pass.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, Vallé Wave boat expeditions",
+    "year": "2026",
+    "period": "October 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Live",
+    "summary": "The booking flow of the website. Availability and the price are worked out on the server, and the booking gets a running reference and a boarding pass the guest can reopen later.",
+    "brief": [
+      "There is one boat, so a departure can be sold once. The booking engine shows only the days that are free, prices the trip for the number of guests and extras chosen, and holds the departure the moment the guest confirms.",
+      "Afterwards the guest can find the booking again with its reference and e-mail address, change the date or cancel within the published rules."
+    ],
+    "built": [
+      {
+        "t": "Three steps",
+        "d": "Trip and date, guests and extras, then contact details. A summary beside the form shows each price line and the total as choices change."
+      },
+      {
+        "t": "Live availability",
+        "d": "The calendar marks each day open, full or closed. A trip also blocks other trips whose time on the water overlaps it."
+      },
+      {
+        "t": "Price from the server",
+        "d": "The price is per boat for one to four guests, plus a charge per extra guest up to eight. Lunch is priced per guest and add-ons per booking."
+      },
+      {
+        "t": "Vouchers and promo codes",
+        "d": "A gift voucher or a promo code can be entered in the last step and is deducted from the total."
+      },
+      {
+        "t": "QR boarding pass",
+        "d": "The API draws the pass as one image with the QR code, the trip, the price lines and the payment stamp. The same image goes into the e-mail and the WhatsApp message."
+      },
+      {
+        "t": "My Booking page",
+        "d": "With the reference and the booking e-mail a guest sees the pass, changes the date up to 48 hours before departure or cancels."
+      },
+      {
+        "t": "No double booking",
+        "d": "Bookings for one day are taken one at a time, so two guests confirming together cannot both get the boat."
+      },
+      {
+        "t": "Guesses are limited",
+        "d": "Repeated wrong reference and e-mail pairs are paused for the rest of the hour, and one guest can hold three unpaid website bookings at most."
+      },
+      {
+        "t": "Unfinished forms",
+        "d": "A form left with contact details is kept as a draft, and the guest gets one follow-up message."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Pick trip and day",
+        "text": "The guest chooses an expedition and one of the days marked open on the two week calendar.",
+        "shot": "valle-wave-booking-trip-date.jpg"
+      },
+      {
+        "title": "Guests and extras",
+        "text": "Number of guests, visitor or resident rate, lunch per guest and add-ons such as a camera are chosen.",
+        "shot": "valle-wave-booking-guests-extras.jpg"
+      },
+      {
+        "title": "Contact details",
+        "text": "Name, e-mail and phone are entered, the terms are accepted and the total is confirmed.",
+        "shot": "valle-wave-booking-details.jpg"
+      },
+      {
+        "title": "Booking confirmed",
+        "text": "The server takes the departure, gives the booking its reference and shows the boarding pass.",
+        "shot": "valle-wave-booking-confirmed.jpg"
+      },
+      {
+        "title": "Pass on the phone",
+        "text": "The guest keeps the pass on the phone and shows the QR code at the marina.",
+        "shot": "valle-wave-booking-pass-phone.jpg"
+      },
+      {
+        "title": "Reopen the booking",
+        "text": "My Booking finds it again by reference and e-mail, with buttons to change the date or cancel.",
+        "shot": "valle-wave-booking-my-booking.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-wave-booking-trip-date.jpg",
+        "caption": "Step one shows which days the boat is free and prices the trip for the chosen date (demonstration data).",
+        "url": "valle wave / book / trip and date",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-booking-guests-extras.jpg",
+        "caption": "Step two sets the number of guests and adds lunch and add-ons, with the total updating on the right.",
+        "url": "valle wave / book / guests and extras",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-booking-details.jpg",
+        "caption": "Step three takes the contact details and the acceptance of the terms before the booking is confirmed (demonstration data).",
+        "url": "valle wave / book / your details",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-booking-confirmed.jpg",
+        "caption": "The confirmation shows the reference and the QR boarding pass with its price lines (demonstration data).",
+        "url": "valle wave / book / confirmed",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-booking-pass-phone.jpg",
+        "caption": "The boarding pass on a phone, with buttons to download it, add the trip to a calendar or change the date (demonstration data).",
+        "url": "valle wave / my booking",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      },
+      {
+        "file": "valle-wave-booking-my-booking.jpg",
+        "caption": "My Booking shows the pass, the payment status and the cancel button for one booking (demonstration data).",
+        "url": "valle wave / my booking",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Guests",
+      "Sales and reservations"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "NestJS",
+      "TypeORM",
+      "PostgreSQL",
+      "Canvas",
+      "QR code",
+      "Jest",
+      "Playwright"
+    ],
+    "integrations": [
+      "E-mail",
+      "WhatsApp",
+      "QR boarding pass",
+      "Gift vouchers",
+      "Pricing rules"
+    ],
+    "quality": [
+      "Unit tests cover the price calculation and the rule that a full day trip blocks the other departures.",
+      "A browser test walks trip and date, guests and extras, details and the QR boarding pass.",
+      "New bookings, quotes and booking look-ups are rate limited per visitor.",
+      "The total the guest saw is sent with the booking, so a price that changed meanwhile is shown before anything is booked.",
+      "A voucher or a limited promo code is spent in the same database transaction as the booking."
+    ],
+    "suitedFor": [
+      "Boat tour and charter operators: selling one boat by departure slot",
+      "Diving and water sports centres: booking time slots with a QR pass",
+      "Activity and excursion providers: step by step booking with extras",
+      "Private guides and drivers: one vehicle or guide booked once per slot",
+      "Small venues: reservations that guests can move or cancel themselves"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Wave-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Wave-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-wave"
+  },
+  {
+    "slug": "valle-wave-reservations",
+    "title": "Reservations desk: daily view, booking calendar and every booking in one place",
+    "short": "Reservations desk",
+    "oneLine": "Staff see today's departures, a calendar of every slot, take phone and walk-in bookings and act on any booking.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, Vallé Wave boat expeditions",
+    "year": "2026",
+    "period": "October 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Live",
+    "summary": "The part of the back office used by sales and reservations. It shows what sails today, which slots are free, and lets staff book, move, cancel or close a slot.",
+    "brief": [
+      "Bookings arrive from the website, by phone, by WhatsApp, at the desk and from tour operators. The reservations desk puts them on one calendar of three slots a day, so nobody has to check two places before saying yes to a guest."
+    ],
+    "built": [
+      {
+        "t": "Today page",
+        "d": "Departures today, money still to collect, the next seven days and a to-do list of bookings to confirm, enquiries to answer and vouchers to activate."
+      },
+      {
+        "t": "Booking calendar",
+        "d": "Each day has early morning, morning and afternoon slots, coloured as available, booked, to confirm, paid, part paid or boat unavailable."
+      },
+      {
+        "t": "New booking in a minute",
+        "d": "Staff pick the trip, the date, the rate and how the booking came in, then the guest. A taken slot is refused and the next free days are offered."
+      },
+      {
+        "t": "All bookings",
+        "d": "A searchable list by name, reference, phone or e-mail with dates, payment state and an export."
+      },
+      {
+        "t": "Booking card",
+        "d": "One panel shows the stages from reserved to done, the price lines and the history, with edit, move, refund, no-show and cancel."
+      },
+      {
+        "t": "Close a slot",
+        "d": "A day or part of a day can be closed for skipper leave, weather, servicing or private use. Existing bookings stay and are listed to be moved."
+      },
+      {
+        "t": "Same rules as the website",
+        "d": "Desk bookings go through the same availability check and price calculation as website bookings."
+      },
+      {
+        "t": "History on every booking",
+        "d": "Each change of status, date, guests or money is written to the booking history with the person who made it."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Start with today",
+        "text": "The desk opens on today's departures, the amount to collect and what is waiting for a decision.",
+        "shot": "valle-wave-reservations-today.jpg"
+      },
+      {
+        "title": "Look at the calendar",
+        "text": "The month shows every slot and its state, and a click on a slot opens the booking.",
+        "shot": "valle-wave-reservations-calendar.jpg"
+      },
+      {
+        "title": "Take a booking",
+        "text": "For a phone or walk-in guest staff choose the trip, the day and the rate, then enter the guest.",
+        "shot": "valle-wave-reservations-new-booking.jpg"
+      },
+      {
+        "title": "Find any booking",
+        "text": "The list is searched by name, reference, phone or e-mail and filtered by date and status.",
+        "shot": "valle-wave-reservations-all-bookings.jpg"
+      },
+      {
+        "title": "Act on it",
+        "text": "The booking card shows where the booking stands and offers edit, move, check in, refund or cancel.",
+        "shot": "valle-wave-reservations-booking-card.jpg"
+      },
+      {
+        "title": "Close a slot",
+        "text": "When the boat or the skipper is not available, the slot is closed and no longer offered to guests.",
+        "shot": "valle-wave-reservations-closures.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-wave-reservations-today.jpg",
+        "caption": "The Today page sums up departures, money to collect and the week ahead (demonstration data).",
+        "url": "valle wave / back office / today",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-reservations-calendar.jpg",
+        "caption": "The calendar shows three slots a day with their booking and payment state (demonstration data).",
+        "url": "valle wave / back office / calendar",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-reservations-new-booking.jpg",
+        "caption": "The new booking form takes the trip, date, guests, rate and source of a desk booking.",
+        "url": "valle wave / back office / new booking",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-reservations-all-bookings.jpg",
+        "caption": "The bookings list shows each booking with its trip, total, payment plan and status (demonstration data).",
+        "url": "valle wave / back office / all bookings",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-reservations-booking-card.jpg",
+        "caption": "The booking card shows the stages, the price lines and the actions for one booking (demonstration data).",
+        "url": "valle wave / back office / booking",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-reservations-closures.jpg",
+        "caption": "The closures page closes a whole day or one slot with a reason and lists what is already closed.",
+        "url": "valle wave / back office / closures",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Sales and reservations",
+      "Cashier",
+      "Manager",
+      "Administrator"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "NestJS",
+      "TypeORM",
+      "PostgreSQL",
+      "Jest"
+    ],
+    "integrations": [
+      "Website bookings",
+      "Google Sheets booking sheet",
+      "E-mail",
+      "WhatsApp",
+      "Tour operator portal"
+    ],
+    "quality": [
+      "Creating, moving and restoring a booking take the same lock per day, so one departure is never given twice.",
+      "A cancelled booking returns its voucher amount and its promo code use in one transaction.",
+      "Every route checks the signed-in role on the server.",
+      "Dates and times are handled as Mauritius time, not the server's time zone."
+    ],
+    "suitedFor": [
+      "Boat tour and charter operators: one calendar for web, phone and agent bookings",
+      "Activity and excursion providers: daily departures and slots at a glance",
+      "Vehicle or equipment hire: closing a unit for servicing or private use",
+      "Guided tour companies: moving and cancelling bookings with a full history",
+      "Small reservation teams: taking a phone booking in under a minute"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Wave-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Wave-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-wave"
+  },
+  {
+    "slug": "valle-wave-boarding",
+    "title": "Boarding and skipper tools: QR check-in, live boat position and sightings",
+    "short": "Boarding and skipper",
+    "oneLine": "At the pontoon the crew scan the boarding pass, see what is paid, check guests in and log what they saw at sea.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, Vallé Wave boat expeditions",
+    "year": "2026",
+    "period": "October 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Live",
+    "summary": "The tools used on the day of the trip. Staff check guests in from a phone, the skipper shares the boat position and logs wildlife, and guests follow the trip on their own page.",
+    "brief": [
+      "On the morning of a trip the questions are simple: who is coming, have they paid, are they on board. This module answers them on a phone at the pontoon.",
+      "It also gives the skipper three small jobs that feed the website: the sea state, the boat position during the trip and the sightings log."
+    ],
+    "built": [
+      {
+        "t": "Scan or tap",
+        "d": "The phone camera reads the QR code on the boarding pass, or staff tap the guest in the list for today or tomorrow."
+      },
+      {
+        "t": "Paid or due shown",
+        "d": "The guest card shows total, paid and due before check-in, with three steps: checked in, paid, ticket closed."
+      },
+      {
+        "t": "Check-in counter",
+        "d": "A bar per departure counts guests on board against guests booked."
+      },
+      {
+        "t": "Live boat position",
+        "d": "The skipper starts sharing from the phone and the position is sent every 15 seconds."
+      },
+      {
+        "t": "Trip page for guests",
+        "d": "Each booking has a private page with a map. The boat is visible from 45 minutes before departure until six hours after."
+      },
+      {
+        "t": "Sightings log",
+        "d": "The skipper picks a species, a spot on the map and a count. The entry appears on the public sightings map."
+      },
+      {
+        "t": "Sea state for the website",
+        "d": "The crew set the flag, wind, swell and a note for guests, which the home page shows."
+      },
+      {
+        "t": "Skipper role is limited",
+        "d": "A skipper sign-in opens check-in, boat position, photos and the sea screens only, and cannot record payments."
+      },
+      {
+        "t": "Mistakes can be undone",
+        "d": "A check-in made by mistake can be reversed by an administrator or a manager, and the reversal is logged."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open check-in",
+        "text": "The list shows each departure of the day with its guests and what is still due.",
+        "shot": "valle-wave-boarding-check-in.jpg"
+      },
+      {
+        "title": "Scan the pass",
+        "text": "A scan or a tap opens the guest with paid and due amounts and a single check-in button.",
+        "shot": "valle-wave-boarding-guest-ready.jpg"
+      },
+      {
+        "title": "Work from a phone",
+        "text": "The skipper sees the same list on a phone, with the count of guests on board.",
+        "shot": "valle-wave-boarding-skipper-phone.jpg"
+      },
+      {
+        "title": "Guests follow the trip",
+        "text": "Family ashore can open the trip page and see the route and the boat position.",
+        "shot": "valle-wave-boarding-trip-page.jpg"
+      },
+      {
+        "title": "Log sightings",
+        "text": "After the trip the skipper records species, place and number seen.",
+        "shot": "valle-wave-boarding-sightings-log.jpg"
+      },
+      {
+        "title": "Shown on the website",
+        "text": "The crew entries join the public sightings map on the home page.",
+        "shot": "valle-wave-boarding-public-sightings.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-wave-boarding-check-in.jpg",
+        "caption": "The check-in screen lists the day by departure with a scan button and a counter of guests on board (demonstration data).",
+        "url": "valle wave / back office / check-in",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-boarding-guest-ready.jpg",
+        "caption": "A scanned guest shows the payment state and the button that checks the party in (demonstration data).",
+        "url": "valle wave / back office / check-in / guest",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-boarding-skipper-phone.jpg",
+        "caption": "The skipper view on a phone lists today's departures and who is checked in (demonstration data).",
+        "url": "valle wave / back office / check-in",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      },
+      {
+        "file": "valle-wave-boarding-trip-page.jpg",
+        "caption": "The guest trip page shows the route on a map and the state of the trip (demonstration data).",
+        "url": "valle wave / trip day",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-boarding-sightings-log.jpg",
+        "caption": "The sightings log records species, position and count from the boat (demonstration data).",
+        "url": "valle wave / back office / sea and sightings",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-boarding-public-sightings.jpg",
+        "caption": "The public map shows crew sightings with scientific records for the same coast.",
+        "url": "valle wave / home / sightings",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Skipper",
+      "Sales and reservations",
+      "Cashier",
+      "Guests"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "jsQR",
+      "Leaflet",
+      "NestJS",
+      "TypeORM",
+      "PostgreSQL",
+      "Jest"
+    ],
+    "integrations": [
+      "QR boarding pass",
+      "Leaflet maps",
+      "GBIF sighting records",
+      "Open-Meteo elevation",
+      "Public website"
+    ],
+    "quality": [
+      "The role guard lists exactly which routes a skipper sign-in may call, and it is covered by unit tests.",
+      "Trip pages and photo galleries open only with the private token of the booking.",
+      "A sighting whose position is on land is detected from its elevation.",
+      "Check-in and its reversal are both written to the booking history."
+    ],
+    "suitedFor": [
+      "Boat tour and charter operators: QR check-in at the pontoon from a phone",
+      "Whale and dolphin watching operators: a sightings log that feeds the website",
+      "Diving centres: knowing who is on board and who still owes money",
+      "Excursion providers: letting families follow a trip on a live map",
+      "Ferry or shuttle services: counting passengers on board per departure"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Wave-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Wave-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-wave"
+  },
+  {
+    "slug": "valle-wave-finance",
+    "title": "Payments and cash-up: collecting, recording and reconciling money for each trip",
+    "short": "Payments and cash-up",
+    "oneLine": "The cashier sees every booking where money must move, records each payment with its reference and closes the day.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, Vallé Wave boat expeditions",
+    "year": "2026",
+    "period": "October 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Live",
+    "summary": "The money side of the back office. A work list shows what to collect, each payment is recorded once with its method, and the day is reconciled per method.",
+    "brief": [
+      "Guests reserve on the website and pay afterwards by cash, card, mobile transfer or bank transfer, and tour operators pay on invoice. This module keeps track of who owes what and gives the cashier a figure per method to count against at closing."
+    ],
+    "built": [
+      {
+        "t": "Take payment list",
+        "d": "Bookings are grouped in five steps: guest says paid, nothing paid yet, balance before the trip, agency invoices and refunds to make."
+      },
+      {
+        "t": "Record a payment",
+        "d": "The cashier chooses the amount in full or half, the method, and can add a reference and a proof file. A receipt can be e-mailed."
+      },
+      {
+        "t": "Guest says paid",
+        "d": "A guest can mark a transfer as sent from My Booking with a proof. Staff check the account and confirm the amount."
+      },
+      {
+        "t": "Payments received",
+        "d": "Every amount received is listed with its method, reference, the person who recorded it and the state of the booking, with an export."
+      },
+      {
+        "t": "Daily cash-up",
+        "d": "One day on a page: departures, money per method, balances still due and no-shows, with a print layout."
+      },
+      {
+        "t": "Money overview",
+        "d": "Sold, collected, outstanding and refunded for a period, with down payments still to come and the value of unspent gift vouchers."
+      },
+      {
+        "t": "Gift vouchers",
+        "d": "Vouchers are marked paid with a method, issued as a PDF, valid 12 months from payment, and can be voided with a refund."
+      },
+      {
+        "t": "Saved once",
+        "d": "Each payment carries a one-time key, so pressing Save again after a lost answer does not record it twice."
+      },
+      {
+        "t": "References cannot repeat",
+        "d": "The same transfer or slip reference cannot pay two bookings, and a payment can never exceed what is due."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open the work list",
+        "text": "The cashier sees which bookings need money, sorted by how soon the trip is.",
+        "shot": "valle-wave-finance-take-payment.jpg"
+      },
+      {
+        "title": "Record the payment",
+        "text": "Amount, method and reference are entered and the booking moves to paid or part paid.",
+        "shot": "valle-wave-finance-record-payment.jpg"
+      },
+      {
+        "title": "Review what came in",
+        "text": "The payments list shows each amount with who recorded it and the booking it belongs to.",
+        "shot": "valle-wave-finance-payments-received.jpg"
+      },
+      {
+        "title": "Close the day",
+        "text": "The cash-up gives a total per method to count the drawer against.",
+        "shot": "valle-wave-finance-daily-cash-up.jpg"
+      },
+      {
+        "title": "Read the period",
+        "text": "The overview shows sold against collected, what is outstanding and the voucher liability.",
+        "shot": "valle-wave-finance-money-overview.jpg"
+      },
+      {
+        "title": "Handle vouchers",
+        "text": "A voucher waiting for payment is marked paid, which makes it spendable and sends the PDF.",
+        "shot": "valle-wave-finance-gift-vouchers.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-wave-finance-take-payment.jpg",
+        "caption": "The take payment list groups bookings by what is owed and offers one button per line (demonstration data).",
+        "url": "valle wave / back office / take payment",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-finance-record-payment.jpg",
+        "caption": "The payment dialog asks how much was received and by which method (demonstration data).",
+        "url": "valle wave / back office / take payment / record",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-finance-payments-received.jpg",
+        "caption": "The payments list shows each amount with method, reference and the person who recorded it (demonstration data).",
+        "url": "valle wave / back office / payments received",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-finance-daily-cash-up.jpg",
+        "caption": "The daily cash-up totals the day per payment method and lists the departures (demonstration data).",
+        "url": "valle wave / back office / daily cash-up",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-finance-money-overview.jpg",
+        "caption": "The money overview shows collected, sold, outstanding and voucher liability for the period (demonstration data).",
+        "url": "valle wave / back office / money overview",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-finance-gift-vouchers.jpg",
+        "caption": "The voucher list shows value, remaining amount, expiry and status for each voucher (demonstration data).",
+        "url": "valle wave / back office / gift vouchers",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Cashier",
+      "Sales and reservations",
+      "Administrator"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "NestJS",
+      "TypeORM",
+      "PostgreSQL",
+      "PDFKit",
+      "Jest"
+    ],
+    "integrations": [
+      "E-mail receipts",
+      "QR boarding pass",
+      "Gift voucher PDF",
+      "CSV export",
+      "Tour operator invoices"
+    ],
+    "quality": [
+      "Payments on one booking are recorded one at a time, as an amount added to what the booking already holds.",
+      "Unit tests cover the money figures of the overview and the recording of voucher refunds.",
+      "Everything except cash needs a payment reference before it is saved.",
+      "Every money movement gets the next payment number and a line in the booking history.",
+      "Finance screens are limited by role on the server, and the manager role does not see them."
+    ],
+    "suitedFor": [
+      "Boat tour and charter operators: collecting deposits and balances before departure",
+      "Activity and excursion providers: a daily cash-up per payment method",
+      "Businesses paid by transfer: matching a reference to one booking only",
+      "Gift voucher sellers: tracking value sold, spent and still outstanding",
+      "Small tourism offices: seeing who owes what by departure date"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Wave-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Wave-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-wave"
+  },
+  {
+    "slug": "valle-wave-operators",
+    "title": "Tour operator portal: partner rates, instant bookings and monthly statements",
+    "short": "Tour operator portal",
+    "oneLine": "Partner agencies sign in to see their net rates, book a free departure themselves and read their monthly statement.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, Vallé Wave boat expeditions",
+    "year": "2026",
+    "period": "October 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Live",
+    "summary": "The partner side of Vallé Wave. Staff set each operator's rates and allotment, operators book through their own portal, and sales are reported per operator.",
+    "brief": [
+      "Agencies and hotels sell the boat to their own clients at an agreed net rate and pay on a monthly invoice. The portal lets them check availability and confirm a booking without calling the desk, and gives both sides the same list of what was booked."
+    ],
+    "built": [
+      {
+        "t": "Operator records",
+        "d": "Each operator has a code, contacts, a discount or a net price per expedition, a daily allotment and payment terms."
+      },
+      {
+        "t": "Own sign-in",
+        "d": "A tour operator account opens the portal only, never the back office."
+      },
+      {
+        "t": "Net rate table",
+        "d": "The portal lists every expedition with the public price, the operator's net price and the charge per extra guest."
+      },
+      {
+        "t": "Instant booking",
+        "d": "The operator picks a trip, a date and a free departure, adds the lead guest and a file reference, and the booking is confirmed."
+      },
+      {
+        "t": "My bookings",
+        "d": "Every booking made by the agency is listed with its reference, date, guests, net price and status."
+      },
+      {
+        "t": "Monthly statement",
+        "d": "The statement lists the trips charged for a month with value and balance, and downloads as a file."
+      },
+      {
+        "t": "Sales by operator",
+        "d": "Staff see trips, guests and value per operator for any period, with an export for the accounts."
+      },
+      {
+        "t": "Names from the booking sheet",
+        "d": "Names typed in the booking sheet can be linked to an operator so those trips count in its sales."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Set up the operator",
+        "text": "Staff create the operator with its discount or net prices, its allotment and its terms.",
+        "shot": "valle-wave-operators-list.jpg"
+      },
+      {
+        "title": "Operator signs in",
+        "text": "The portal opens on the operator's own net rates for every expedition.",
+        "shot": "valle-wave-operators-portal-rates.jpg"
+      },
+      {
+        "title": "Book a departure",
+        "text": "A trip, a date and a free departure are chosen and the net amount to invoice is shown.",
+        "shot": "valle-wave-operators-portal-booking.jpg"
+      },
+      {
+        "title": "Follow the bookings",
+        "text": "The operator sees every booking made for its clients with the status.",
+        "shot": "valle-wave-operators-portal-bookings.jpg"
+      },
+      {
+        "title": "Report the sales",
+        "text": "Staff read sales per operator for the period and open each statement.",
+        "shot": "valle-wave-operators-sales.jpg"
+      },
+      {
+        "title": "Invoice the month",
+        "text": "The monthly statement gives the operator and the accounts the same list of charged trips.",
+        "shot": null
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-wave-operators-list.jpg",
+        "caption": "The operator list holds each partner with its rate, allotment, terms and net prices (demonstration data).",
+        "url": "valle wave / back office / operators",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-operators-portal-rates.jpg",
+        "caption": "The portal shows the operator the public price and its own net price per expedition (demonstration data).",
+        "url": "valle wave / partner portal / rates",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-operators-portal-booking.jpg",
+        "caption": "The operator books a departure for a client and sees the net amount that will be invoiced (demonstration data).",
+        "url": "valle wave / partner portal / new booking",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-operators-portal-bookings.jpg",
+        "caption": "My bookings lists what the agency has booked, with its own file references (demonstration data).",
+        "url": "valle wave / partner portal / my bookings",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-operators-sales.jpg",
+        "caption": "Sales by operator totals trips, guests and value for a chosen period (demonstration data).",
+        "url": "valle wave / back office / sales by operator",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Tour operator",
+      "Sales and reservations",
+      "Cashier",
+      "Manager"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "NestJS",
+      "TypeORM",
+      "PostgreSQL",
+      "Jest"
+    ],
+    "integrations": [
+      "Booking calendar",
+      "Google Sheets booking sheet",
+      "Credit Desk operator list",
+      "CSV export",
+      "Statement PDF"
+    ],
+    "quality": [
+      "Unit tests cover the operator balance and the matching of booking sheet names to operators.",
+      "Partner bookings use the same availability check and day lock as every other booking.",
+      "A net price must be whole rupees before it is saved.",
+      "The tour operator role is refused on every back office route by the server."
+    ],
+    "suitedFor": [
+      "Boat tour and charter operators: letting agencies book at their net rate",
+      "Activity providers selling through hotels: one statement per partner each month",
+      "Destination management companies: tracking sales per agent for any period",
+      "Transfer and excursion companies: partner bookings without phone calls",
+      "Attractions with resellers: rates and allotments set per partner"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Wave-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Wave-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-wave"
+  },
+  {
+    "slug": "valle-wave-reports",
+    "title": "Reports and feedback: sales, forecast, analytics and guest ratings",
+    "short": "Reports and feedback",
+    "oneLine": "Management reads sales for any period, a forecast of the weeks ahead, booking patterns and what guests said after the trip.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, Vallé Wave boat expeditions",
+    "year": "2026",
+    "period": "October 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Live",
+    "summary": "The reporting side of the back office. Figures come from every booking, and guests rate their trip from a link sent the day after.",
+    "brief": [
+      "With one boat the questions that matter are how full the coming weeks are, which trips sell and whether guests were happy. This module turns the bookings and payments already in the system into those answers, without a spreadsheet."
+    ],
+    "built": [
+      {
+        "t": "Business dashboard",
+        "d": "Sales for the month, trips and guests, average trip value, payments recorded and how far ahead guests book, with flags for what needs attention."
+      },
+      {
+        "t": "Forecast ahead",
+        "d": "What is on the books for the next 30, 60 and 90 days, the share of departures booked and sales by month."
+      },
+      {
+        "t": "Sales reports",
+        "d": "Any period, optionally compared with the one before: per expedition, extras, payment methods, sources, weekdays and slots."
+      },
+      {
+        "t": "Export and print",
+        "d": "Each report table downloads as a file and the page has a print layout."
+      },
+      {
+        "t": "Booking analytics",
+        "d": "Revenue and bookings by month, by expedition, by payment plan and by rate, with lead time and cancellations."
+      },
+      {
+        "t": "Rating request",
+        "d": "The day after a trip that sailed, the guest gets a link to rate it from 1 to 5, once per booking."
+      },
+      {
+        "t": "Feedback page",
+        "d": "Average rating, the spread from one to five stars, the average per expedition and the latest comments."
+      },
+      {
+        "t": "Come-back offers",
+        "d": "An offer can be sent only to guests who ticked the opt-in at booking, and every message carries an unsubscribe link."
+      },
+      {
+        "t": "Optional AI reading",
+        "d": "When a key is configured the dashboard adds a written reading. Only totals are sent, never guest names or contacts."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open the dashboard",
+        "text": "Flags and the main figures for the month are on the first screen.",
+        "shot": "valle-wave-reports-dashboard.jpg"
+      },
+      {
+        "title": "Look ahead",
+        "text": "The forecast shows bookings on the books for the coming months and sales by month.",
+        "shot": "valle-wave-reports-forecast.jpg"
+      },
+      {
+        "title": "Run a sales report",
+        "text": "A period is chosen and the page totals bookings, guests, value, discounts and money collected.",
+        "shot": "valle-wave-reports-sales.jpg"
+      },
+      {
+        "title": "Study the patterns",
+        "text": "Analytics break revenue down by month, expedition and payment plan.",
+        "shot": "valle-wave-reports-analytics.jpg"
+      },
+      {
+        "title": "Guest rates the trip",
+        "text": "The guest opens the link, taps a star and can leave a comment.",
+        "shot": "valle-wave-reports-rate-page.jpg"
+      },
+      {
+        "title": "Read the feedback",
+        "text": "Ratings and comments come together on the feedback page.",
+        "shot": "valle-wave-reports-feedback.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-wave-reports-dashboard.jpg",
+        "caption": "The dashboard lists what needs attention above the figures for the month (demonstration data).",
+        "url": "valle wave / back office / dashboard",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-reports-forecast.jpg",
+        "caption": "The forecast shows the next 30, 60 and 90 days and sales by month (demonstration data).",
+        "url": "valle wave / back office / dashboard / forecast",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-reports-sales.jpg",
+        "caption": "The sales report totals a chosen period and charts it day by day (demonstration data).",
+        "url": "valle wave / back office / reports",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-reports-analytics.jpg",
+        "caption": "Booking analytics show revenue by month, by expedition and by payment plan (demonstration data).",
+        "url": "valle wave / back office / analytics",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-reports-rate-page.jpg",
+        "caption": "The rating page asks the guest for one to five stars and an optional comment (demonstration data).",
+        "url": "valle wave / rate",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-reports-feedback.jpg",
+        "caption": "The feedback page shows the average rating, the spread and the average per expedition (demonstration data).",
+        "url": "valle wave / back office / feedback",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Administrator",
+      "Manager",
+      "Cashier"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "NestJS",
+      "TypeORM",
+      "PostgreSQL",
+      "Claude API",
+      "Jest"
+    ],
+    "integrations": [
+      "E-mail",
+      "WhatsApp",
+      "Claude API",
+      "CSV export",
+      "Park management feed"
+    ],
+    "quality": [
+      "A rating link works only with the private token of its booking, and a trip can be rated once.",
+      "Each feedback request is claimed in the database before it is sent, so a guest is not asked twice.",
+      "The business dashboard is open to the administrator only, and reports are limited by role on the server.",
+      "Unit tests cover the read-only figures feed, which carries no guest data."
+    ],
+    "suitedFor": [
+      "Boat tour and charter operators: seeing how full the coming weeks are",
+      "Activity and excursion providers: sales per product for any period",
+      "Small tourism businesses: guest ratings collected without a third party",
+      "Owners away from the desk: one dashboard with flags for problems",
+      "Seasonal businesses: comparing a period with the one before"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Wave-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Wave-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-wave"
+  },
+  {
+    "slug": "valle-wave-concierge",
+    "title": "Concierge chat: website assistant with a staff console and enquiries inbox",
+    "short": "Concierge chat",
+    "oneLine": "A chat widget answers guests on the website, and staff read the conversations, reply as the team and teach it new answers.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, Vallé Wave boat expeditions",
+    "year": "2026",
+    "period": "October 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Live",
+    "summary": "The messaging side of Vallé Wave. The widget answers with Claude when a key is configured and with keyword answers otherwise, and staff can step into any conversation.",
+    "brief": [
+      "Most questions before a boat trip are the same: what time, how much, what to bring, where to park. The concierge answers those on the website at any hour and hands the conversation to the team when a guest asks to book."
+    ],
+    "built": [
+      {
+        "t": "Chat widget",
+        "d": "The widget asks for a name, then answers questions about trips, prices, the sea, lunch and the meeting point."
+      },
+      {
+        "t": "Cards in the answer",
+        "d": "A reply can carry a trip card with its price, a photo, a map of the meeting point or the price list file."
+      },
+      {
+        "t": "Two engines",
+        "d": "Answers come from Claude when it is configured. Without it, or past the daily limit, keyword answers reply instead."
+      },
+      {
+        "t": "Booking requests are flagged",
+        "d": "A message about booking, availability or cancelling is flagged, and the team is alerted once per conversation."
+      },
+      {
+        "t": "Reply as the team",
+        "d": "Staff open a conversation in the console and write back. The reply appears in the guest's chat window within seconds."
+      },
+      {
+        "t": "Teach new answers",
+        "d": "Staff add an answer with its keywords, for parking or a birthday cake for example, and the widget uses it word for word."
+      },
+      {
+        "t": "Chat insights",
+        "d": "The console counts the most asked questions and how many were answered by rules or by taught answers."
+      },
+      {
+        "t": "Enquiries inbox",
+        "d": "Messages from the contact form and group requests are listed with their status until someone handles them."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Guest asks",
+        "text": "On any page the guest opens the widget, gives a name and types a question.",
+        "shot": "valle-wave-concierge-widget.jpg"
+      },
+      {
+        "title": "Staff read it",
+        "text": "The console lists conversations with the flagged ones marked and shows each exchange.",
+        "shot": "valle-wave-concierge-console.jpg"
+      },
+      {
+        "title": "Team replies",
+        "text": "A member of staff answers in the same thread and the guest sees it in the widget.",
+        "shot": "valle-wave-concierge-console.jpg"
+      },
+      {
+        "title": "Teach an answer",
+        "text": "A recurring question gets a taught answer with the keywords that trigger it.",
+        "shot": "valle-wave-concierge-teach.jpg"
+      },
+      {
+        "title": "See what is asked",
+        "text": "Insights list the most asked questions and how they were answered.",
+        "shot": "valle-wave-concierge-insights.jpg"
+      },
+      {
+        "title": "Clear the inbox",
+        "text": "Contact messages and group requests are answered and marked handled.",
+        "shot": "valle-wave-concierge-enquiries.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-wave-concierge-widget.jpg",
+        "caption": "The chat widget answers a question on a trip page with text, a trip card and a photo.",
+        "url": "valle wave / expeditions / sunset reverie",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-concierge-console.jpg",
+        "caption": "The staff console shows a conversation with the automatic answers and a reply from the team (demonstration data).",
+        "url": "valle wave / back office / website chat",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-concierge-teach.jpg",
+        "caption": "Teach Wave adds an answer with its keywords and lists what has been taught (demonstration data).",
+        "url": "valle wave / back office / website chat / teach",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-concierge-insights.jpg",
+        "caption": "Insights list the most asked questions and how they were answered (demonstration data).",
+        "url": "valle wave / back office / website chat / insights",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-concierge-enquiries.jpg",
+        "caption": "The enquiries page lists group requests and contact messages waiting for an answer (demonstration data).",
+        "url": "valle wave / back office / enquiries",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Guests",
+      "Sales and reservations",
+      "Cashier",
+      "Manager"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "NestJS",
+      "TypeORM",
+      "PostgreSQL",
+      "Claude API",
+      "Jest",
+      "Playwright"
+    ],
+    "integrations": [
+      "Claude API",
+      "E-mail alerts",
+      "Sea conditions",
+      "Expedition catalogue",
+      "Contact and group forms"
+    ],
+    "quality": [
+      "Unit tests cover the keyword answers and the delivery of team replies to the widget.",
+      "A browser test checks that a team reply shows once and that the chat continues after a refresh.",
+      "Paid answers have a ceiling per day, after which the keyword answers reply to everyone.",
+      "Chat messages are rate limited per visitor.",
+      "A daily job removes chat files after 90 days and conversations after 12 months."
+    ],
+    "suitedFor": [
+      "Boat tour and charter operators: answering trip questions outside office hours",
+      "Hotels and guest houses: a website chat the front desk can join",
+      "Activity and excursion providers: flagging chats where a guest wants to book",
+      "Small service businesses: teaching standard answers without a developer",
+      "Event venues: one inbox for group requests and contact messages"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Wave-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Wave-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-wave"
+  },
+  {
+    "slug": "valle-wave-setup",
+    "title": "Setup and access: trips, prices, price rules and staff roles",
+    "short": "Setup and access",
+    "oneLine": "Administrators edit trips, prices and add-ons, define price rules and promo codes, and decide what each member of staff may open.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, Vallé Wave boat expeditions",
+    "year": "2026",
+    "period": "October 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "Live",
+    "summary": "The administration side of the back office. Catalogue changes reach the website at once, price rules apply on the server, and every account has a role that the API enforces.",
+    "brief": [
+      "Prices change with the season and staff come and go. This module lets the business change both itself: the catalogue and its rules on one side, accounts and roles on the other, with a record of who has access and what they did."
+    ],
+    "built": [
+      {
+        "t": "Trips and prices",
+        "d": "Each expedition has visitor and resident prices, included guests, the price per extra guest, departures and an on sale switch."
+      },
+      {
+        "t": "Add-ons and lunch",
+        "d": "Lunches and add-ons are listed with their price and whether they are charged per guest or per boat."
+      },
+      {
+        "t": "Price rules",
+        "d": "Four kinds of rule: peak surcharge, early-bird discount, last-minute discount and promo code, by percent or fixed amount."
+      },
+      {
+        "t": "How rules combine",
+        "d": "Every matching peak surcharge applies, only the larger of early-bird and last-minute applies, and a promo code applies on top."
+      },
+      {
+        "t": "Staff accounts",
+        "d": "People are invited by e-mail or given a password, assigned a role, and switched off when they leave."
+      },
+      {
+        "t": "Eight roles",
+        "d": "Administrator, manager, sales and reservations, cashier, hostess, skipper, read-only viewer and tour operator, each with its own screens."
+      },
+      {
+        "t": "Who has access",
+        "d": "One page lists every account with its last visit and the screens it can open."
+      },
+      {
+        "t": "Activity log",
+        "d": "Sign-ins, failed attempts, exports, bookings, payments, staff changes and settings are recorded with the person and the time."
+      },
+      {
+        "t": "Sessions end properly",
+        "d": "A session lasts 12 hours. A new password, a changed role or a switched off account takes effect on the next request."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Edit the catalogue",
+        "text": "Prices, included guests and departures are edited per expedition.",
+        "shot": "valle-wave-setup-trips.jpg"
+      },
+      {
+        "title": "Set add-ons",
+        "text": "Lunch options and add-ons get their price and their charging basis.",
+        "shot": "valle-wave-setup-add-ons.jpg"
+      },
+      {
+        "title": "Add a price rule",
+        "text": "A seasonal surcharge or a promo code is created with its dates, rate and trips.",
+        "shot": "valle-wave-setup-price-rules.jpg"
+      },
+      {
+        "title": "Create accounts",
+        "text": "Each person gets an account and a role, and can be switched off in one click.",
+        "shot": null
+      },
+      {
+        "title": "Check the roles",
+        "text": "A summary states what each role can and cannot do.",
+        "shot": "valle-wave-setup-roles.jpg"
+      },
+      {
+        "title": "Review access",
+        "text": "The access page shows who can sign in, when they last did and which screens they reach.",
+        "shot": null
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-wave-setup-trips.jpg",
+        "caption": "The catalogue lists each expedition with its departure, duration, prices and sale status.",
+        "url": "valle wave / back office / trips and prices",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-setup-add-ons.jpg",
+        "caption": "Lunches and add-ons are listed with their price and whether they are charged per guest or per boat.",
+        "url": "valle wave / back office / trips and prices / add-ons",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-setup-price-rules.jpg",
+        "caption": "Price rules show their type, value, dates and use count next to the form for a new rule (demonstration data).",
+        "url": "valle wave / back office / price rules",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-setup-roles.jpg",
+        "caption": "The role summary explains what each of the eight roles can do.",
+        "url": "valle wave / back office / staff and access / roles",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Administrator",
+      "Manager"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "NestJS",
+      "TypeORM",
+      "PostgreSQL",
+      "Jest"
+    ],
+    "integrations": [
+      "Public website",
+      "Booking engine",
+      "E-mail invitations",
+      "Activity log"
+    ],
+    "quality": [
+      "Unit tests cover the role guard, sign-in lockout and the staff account service.",
+      "Too many wrong keys from one address are refused for ten minutes.",
+      "Sessions and password links are signed with different keys, and a password link stops working once used.",
+      "A rule that could never apply, or two rules sharing one promo code, is refused when saved.",
+      "Discounts never take a price below zero."
+    ],
+    "suitedFor": [
+      "Boat tour and charter operators: seasonal prices and promo codes without a developer",
+      "Activity and excursion providers: separate access for desk, cashier and crew",
+      "Businesses with seasonal staff: switching access off the day someone leaves",
+      "Owners who want a record: who signed in and what they changed",
+      "Attractions with residents rates: two price lists kept side by side"
+    ],
+    "sectors": [
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Wave-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Wave-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-wave"
   },
   {
     "slug": "valle-garage",
@@ -6160,7 +7807,1453 @@
         "name": "Valle-Credit-Desk-Backend-API",
         "public": false
       }
+    ],
+    "modules": [
+      "valle-finance-connect-credit-entries",
+      "valle-finance-connect-dashboard",
+      "valle-finance-connect-statements",
+      "valle-finance-connect-operators",
+      "valle-finance-connect-bookings",
+      "valle-finance-connect-taxi-commission",
+      "valle-finance-connect-taxi-pr",
+      "valle-finance-connect-admin"
     ]
+  },
+  {
+    "slug": "valle-finance-connect-credit-entries",
+    "title": "Credit report entries: daily agency sales typed once and priced",
+    "short": "Credit report entries",
+    "oneLine": "Cashiers record each tour operator visit with its activities, and the system prices it and works out the commission.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, finance and business relations",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In use",
+    "summary": "The daily credit report of an activity park, kept in a database instead of a shared spreadsheet. Each entry separates what is billed to the agency from what the client pays at the park, with the commission owed on the second part.",
+    "brief": [
+      "Guests sent by a tour operator do not all pay at the till. Part of the visit goes on the operator's account at its agreed rate, and anything the guest adds on the day is paid at the park and earns the operator a commission.",
+      "This module records both parts on one entry, prices each line from the list valid on that date, and gives every entry a reference that finance can follow to the month-end statement."
+    ],
+    "built": [
+      {
+        "t": "One row per visit",
+        "d": "The cashier picks the operator, counts adults, children and infants, then adds activities and marks each one as billed to the agency or paid at the park."
+      },
+      {
+        "t": "Prices by date",
+        "d": "Each line takes the price for the operator's rate from the list that was valid on the entry date. A negotiated price can be typed instead."
+      },
+      {
+        "t": "Commission on park sales",
+        "d": "Commission is a percentage of the amount before VAT, rounded to the nearest 25 rupees and worked out once on the entry's park total."
+      },
+      {
+        "t": "Day, month and calendar views",
+        "d": "Entries can be read for today, the month, any chosen dates or on a calendar, filtered by operator, and exported to Excel or PDF."
+      },
+      {
+        "t": "Corrections with a reason",
+        "d": "An entry can be edited or voided with a written reason. A voided entry stays on record and leaves the totals."
+      },
+      {
+        "t": "Days that close",
+        "d": "Finance closes a day once it is checked. A closed day refuses changes until it is reopened with a reason, and cashiers can only enter today."
+      },
+      {
+        "t": "Totals computed on the server",
+        "d": "The server recalculates every amount on each save, in whole rupees, so the figures never depend on what the browser sent."
+      },
+      {
+        "t": "No double saves",
+        "d": "Each save carries a one-time key. If the same save arrives twice, the first entry is returned and nothing is added."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Choose the module",
+        "text": "Staff land on a home page that lists the modules their account can open.",
+        "shot": "valle-finance-connect-credit-entries-home.jpg"
+      },
+      {
+        "title": "Type the entry",
+        "text": "The cashier selects the operator, the head count and the activities, and sees the agency amount, park amount and commission update.",
+        "shot": null
+      },
+      {
+        "title": "Save it",
+        "text": "Saving gives the entry a reference number and adds it to the day list.",
+        "shot": null
+      },
+      {
+        "title": "Check the day",
+        "text": "The day list shows one row per activity with its price, who pays and the commission.",
+        "shot": null
+      },
+      {
+        "title": "Open one entry",
+        "text": "A side panel shows the credit lines, the park lines, the commission and the net amount due, with edit and void.",
+        "shot": null
+      },
+      {
+        "title": "Review the month",
+        "text": "The calendar shows each day's entries and totals and marks the days finance has closed.",
+        "shot": "valle-finance-connect-credit-entries-calendar.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-finance-connect-credit-entries-home.jpg",
+        "caption": "The home page lists the modules, each with its own sign-in by role.",
+        "url": "finance connect / home",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-credit-entries-calendar.jpg",
+        "caption": "The month calendar with totals per day and closed days shown darker.",
+        "url": "finance connect / entries / calendar",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Cashier",
+      "Finance officer",
+      "Administrator"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "ExcelJS",
+      "PDFKit"
+    ],
+    "integrations": [
+      "Operator rate list",
+      "Bookings",
+      "Excel export",
+      "PDF export",
+      "Activity log"
+    ],
+    "quality": [
+      "Totals and commission are recalculated on the server on every save.",
+      "A repeated save with the same one-time key returns the first entry instead of creating a second.",
+      "Role checks on the server stop a cashier from entering any day other than today.",
+      "API tests run with the Node test runner on every push before anything is deployed.",
+      "Closed days reject edits on the server until finance reopens them with a reason."
+    ],
+    "suitedFor": [
+      "Activity park: recording agency sales and commission at the ticket desk",
+      "Hotel or resort: logging excursions sold on tour operator credit",
+      "Boat or excursion company: pricing agency bookings from dated rate lists",
+      "Attraction with resellers: keeping one auditable sales record per day"
+    ],
+    "sectors": [
+      "Finance and banking",
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Credit-Desk-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Credit-Desk-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-finance-connect"
+  },
+  {
+    "slug": "valle-finance-connect-dashboard",
+    "title": "Finance dashboard: month figures, forecast and checks on the data",
+    "short": "Finance dashboard",
+    "oneLine": "Finance reads the month so far, a forecast to month end, the operators that moved, and a list of things to check.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, finance and business relations",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In use",
+    "summary": "A reading layer over the credit report. It compares the month with the same days of the previous month, projects the month-end total, ranks operators that grew or fell, and lists data problems by severity.",
+    "brief": [
+      "Typing entries is half the work. The finance office also needs to know whether the month is ahead or behind, which operators stopped sending guests, and whether anything in the data looks wrong before statements go out.",
+      "These pages answer those questions from the entries already saved, with no separate spreadsheet to maintain."
+    ],
+    "built": [
+      {
+        "t": "Overview of the period",
+        "d": "Key figures for the chosen dates, sales per day, the top operators and a list of days with their totals."
+      },
+      {
+        "t": "Month against last month",
+        "d": "The month so far is compared with the same days of the previous month, so a short month is not read as a fall."
+      },
+      {
+        "t": "Month-end forecast",
+        "d": "Remaining days are projected from the weekday average of the last eight weeks and shown with a range around the expected total."
+      },
+      {
+        "t": "Operators that moved",
+        "d": "Operators are ranked by how much they grew or fell, with a three-month view of each one."
+      },
+      {
+        "t": "Issues found",
+        "d": "Rules flag possible duplicate entries, ended rate agreements, unlinked till names, past days left open and bookings with nothing entered."
+      },
+      {
+        "t": "Year view",
+        "d": "A year page gives totals per month and lists anomalies such as entries that look like the same visit typed twice."
+      },
+      {
+        "t": "Charts with a table",
+        "d": "Every chart can be switched to a table of the same numbers for people who prefer to read figures."
+      },
+      {
+        "t": "Optional written reading",
+        "d": "A language model can write a short reading of the month when a key is configured. Without one the page works from the rules alone."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open the overview",
+        "text": "Finance sees the key figures for the period, sales per day and the operators that sold most.",
+        "shot": "valle-finance-connect-dashboard-overview.jpg"
+      },
+      {
+        "title": "Read the month",
+        "text": "Month insights list the days not yet closed, the anomalies and the month-by-month charts.",
+        "shot": "valle-finance-connect-dashboard-month.jpg"
+      },
+      {
+        "title": "Check the forecast",
+        "text": "A cumulative chart shows the month so far and the projected range to month end.",
+        "shot": "valle-finance-connect-dashboard-forecast.jpg"
+      },
+      {
+        "title": "See who moved",
+        "text": "Growing and falling operators are listed side by side, followed by each operator over three months.",
+        "shot": "valle-finance-connect-dashboard-movers.jpg"
+      },
+      {
+        "title": "Work through the flags",
+        "text": "Each issue has a severity and a button that opens the page where it can be fixed.",
+        "shot": "valle-finance-connect-dashboard-flags.jpg"
+      },
+      {
+        "title": "Step back to the year",
+        "text": "The year view shows each month and the anomalies found across it.",
+        "shot": "valle-finance-connect-dashboard-year.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-finance-connect-dashboard-overview.jpg",
+        "caption": "The overview with key figures, sales per day and top operators (demonstration data).",
+        "url": "finance connect / overview",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-dashboard-month.jpg",
+        "caption": "Month insights with open days, anomalies and month-by-month charts.",
+        "url": "finance connect / dashboard / month",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-dashboard-forecast.jpg",
+        "caption": "The month-end forecast with its range and the weekday averages behind it.",
+        "url": "finance connect / dashboard / forecast",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-dashboard-movers.jpg",
+        "caption": "Operators that grew or fell, and each operator over three months.",
+        "url": "finance connect / dashboard / movers",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-dashboard-flags.jpg",
+        "caption": "Issues found by the rules, graded high, medium or low, each with a link to the fix.",
+        "url": "finance connect / dashboard / issues",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-dashboard-year.jpg",
+        "caption": "The year view with totals per month and the anomalies list.",
+        "url": "finance connect / dashboard / year",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Finance officer",
+      "Administrator"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "Anthropic API"
+    ],
+    "integrations": [
+      "Credit report entries",
+      "POS report",
+      "Bookings",
+      "Operator rate agreements",
+      "Optional AI reading"
+    ],
+    "quality": [
+      "Flags come from fixed rules in code, so the same data always gives the same list.",
+      "The forecast uses weekday averages from the last eight weeks instead of a flat daily mean.",
+      "Each chart has a table view of the same figures.",
+      "The written reading is optional and the dashboard runs without it."
+    ],
+    "suitedFor": [
+      "Activity park finance office: following agency sales through the month",
+      "Tour or excursion company: spotting operators whose bookings have dropped",
+      "Hotel accounts team: checking data before month-end statements are issued",
+      "Wholesale business with dealers: forecasting month-end sales from daily entries"
+    ],
+    "sectors": [
+      "Finance and banking",
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Credit-Desk-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Credit-Desk-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-finance-connect"
+  },
+  {
+    "slug": "valle-finance-connect-statements",
+    "title": "Statements and POS report: till sales matched to operator accounts",
+    "short": "Statements and POS",
+    "oneLine": "Till exports are matched against credit entries, and each operator gets a monthly statement with payments tracked line by line.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, finance and business relations",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In use",
+    "summary": "The month-end side of the credit report. It loads the till export, links till names to operators, sets billed amounts against park sales, and produces a statement per operator whose paid amount comes only from ticked lines.",
+    "brief": [
+      "Two records describe the same guests: the credit report typed at the desk and the sales rung through the till. Before an operator is invoiced or paid commission, the two have to agree.",
+      "This module puts them side by side per operator and per client, shows the difference, then turns the agreed figures into a statement that can be followed until it is paid."
+    ],
+    "built": [
+      {
+        "t": "Till export upload",
+        "d": "A spreadsheet or CSV exported from the till is uploaded, or lines are typed by hand. Loading the same file twice adds nothing."
+      },
+      {
+        "t": "Till names linked once",
+        "d": "A name used on the till is linked to an operator one time. Later uploads recognise it without being asked again."
+      },
+      {
+        "t": "Client activity report",
+        "d": "For each operator and client the report shows the billed amount, park sales from both records, the difference and the commission on each side."
+      },
+      {
+        "t": "Monthly statements",
+        "d": "A statement is generated per operator per month and moves through draft, sent, partly paid, paid, overdue or disputed."
+      },
+      {
+        "t": "Payments ticked per line",
+        "d": "Finance ticks each billed line as paid, due or not paid. The paid amount on the statement is written only by those ticks."
+      },
+      {
+        "t": "Balance carried forward",
+        "d": "The account shows the opening balance, the amount billed and the amount paid, and carries the remainder into the next month."
+      },
+      {
+        "t": "PDF, Excel and e-mail",
+        "d": "Statements export to PDF and Excel and can be e-mailed with wording prepared in the settings."
+      },
+      {
+        "t": "Adjustments need a reason",
+        "d": "Only an administrator can adjust a statement line, and the reason is mandatory and logged."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Load the till export",
+        "text": "Finance uploads the file and links any till name the system does not recognise yet.",
+        "shot": "valle-finance-connect-statements-pos-report.jpg"
+      },
+      {
+        "title": "Check the lines",
+        "text": "The loaded lines are listed with date, operator, item and amount.",
+        "shot": "valle-finance-connect-statements-pos-lines.jpg"
+      },
+      {
+        "title": "Run the report",
+        "text": "The client activity report is filtered by dates and operator and totals each side.",
+        "shot": "valle-finance-connect-statements-report.jpg"
+      },
+      {
+        "title": "Open an operator",
+        "text": "One operator's month shows the account cards and every billed line with its payment state.",
+        "shot": null
+      },
+      {
+        "title": "Generate statements",
+        "text": "Statements for the month are created and listed with their status.",
+        "shot": "valle-finance-connect-statements-list.jpg"
+      },
+      {
+        "title": "Record a payment",
+        "text": "A payment is recorded against the statement and the status changes to match.",
+        "shot": "valle-finance-connect-statements-payment.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-finance-connect-statements-pos-report.jpg",
+        "caption": "The POS report with till names waiting to be linked to an operator (demonstration data).",
+        "url": "finance connect / pos report",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-statements-pos-lines.jpg",
+        "caption": "The lines loaded from the till export.",
+        "url": "finance connect / pos report / lines",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-statements-report.jpg",
+        "caption": "The client activity report with its filters, operator list and totals.",
+        "url": "finance connect / client activity report",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-statements-list.jpg",
+        "caption": "The statements for a month with their status and actions.",
+        "url": "finance connect / statements",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-statements-payment.jpg",
+        "caption": "The payment dialog for a statement.",
+        "url": "finance connect / statements / payment",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Finance officer",
+      "Cashier",
+      "Administrator"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "ExcelJS",
+      "PDFKit"
+    ],
+    "integrations": [
+      "POS export files",
+      "Credit report entries",
+      "Resend e-mail",
+      "PDF export",
+      "Excel export"
+    ],
+    "quality": [
+      "An uploaded till file is recognised if it is loaded again, so no line is counted twice.",
+      "The paid amount of a statement is derived from line ticks and cannot be typed directly.",
+      "Line adjustments are limited to administrators on the server and require a reason.",
+      "E-mail sending stays off until a mail key is configured."
+    ],
+    "suitedFor": [
+      "Activity park: reconciling till sales with agency credit before invoicing",
+      "Hotel or resort: issuing monthly statements to tour operators",
+      "Excursion company: tracking which agency invoices are paid or overdue",
+      "Wholesaler with account customers: carrying balances forward month to month",
+      "Venue paying reseller commission: agreeing figures before commission is paid"
+    ],
+    "sectors": [
+      "Finance and banking",
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Credit-Desk-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Credit-Desk-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-finance-connect"
+  },
+  {
+    "slug": "valle-finance-connect-operators",
+    "title": "Operators and rates: agency directory, agreements, price lists and map",
+    "short": "Operators and rates",
+    "oneLine": "One directory holds every tour operator with its rate, agreement dates and contacts, plus the price list for each rate.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, finance and business relations",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In use",
+    "summary": "The reference data behind the credit report. It replaces the spreadsheet of operators, warns when a rate agreement is about to end, finds operators written twice, and keeps dated versions of the price list.",
+    "brief": [
+      "Every price on an entry depends on who the operator is and which rate it has agreed. When that list lives in a spreadsheet, the same agency ends up typed three ways and an expired agreement goes unnoticed.",
+      "This module makes the directory the single source for entries, bookings and statements, and gives sales staff a view they can search without seeing bank details."
+    ],
+    "built": [
+      {
+        "t": "Operator directory",
+        "d": "Each operator has its rate, account type, commission, contacts and region. The list filters by any of these and exports a contact directory."
+      },
+      {
+        "t": "Rate agreement dates",
+        "d": "Start and end dates are stored for each agreement. The directory warns 30 days before an agreement ends and flags the ones that have."
+      },
+      {
+        "t": "Written twice",
+        "d": "Operators with the same or similar names are listed as possible duplicates. Staff merge them or mark them as not the same."
+      },
+      {
+        "t": "Operator page",
+        "d": "One page per operator shows its details, contacts and rate agreement, with the days left before it ends."
+      },
+      {
+        "t": "Regions map",
+        "d": "Operators are placed on a map of Mauritius by region, with addresses located through a public geocoding service."
+      },
+      {
+        "t": "Price list by rate",
+        "d": "A grid shows every activity against every rate. A new version takes effect from a chosen date and earlier prices stay in the history."
+      },
+      {
+        "t": "Rate report",
+        "d": "Revenue is broken down by rate type, by operator and by activity category for a chosen period."
+      },
+      {
+        "t": "Bank details kept back",
+        "d": "Reservations and sales roles can read the directory but the server does not send them an operator's bank details."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Search the directory",
+        "text": "Staff filter operators by rate, account type, region or agreement status.",
+        "shot": "valle-finance-connect-operators-directory.jpg"
+      },
+      {
+        "title": "Clear the duplicates",
+        "text": "Names that look alike are reviewed and either merged or marked as different.",
+        "shot": "valle-finance-connect-operators-duplicates.jpg"
+      },
+      {
+        "title": "Open an operator",
+        "text": "The operator page shows contacts, the agreement and how long it has left.",
+        "shot": "valle-finance-connect-operators-detail.jpg"
+      },
+      {
+        "title": "See them on the map",
+        "text": "The regions map shows where operators are based.",
+        "shot": "valle-finance-connect-operators-regions.jpg"
+      },
+      {
+        "title": "Maintain the prices",
+        "text": "Prices are edited in a grid per rate and saved as a version valid from a date.",
+        "shot": null
+      },
+      {
+        "title": "Read the rate report",
+        "text": "Revenue is shown per rate type, operator and category.",
+        "shot": "valle-finance-connect-operators-rate-report.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-finance-connect-operators-directory.jpg",
+        "caption": "The operator directory with its counts, filters and agreement warnings (demonstration data).",
+        "url": "finance connect / operators",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-operators-duplicates.jpg",
+        "caption": "Operators that appear to be written twice, with merge and not the same.",
+        "url": "finance connect / operators / duplicates",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-operators-detail.jpg",
+        "caption": "An operator page whose rate agreement ends in 20 days.",
+        "url": "finance connect / operators / detail",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-operators-regions.jpg",
+        "caption": "Operators grouped by region on a map.",
+        "url": "finance connect / operators / regions",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-operators-rate-report.jpg",
+        "caption": "Revenue by rate type, operator and category.",
+        "url": "finance connect / rates / report",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Finance officer",
+      "Reservations officer",
+      "Sales",
+      "Telephonist",
+      "Administrator"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "Leaflet"
+    ],
+    "integrations": [
+      "OpenStreetMap",
+      "Credit report entries",
+      "Bookings",
+      "Statements",
+      "Excel export"
+    ],
+    "quality": [
+      "Prices are stored with a valid-from date, so an old entry keeps the price of its day.",
+      "Bank details are removed on the server for roles that should not see them.",
+      "A telephonist account can open the operator directory and nothing else.",
+      "Merging two operators moves the entries, statements and till lines to the one that is kept."
+    ],
+    "suitedFor": [
+      "Activity park: keeping agency rates and agreements in one place",
+      "Hotel sales office: tracking contract dates with tour operators",
+      "Excursion company: maintaining price lists per reseller rate",
+      "Distributor with dealers: cleaning a customer list of duplicate names"
+    ],
+    "sectors": [
+      "Finance and banking",
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Credit-Desk-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Credit-Desk-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-finance-connect"
+  },
+  {
+    "slug": "valle-finance-connect-bookings",
+    "title": "Bookings and front desk: reservations, arrival check-in and daily numbers",
+    "short": "Bookings and check-in",
+    "oneLine": "Reservations staff record bookings, the hostess checks guests in on arrival, and operations see how many people to expect.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, finance and business relations",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In use",
+    "summary": "The front office side of the system. A booking records who is coming, who pays and which activities. The front desk marks arrivals from a phone, and each booking shows whether its credit report entry exists.",
+    "brief": [
+      "A booking and a credit report entry describe the same group at two moments: before they arrive and after they are served. When the two are kept apart, an agency visit can be delivered and never billed.",
+      "This module keeps them linked. The booking list shows which agency bookings still have nothing entered, and operations get a head count per day without phoning the reservations desk."
+    ],
+    "built": [
+      {
+        "t": "Booking form",
+        "d": "Staff record the client, the operator or direct booking, the head count, the activities, transport and who pays."
+      },
+      {
+        "t": "Who pays",
+        "d": "Each booking is marked as paid by the operator, by the client, in advance, by card on the website or free of charge."
+      },
+      {
+        "t": "List and calendar",
+        "d": "Bookings are read as a filtered list or a month calendar that marks agency, tentative and arrived bookings."
+      },
+      {
+        "t": "Front desk check-in",
+        "d": "The hostess marks a group as arrived, no show, cancelled or postponed. Arrival cannot be recorded before the day itself."
+      },
+      {
+        "t": "Link to the credit report",
+        "d": "An agency booking shows its entry reference once typed, or a warning when the head count differs or nothing is entered."
+      },
+      {
+        "t": "Operations view",
+        "d": "People expected per day are broken down by rate, booking type, who pays, nationality and activity, with no-shows per operator."
+      },
+      {
+        "t": "Stale edits refused",
+        "d": "If two people change the same booking, the second save is refused and the newer version is shown."
+      },
+      {
+        "t": "Sheet import and Excel",
+        "d": "Bookings can be imported from a shared booking sheet when one is connected, and any list exports to Excel."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Read today's bookings",
+        "text": "Reservations staff see the day's bookings with counts, filters and the credit report state of each.",
+        "shot": "valle-finance-connect-bookings-list.jpg"
+      },
+      {
+        "title": "Add a booking",
+        "text": "A form takes the client, operator, head count, activities and who pays.",
+        "shot": "valle-finance-connect-bookings-new-booking.jpg"
+      },
+      {
+        "title": "Look ahead",
+        "text": "The calendar shows the month with each booking as a coloured chip.",
+        "shot": "valle-finance-connect-bookings-calendar.jpg"
+      },
+      {
+        "title": "Check guests in",
+        "text": "At the desk the hostess taps Check in on her phone when the group arrives.",
+        "shot": "valle-finance-connect-bookings-front-desk-phone.jpg"
+      },
+      {
+        "title": "Plan the day",
+        "text": "Operations read the people expected per day and the totals for the period.",
+        "shot": "valle-finance-connect-bookings-operations.jpg"
+      },
+      {
+        "title": "Break it down",
+        "text": "The same view lists people by time of day, nationality and activity.",
+        "shot": "valle-finance-connect-bookings-operations-activities.jpg"
+      },
+      {
+        "title": "Type the entry",
+        "text": "The cashier makes the credit report entry from the booking, and the booking shows its reference.",
+        "shot": null
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-finance-connect-bookings-list.jpg",
+        "caption": "Today's bookings with filters, counts and the credit report column (demonstration data).",
+        "url": "finance connect / bookings",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-bookings-new-booking.jpg",
+        "caption": "The booking form with type, who pays, activities and transport.",
+        "url": "finance connect / bookings / new",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-bookings-calendar.jpg",
+        "caption": "The month calendar with agency, tentative and arrived bookings.",
+        "url": "finance connect / bookings / calendar",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-bookings-front-desk-phone.jpg",
+        "caption": "Front desk check-in on a phone, with undo and a status menu on each card.",
+        "url": "finance connect / bookings / front desk",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      },
+      {
+        "file": "valle-finance-connect-bookings-operations.jpg",
+        "caption": "The operations view with key figures and people per day.",
+        "url": "finance connect / operations",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-bookings-operations-activities.jpg",
+        "caption": "People by time of day and nationality, and the activities booked.",
+        "url": "finance connect / operations / activities",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Reservations officer",
+      "Sales",
+      "Hostess",
+      "Operations",
+      "Cashier",
+      "Administrator"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "ExcelJS"
+    ],
+    "integrations": [
+      "Credit report entries",
+      "Operator directory",
+      "Booking sheet import",
+      "Excel export"
+    ],
+    "quality": [
+      "A booking saved from an out-of-date copy is refused on the server.",
+      "Check-in is rejected for any date after today.",
+      "Front office roles are limited on the server to bookings, operators and rates.",
+      "The front desk page is laid out for a phone held at the entrance."
+    ],
+    "suitedFor": [
+      "Activity park: taking group bookings and checking them in at the gate",
+      "Excursion operator: knowing each morning how many guests are expected",
+      "Restaurant or venue with agency groups: linking reservations to billing",
+      "Event space: tracking tentative, confirmed and cancelled bookings by month",
+      "Hotel activity desk: recording who pays for each reservation"
+    ],
+    "sectors": [
+      "Finance and banking",
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Credit-Desk-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Credit-Desk-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-finance-connect"
+  },
+  {
+    "slug": "valle-finance-connect-taxi-commission",
+    "title": "Taxi commission: driver commissions from entry to bank payment file",
+    "short": "Taxi commission",
+    "oneLine": "The desk records commission owed to taxi drivers and guides, finance approves it, and the system writes the bank payment file.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, finance and business relations",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In use",
+    "summary": "A payment workflow for commissions owed to the drivers who bring guests. Each agent has a card with identity and bank details, each commission is approved or rejected, and approved ones are paid by one bulk transfer file.",
+    "brief": [
+      "Drivers, guides and hotel concierges who bring guests are paid a commission. Paying it in cash from the till leaves no clean record and no check that the same booking is not claimed twice.",
+      "This module moves the payment to bank transfer. The desk types the commission, finance approves it, tax is deducted where the rule applies, and one file goes to the bank."
+    ],
+    "built": [
+      {
+        "t": "Agent cards",
+        "d": "Each driver or guide has a card with identity number, taxi number, phone and bank account. One identity or bank account can only belong to one card."
+      },
+      {
+        "t": "Commission entry",
+        "d": "The cashier picks the agent, types the guest, hotel, booking number and commission. Missing card details are highlighted and saved with the commission."
+      },
+      {
+        "t": "Tax deducted at source",
+        "d": "A 3 percent deduction is applied per agent per month once the month passes the threshold, and the entry shows it before saving."
+      },
+      {
+        "t": "Send for payment",
+        "d": "At the end of a shift the desk ticks the day's commissions and submits them to finance."
+      },
+      {
+        "t": "Approve or reject",
+        "d": "Finance approves each commission or rejects it with a reason, which sends it back to the cashier to correct."
+      },
+      {
+        "t": "Bank payment file",
+        "d": "Approved commissions are written to a bulk transfer file in the bank's format and marked paid. Cancelling the file returns them to approved."
+      },
+      {
+        "t": "Statements and dashboard",
+        "d": "Each agent has a statement in PDF or Excel, and a monthly dashboard totals commission, tax and net per agent."
+      },
+      {
+        "t": "Checks on the data",
+        "d": "A booking number can be used once per agent, back-dating is limited to 31 days, and a changed bank account sends approved commissions back for review."
+      },
+      {
+        "t": "Daily reconciliation",
+        "d": "A till export of commissions can be compared with the day's entries. The file is read for the comparison and not stored."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Register the agent",
+        "text": "A card is created once with identity and bank details and reused for every later commission.",
+        "shot": "valle-finance-connect-taxi-commission-agents.jpg"
+      },
+      {
+        "title": "Type the commission",
+        "text": "The cashier selects the agent and enters the guest, booking number and amount.",
+        "shot": "valle-finance-connect-taxi-commission-entry.jpg"
+      },
+      {
+        "title": "Submit the day",
+        "text": "The day's commissions are ticked and sent to finance for payment.",
+        "shot": "valle-finance-connect-taxi-commission-submit.jpg"
+      },
+      {
+        "title": "Approve or reject",
+        "text": "Finance reviews each line with its tax and net amount and approves or rejects it.",
+        "shot": "valle-finance-connect-taxi-commission-payment.jpg"
+      },
+      {
+        "title": "Create the bank file",
+        "text": "One file is generated for all approved commissions and listed with its total.",
+        "shot": "valle-finance-connect-taxi-commission-files.jpg"
+      },
+      {
+        "title": "Follow the month",
+        "text": "The dashboard shows commission, tax and net for the month and per agent.",
+        "shot": "valle-finance-connect-taxi-commission-dashboard.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-finance-connect-taxi-commission-agents.jpg",
+        "caption": "The agent directory with one card per driver or guide (demonstration data, invented account numbers).",
+        "url": "finance connect / taxi commission / agents",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-taxi-commission-entry.jpg",
+        "caption": "A commission entry filled from the agent's card.",
+        "url": "finance connect / taxi commission / entry",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-taxi-commission-submit.jpg",
+        "caption": "Today's commissions ticked and ready to send for payment.",
+        "url": "finance connect / taxi commission / submit",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-taxi-commission-payment.jpg",
+        "caption": "Finance approves or rejects each commission and creates the payment file (invented account numbers).",
+        "url": "finance connect / taxi commission / payment",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-taxi-commission-files.jpg",
+        "caption": "The payment files generated, each with its count and total.",
+        "url": "finance connect / taxi commission / files",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-taxi-commission-dashboard.jpg",
+        "caption": "The monthly dashboard with commission, tax deducted and net per agent.",
+        "url": "finance connect / taxi commission / dashboard",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Cashier",
+      "Finance officer",
+      "Administrator"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "ExcelJS",
+      "PDFKit"
+    ],
+    "integrations": [
+      "Bank bulk payment file",
+      "POS commission export",
+      "PDF statements",
+      "Excel export",
+      "Activity log"
+    ],
+    "quality": [
+      "Identity numbers are checked against the national format before a card is saved.",
+      "The same booking number cannot be entered twice for one agent.",
+      "A commission is only marked paid when it is included in a generated bank file.",
+      "Changing an agent's bank account returns approved commissions to review before they can be paid.",
+      "Approval and payment file actions are limited to finance and administrators on the server."
+    ],
+    "suitedFor": [
+      "Attraction or park: paying drivers who bring guests by bank transfer",
+      "Restaurant or shop: recording and approving guide commissions",
+      "Hotel: paying referral fees to outside agents with tax deducted",
+      "Any business paying many small commissions: producing one bulk bank file"
+    ],
+    "sectors": [
+      "Finance and banking",
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Credit-Desk-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Credit-Desk-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-finance-connect"
+  },
+  {
+    "slug": "valle-finance-connect-taxi-pr",
+    "title": "Taxi PR: which drivers and hotels bring guests, and trends",
+    "short": "Taxi PR",
+    "oneLine": "Sales staff see which taxi drivers and hotels brought guests today, who has stopped coming, and how the numbers move.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, finance and business relations",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In use",
+    "summary": "A sales view built on taxi bookings received from the till. It follows each driver and hotel over time, so the team knows whom to thank, whom to call and which hotels are sending fewer guests.",
+    "brief": [
+      "A large share of walk-in guests arrive by taxi, and the driver chooses where to take them. Keeping those drivers coming is sales work, and it needs to know who came this week and who has not been seen for a month.",
+      "This module reads the taxi bookings recorded at the till and turns them into a contact list with activity behind every name."
+    ],
+    "built": [
+      {
+        "t": "Today, live",
+        "d": "The page lists today's taxi arrivals with driver, hotel and head count as the till records them."
+      },
+      {
+        "t": "Active, dormant, never came",
+        "d": "Each driver is classed by recent activity, so the team can see at once who has stopped coming."
+      },
+      {
+        "t": "Driver record",
+        "d": "A panel per driver shows visits, guests, hotels served and notes, with buttons to call or open a WhatsApp chat."
+      },
+      {
+        "t": "Hotels up and down",
+        "d": "Hotels are ranked by guests sent, with the change against the previous period."
+      },
+      {
+        "t": "Calendar and trends",
+        "d": "A calendar shows arrivals per day and a trends page charts taxis, guests and bookings over time."
+      },
+      {
+        "t": "Side by side",
+        "d": "Up to four drivers or hotels can be placed side by side over the same period."
+      },
+      {
+        "t": "Feed from the till",
+        "d": "Taxi bookings arrive through an endpoint protected by a token, and a booking sent twice is stored once."
+      },
+      {
+        "t": "Driver register",
+        "d": "A driver register and a follow-up pipeline can be read from a shared sheet when one is connected."
+      }
+    ],
+    "flow": [
+      {
+        "title": "See today",
+        "text": "Sales open the live page and see the drivers and hotels that brought guests so far.",
+        "shot": "valle-finance-connect-taxi-pr-today.jpg"
+      },
+      {
+        "title": "Open a driver",
+        "text": "A driver's record shows the visit history, notes and contact buttons.",
+        "shot": "valle-finance-connect-taxi-pr-taxi-record.jpg"
+      },
+      {
+        "title": "Check the hotels",
+        "text": "Hotels are listed with guests sent and whether they are up or down.",
+        "shot": "valle-finance-connect-taxi-pr-hotels.jpg"
+      },
+      {
+        "title": "Look at the calendar",
+        "text": "Arrivals are shown per day across the month.",
+        "shot": "valle-finance-connect-taxi-pr-calendar.jpg"
+      },
+      {
+        "title": "Read the trends",
+        "text": "Charts show how taxis, guests and bookings have moved.",
+        "shot": "valle-finance-connect-taxi-pr-trends.jpg"
+      },
+      {
+        "title": "Compare a few",
+        "text": "Selected drivers or hotels are compared over the same dates.",
+        "shot": "valle-finance-connect-taxi-pr-compare.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-finance-connect-taxi-pr-today.jpg",
+        "caption": "Today's taxi arrivals as they come in from the till (demonstration data).",
+        "url": "finance connect / taxi pr / today",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-taxi-pr-taxi-record.jpg",
+        "caption": "One driver's record with visits, hotels and notes.",
+        "url": "finance connect / taxi pr / taxis / record",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-taxi-pr-hotels.jpg",
+        "caption": "Hotels ranked by guests sent, with the change on the previous period.",
+        "url": "finance connect / taxi pr / hotels",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-taxi-pr-calendar.jpg",
+        "caption": "Taxi arrivals per day on a month calendar.",
+        "url": "finance connect / taxi pr / calendar",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-taxi-pr-trends.jpg",
+        "caption": "Trends for taxis, guests and bookings.",
+        "url": "finance connect / taxi pr / trends",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-taxi-pr-compare.jpg",
+        "caption": "Several drivers compared over the same period.",
+        "url": "finance connect / taxi pr / compare",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Sales",
+      "Reservations officer",
+      "Administrator"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "Three.js"
+    ],
+    "integrations": [
+      "POS taxi booking feed",
+      "Google Sheets",
+      "WhatsApp link",
+      "Taxi commission cards"
+    ],
+    "quality": [
+      "The feed endpoint refuses any request without its token.",
+      "A booking received twice from the till is stored once.",
+      "Drivers from the till are matched to commission cards by name similarity.",
+      "The page keeps working from saved bookings when no shared sheet is connected."
+    ],
+    "suitedFor": [
+      "Tourist attraction: keeping track of taxi drivers who bring visitors",
+      "Restaurant in a resort area: seeing which hotels send guests",
+      "Shop or showroom paying referral commission: spotting referrers who stopped coming",
+      "Tour desk: comparing partners over the same weeks"
+    ],
+    "sectors": [
+      "Finance and banking",
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Credit-Desk-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Credit-Desk-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-finance-connect"
+  },
+  {
+    "slug": "valle-finance-connect-admin",
+    "title": "Administration: staff accounts, roles, activity log and issue reports",
+    "short": "Administration and access",
+    "oneLine": "Administrators manage staff accounts and roles, read who did what, answer issue reports and set the rules for closing days.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, finance and business relations",
+    "year": "2026",
+    "period": "November 2026 to present",
+    "role": "Design, development and deployment",
+    "status": "In use",
+    "summary": "The controls around the finance system. Every account has one role that decides which pages and actions it gets, every change is written to an activity log, and staff can report a problem from any page.",
+    "brief": [
+      "A system that holds billing and bank payment data needs to know who is allowed to do what, and to be able to show afterwards who did it.",
+      "This module covers sign-in, roles and the log, and gives staff a direct way to tell the administrator when something on a page is wrong."
+    ],
+    "built": [
+      {
+        "t": "Staff accounts",
+        "d": "An administrator creates accounts, sets the role, resets a password or switches an account off."
+      },
+      {
+        "t": "Eleven roles",
+        "d": "Roles cover the till, finance, reservations, hostess, sales, operations, telephonist and purchasing. Each one opens only its own pages."
+      },
+      {
+        "t": "Sign-in per module",
+        "d": "The sign-in page names the module being opened, and an account without the right role is turned away."
+      },
+      {
+        "t": "Activity log",
+        "d": "Every create, edit, void, approval and sign-in is logged as a readable sentence with the staff member and time. The log filters and exports."
+      },
+      {
+        "t": "Report an issue",
+        "d": "A button in the top bar lets anyone describe a problem and attach a screenshot. The page they were on is sent with it."
+      },
+      {
+        "t": "Issues inbox",
+        "d": "The administrator sets each report to open, in progress, fixed or will not fix, and writes a note back to the reporter."
+      },
+      {
+        "t": "Closing days and settings",
+        "d": "Finance closes and reopens days from one page. Settings hold the commission rules and the wording used on statements."
+      },
+      {
+        "t": "Sessions and limits",
+        "d": "The session is a cookie that scripts cannot read. Changing a password or signing out ends it, and sign-in and write requests are rate limited."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Sign in",
+        "text": "Staff sign in with e-mail and password on the page for their module.",
+        "shot": "valle-finance-connect-admin-sign-in.jpg"
+      },
+      {
+        "title": "Manage accounts",
+        "text": "The administrator adds a staff member and chooses the role.",
+        "shot": "valle-finance-connect-admin-staff.jpg"
+      },
+      {
+        "title": "Read the log",
+        "text": "The activity log is filtered by area, person or date to see what was changed.",
+        "shot": "valle-finance-connect-admin-activity.jpg"
+      },
+      {
+        "title": "Report a problem",
+        "text": "A staff member describes what went wrong without leaving the page.",
+        "shot": "valle-finance-connect-admin-report-issue.jpg"
+      },
+      {
+        "title": "Answer it",
+        "text": "The administrator opens the report in the inbox, sets its status and replies.",
+        "shot": "valle-finance-connect-admin-issues.jpg"
+      },
+      {
+        "title": "Close the day",
+        "text": "Finance closes checked days so their entries can no longer change.",
+        "shot": "valle-finance-connect-admin-close-days.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-finance-connect-admin-sign-in.jpg",
+        "caption": "The sign-in page for one module.",
+        "url": "finance connect / sign in",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-admin-staff.jpg",
+        "caption": "Staff accounts with their roles (demonstration accounts).",
+        "url": "finance connect / administration / staff",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-admin-activity.jpg",
+        "caption": "The activity log filtered to entries, one sentence per action.",
+        "url": "finance connect / administration / activity",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-admin-report-issue.jpg",
+        "caption": "The report an issue dialog opened from the top bar.",
+        "url": "finance connect / report an issue",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-admin-issues.jpg",
+        "caption": "The issues inbox with status and the note to the reporter.",
+        "url": "finance connect / administration / issues",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-finance-connect-admin-close-days.jpg",
+        "caption": "Days of the month with their closed or open state.",
+        "url": "finance connect / administration / close days",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Administrator",
+      "Finance officer",
+      "All staff"
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "bcrypt",
+      "JSON Web Tokens"
+    ],
+    "integrations": [
+      "Activity log export",
+      "All modules",
+      "Railway deployment",
+      "GitHub Actions"
+    ],
+    "quality": [
+      "Passwords are hashed with bcrypt and never stored or logged in clear.",
+      "The session cookie is HTTP-only and same-site strict, and requests need a custom header.",
+      "Changing a password or signing out invalidates the sessions already issued.",
+      "Sign-in attempts are limited per e-mail address and write requests per staff member.",
+      "Role checks are enforced on the server for every route, not only in the menu.",
+      "Tests, a build and lint checks run on every push before deployment."
+    ],
+    "suitedFor": [
+      "Finance team: giving each person access to their own pages only",
+      "Business with shift staff: seeing who changed a record and when",
+      "Small company without an IT desk: collecting problem reports in one inbox",
+      "Any office handling payments: closing a day so figures stop moving"
+    ],
+    "sectors": [
+      "Finance and banking",
+      "Tourism and attractions"
+    ],
+    "repos": [
+      {
+        "name": "Valle-Credit-Desk-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-Credit-Desk-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-finance-connect"
   },
   {
     "slug": "valle-expo-qr",
