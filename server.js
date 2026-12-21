@@ -257,7 +257,7 @@ app.get('/llms.txt', wrap(async (req, res) => {
   const p = content.profile();
   const o = content.offers();
   const all = await db.listProjects();
-  const top = all.filter((x) => !x.parent);
+  const top = all.filter((x) => !x.parent && x.category !== 'earlier');
   const out = [
     `# ${p.shortName}, freelance software engineer in Mauritius`,
     '',
@@ -276,7 +276,7 @@ app.get('/llms.txt', wrap(async (req, res) => {
     `- [Services](${SITE_URL}/services): every service in detail`,
     `- [How I work](${SITE_URL}/how-i-work): first call, proposal, deposit, weekly versions, training, support`,
     `- [Questions](${SITE_URL}/faq): cost, timing, payment, ownership, support`,
-    `- [Work](${SITE_URL}/work): ${all.length} projects with screenshots`,
+    `- [Work](${SITE_URL}/work): ${all.filter((x) => x.category !== 'earlier').length} projects with screenshots`,
     `- [Contact](${SITE_URL}/contact): enquiry form with file upload`,
     `- [En français](${SITE_URL}/fr)`,
     '',
@@ -308,7 +308,7 @@ app.get('/sitemap.xml', wrap(async (req, res) => {
   const urls = [
     ['/', '1.0'], ['/pricing', '0.9'], ['/services', '0.9'], ['/how-i-work', '0.8'], ['/faq', '0.8'], ['/work', '0.8'], ['/contact', '0.8'], ['/fr', '0.8'], ['/about', '0.6'], ['/archive', '0.3'],
     ...o.landings.map((l) => ['/for/' + l.slug, '0.9']),
-    ...projects.map((p) => [`/work/${p.slug}`, p.parent ? '0.5' : '0.7'])
+    ...projects.map((p) => [`/work/${p.slug}`, p.category === 'earlier' ? '0.2' : p.parent ? '0.5' : '0.7'])
   ];
   res.type('application/xml').send(
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -320,7 +320,7 @@ app.get('/sitemap.xml', wrap(async (req, res) => {
 /* ---------- pages ---------- */
 
 app.get('/', track, wrap(async (req, res) => {
-  const projects = await db.listProjects();
+  const projects = (await db.listProjects()).filter((p) => p.category !== 'earlier');
   res.render('home', {
     featured: projects.filter((p) => p.featured),
     groups: groupByCategory(projects),
@@ -332,10 +332,11 @@ app.get('/', track, wrap(async (req, res) => {
 
 app.get('/work', track, wrap(async (req, res) => {
   const category = content.category(req.query.type) ? req.query.type : null;
-  const all = await db.listProjects();
+  const everything = await db.listProjects();
+  const all = category === 'earlier' ? everything : everything.filter((p) => p.category !== 'earlier');
   const sectors = [...new Set(all.flatMap((p) => p.sectors || []))].sort();
   const sector = sectors.includes(req.query.sector) ? req.query.sector : null;
-  let projects = await db.listProjects({ category, sector });
+  let projects = (await db.listProjects({ category, sector })).filter((p) => category === 'earlier' || p.category !== 'earlier');
   const allServices = content.services().groups.flatMap((g) => g.items);
   const service = allServices.find((x) => x.key === req.query.service) || null;
   if (service) {
@@ -421,13 +422,15 @@ app.get('/about', track, (req, res) => {
   });
 });
 
-app.get('/archive', track, (req, res) => {
+app.get('/archive', track, wrap(async (req, res) => {
+  const earlier = (await db.listProjects()).filter((p) => p.category === 'earlier');
   res.render('archive', {
+    earlier,
     title: 'Repository archive',
-    description: 'The full list of repositories behind the work on this site.',
+    description: 'Earlier work, assignments and competitions, and the full list of repositories behind the work on this site.',
     archive: content.archive()
   });
-});
+}));
 
 app.get('/contact', track, wrap(async (req, res) => {
   const projects = await db.listProjects();

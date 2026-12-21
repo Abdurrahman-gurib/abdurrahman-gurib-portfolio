@@ -31,6 +31,12 @@ function load() {
     };
   });
   const services = read('services.json');
+  // Keep earlier and student work out of the "see it done" lists when a service has stronger examples.
+  const old = new Set(projects.filter((x) => x.category === 'earlier').map((x) => x.slug));
+  for (const g of services.groups) for (const it of g.items) {
+    const strong = (it.seen || []).filter((k) => !old.has(k));
+    if (strong.length) it.seen = strong;
+  }
   cache = { profile, archive, projects, services, offers };
   return cache;
 }
@@ -40,7 +46,7 @@ const CATEGORIES = [
   { key: 'valle', label: 'Work projects, Vallé Advenature Park', blurb: 'Systems I design and build as the park\'s Lead Software Engineer. Shown with care: no operating data.' },
   { key: 'demo', label: 'Security and compliance', blurb: 'Working demonstrations on synthetic data, and security tools.' },
   { key: 'ai', label: 'AI and data', blurb: 'Applied machine learning and MSc work.' },
-  { key: 'earlier', label: 'Assignments, hackathons and earlier work', blurb: 'Assignments, competitions, QA automation and earlier builds.' }
+  { key: 'earlier', label: 'Earlier work, assignments and competitions', blurb: 'Assignments, competitions, QA automation and earlier builds, kept for the record.', archived: true }
 ];
 
 module.exports = {
@@ -49,6 +55,7 @@ module.exports = {
   projects: () => load().projects,
   services: () => load().services,
   offers: () => load().offers,
-  categories: () => CATEGORIES,
+  categories: () => CATEGORIES.filter((c) => !c.archived),
+  current: () => load().projects.filter((p) => p.category !== 'earlier'),
   category: (key) => CATEGORIES.find((c) => c.key === key) || null
 };

@@ -1,12 +1,23 @@
 <%- include('partials/head') %>
 <section class="page-top">
   <div class="wrap">
-    <h1>Repository archive</h1>
+    <h1>Archive</h1>
     <p><%= archive.intro %></p>
   </div>
 </section>
+<% if (earlier.length) { %>
+<section class="band">
+  <div class="wrap">
+    <div class="head"><div><h2>Earlier work, assignments and competitions</h2><p>Written up for the record: university assignments, hackathon entries, QA automation and builds from before the client work.</p></div></div>
+    <ul class="hits">
+      <% earlier.forEach(function (p) { %><li><a href="/work/<%= p.slug %>"><b><%= p.short %></b></a><span><%= p.year %>. <%= p.oneLine %></span></li><% }) %>
+    </ul>
+  </div>
+</section>
+<% } %>
 <section>
   <div class="wrap">
+    <h2 class="sub">Repositories</h2>
     <% archive.groups.forEach(function (g) { var rows = archive.repos.filter(function (r) { return r.group === g.key; }); if (!rows.length) return; %>
     <section class="reg-group" data-rise>
       <header class="reg-title">
