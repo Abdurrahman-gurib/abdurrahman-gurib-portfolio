@@ -32,7 +32,8 @@ app.use(
         defaultSrc: ["'self'"],
         imgSrc: ["'self'", 'data:'],
         styleSrc: ["'self'"],
-        scriptSrc: ["'self'"],
+        scriptSrc: ["'self'", 'https://plausible.io'],
+        connectSrc: ["'self'", 'https://plausible.io'],
         fontSrc: ["'self'"],
         frameAncestors: ["'none'"],
         formAction: ["'self'"]
@@ -57,6 +58,7 @@ app.use('/fonts/plex-mono', express.static(path.join(__dirname, 'node_modules/@f
 
 app.use((req, res, next) => {
   res.locals.site = SITE_URL;
+  res.locals.statsDomain = /^https:/.test(SITE_URL) ? new URL(SITE_URL).host : null;
   res.locals.profile = content.profile();
   res.locals.categories = content.categories();
   res.locals.services = content.services();

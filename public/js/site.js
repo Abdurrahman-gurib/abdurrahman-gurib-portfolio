@@ -221,10 +221,25 @@
           busy = false; send.disabled = false; field.focus();
         });
     };
-    opener.addEventListener('click', function () { show(true); });
+    opener.addEventListener('click', function () { show(true); if (window.plausible) window.plausible('Chat opened'); });
     chat.querySelector('.chat-close').addEventListener('click', function () { show(false); });
     chat.addEventListener('keydown', function (e) { if (e.key === 'Escape') show(false); });
-    form.addEventListener('submit', function (e) { e.preventDefault(); var t = field.value; field.value = ''; ask(t); });
+    form.addEventListener('submit', function (e) { e.preventDefault(); var t = field.value; field.value = ''; ask(t); if (window.plausible) window.plausible('Chat question'); });
     chips.addEventListener('click', function (e) { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); });
   }
+})();
+
+/* Visitor statistics: count enquiries and WhatsApp clicks as goals. */
+(function () {
+  var hit = function (name) { if (window.plausible) window.plausible(name); };
+  var enquiry = document.querySelector('form.enquiry, form[action="/contact"]');
+  if (enquiry) enquiry.addEventListener('submit', function () { hit('Enquiry sent'); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (href.indexOf('wa.me') !== -1) hit('WhatsApp click');
+    else if (href.indexOf('tel:') === 0) hit('Phone click');
+    else if (href.indexOf('mailto:') === 0) hit('Email click');
+  });
 })();
