@@ -12494,7 +12494,1099 @@
         "name": "Valle-RnD-Connect-Backend-API",
         "public": false
       }
+    ],
+    "modules": [
+      "valle-project-controls-schedule",
+      "valle-project-controls-analytics",
+      "valle-project-controls-registers",
+      "valle-project-controls-site",
+      "valle-project-controls-quality",
+      "valle-project-controls-admin"
     ]
+  },
+  {
+    "slug": "valle-project-controls-schedule",
+    "title": "Schedule and progress: the project plan with live task updates",
+    "short": "Schedule and progress",
+    "oneLine": "A project plan imported from Microsoft Project becomes a live dashboard, Gantt chart and task list that the team updates from the browser.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, research and development",
+    "year": "2026",
+    "period": "December 2026",
+    "role": "Design, development and deployment",
+    "status": "Completed",
+    "summary": "The planner imports the schedule and the team records percent complete, actual dates and notes against each task. Bars can be dragged on the Gantt chart, linked tasks follow, and the last move can be undone.",
+    "brief": [
+      "A schedule kept in a desktop planning file is hard for a whole team to read and update. This module loads that plan into a shared web application, where every task shows its planned dates, progress, owner and state.",
+      "Importing a newer version of the plan keeps the progress, owners and notes the team has already recorded."
+    ],
+    "built": [
+      {
+        "t": "Plan import",
+        "d": "An administrator imports the plan exported from Microsoft Project. A later import keeps recorded progress, owners, notes and the dates of tasks moved in the app."
+      },
+      {
+        "t": "Project dashboard",
+        "d": "Percent complete, planned percent, the schedule performance index, stages, flags and the next milestone appear on one page."
+      },
+      {
+        "t": "Gantt chart",
+        "d": "Staff zoom by weeks, months or quarters, filter by stage, search, and switch dependency links and the critical path on or off."
+      },
+      {
+        "t": "Task updates",
+        "d": "Team members set percent complete, actual start and finish, owner and a status note. Each update is kept with the name of who made it."
+      },
+      {
+        "t": "Moving dates",
+        "d": "Dragging a bar sets a new start or finish. Dates snap to the working calendar and linked successor tasks are recalculated."
+      },
+      {
+        "t": "Undo a move",
+        "d": "The most recent move of a task can be undone once. The undo is refused if the task has been moved again since."
+      },
+      {
+        "t": "Progress curve",
+        "d": "A weekly S-curve compares planned progress with actual progress, which is stored once per day."
+      },
+      {
+        "t": "Excel report",
+        "d": "A workbook with summary, schedule, stages, procurement, months, S-curve, flags and team sheets can be downloaded."
+      },
+      {
+        "t": "Input checks",
+        "d": "Summary tasks cannot be edited directly, an actual start cannot be in the future, and a finish cannot come before its start."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Import the plan",
+        "text": "An administrator imports the schedule file and the project appears with its stages, tasks, links and dates.",
+        "shot": null
+      },
+      {
+        "title": "Read the dashboard",
+        "text": "The dashboard shows how much is done against what the plan expects today, stage by stage.",
+        "shot": "valle-project-controls-schedule-dashboard.jpg"
+      },
+      {
+        "title": "Open the Gantt chart",
+        "text": "Every task is drawn as a bar with its progress, its links and the critical path.",
+        "shot": "valle-project-controls-schedule-gantt.jpg"
+      },
+      {
+        "title": "Update a task",
+        "text": "A team member opens a task and records percent complete, actual dates, the owner and a status note.",
+        "shot": "valle-project-controls-schedule-task-update.jpg"
+      },
+      {
+        "title": "Move the dates",
+        "text": "Dragging a bar saves new dates, moves the linked tasks with it and offers an undo.",
+        "shot": "valle-project-controls-schedule-move-dates.jpg"
+      },
+      {
+        "title": "Check the curve",
+        "text": "The S-curve shows planned progress week by week and the actual progress recorded so far.",
+        "shot": "valle-project-controls-schedule-s-curve.jpg"
+      },
+      {
+        "title": "Review the updates",
+        "text": "A feed lists the latest progress updates with the task, the change and the time.",
+        "shot": "valle-project-controls-schedule-updates.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-project-controls-schedule-dashboard.jpg",
+        "caption": "The project dashboard for the fictional Sample Warehouse Fit-out, with progress against plan (demonstration data).",
+        "url": "project controls / dashboard",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-schedule-gantt.jpg",
+        "caption": "The Gantt chart with progress bars, dependency links and the critical path (demonstration data).",
+        "url": "project controls / gantt",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-schedule-task-update.jpg",
+        "caption": "The task panel where percent complete, actual dates, owner and status note are recorded (demonstration data).",
+        "url": "project controls / gantt / task",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-schedule-move-dates.jpg",
+        "caption": "After a bar is dragged, the app confirms how many linked tasks moved and offers an undo (demonstration data).",
+        "url": "project controls / gantt",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-schedule-s-curve.jpg",
+        "caption": "The weekly S-curve of planned progress with the actual progress recorded to date (demonstration data).",
+        "url": "project controls / dashboard",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-schedule-updates.jpg",
+        "caption": "The updates feed lists each recorded change of progress (demonstration data).",
+        "url": "project controls / updates",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Administrator",
+      "R&D team member",
+      "Viewer"
+    ],
+    "stack": [
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "ExcelJS",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Playwright"
+    ],
+    "integrations": [
+      "Microsoft Project plan import",
+      "Excel workbook export"
+    ],
+    "quality": [
+      "The progress and working calendar calculations are pure functions covered by automated tests.",
+      "Moving dates, with linked tasks and undo, is exercised by a scripted check against a PostgreSQL database in continuous integration.",
+      "Browser tests are written for the dashboard, the task list and date moves.",
+      "Every task update and date move is written to an audit log."
+    ],
+    "suitedFor": [
+      "Building contractor: keeping a works programme current across the site team",
+      "Fit-out company: tracking design, procurement and installation stages of each job",
+      "Property developer: following the progress of a project against its plan",
+      "Engineering consultancy: sharing a programme with people who lack planning software",
+      "Facilities team: planning refurbishment works made of linked tasks"
+    ],
+    "sectors": [
+      "Public sector and compliance"
+    ],
+    "repos": [
+      {
+        "name": "Valle-RnD-Connect-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-RnD-Connect-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-project-controls"
+  },
+  {
+    "slug": "valle-project-controls-analytics",
+    "title": "Schedule analytics: earned schedule, plan health and look-ahead reports",
+    "short": "Schedule analytics",
+    "oneLine": "Calculated views of the plan: earned schedule forecasts, a 14-point health assessment, critical path, float, work breakdown, procurement and a six-week look-ahead.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, research and development",
+    "year": "2026",
+    "period": "December 2026",
+    "role": "Design, development and deployment",
+    "status": "Completed",
+    "summary": "Every figure is calculated from the imported tasks and the progress the team records. The pages show whether the project is ahead or behind in time, how sound the plan logic is, and what must happen in the coming weeks.",
+    "brief": [
+      "A percentage on its own does not say when a project will finish or whether its plan can be trusted. These pages apply standard project controls methods to the schedule and present the results as figures, tables and charts.",
+      "Nothing is typed in by hand here. The pages change when the plan is imported again or the team records progress."
+    ],
+    "built": [
+      {
+        "t": "Earned schedule",
+        "d": "The page shows earned schedule, schedule variance in time, a time-based performance index and two forecast finish dates: at the current pace and if the rest goes to plan."
+      },
+      {
+        "t": "Schedule health",
+        "d": "A DCMA 14-point assessment checks logic, leads, lags, constraints, float, long durations, invalid dates, missed tasks and the critical path, with a result per check."
+      },
+      {
+        "t": "Critical path and float",
+        "d": "Staff see the critical chain, near-critical tasks, float grouped into bands and tasks with open ends."
+      },
+      {
+        "t": "Six-week look-ahead",
+        "d": "For each of the next six weeks the page lists what starts, what carries on and what must finish. It can be printed."
+      },
+      {
+        "t": "Work breakdown",
+        "d": "Progress rolls up through the work breakdown structure, weighted by task duration, and is drawn as an icicle chart."
+      },
+      {
+        "t": "Procurement view",
+        "d": "Procurement packages are shown from order to delivery with lead time, float and whether each one is behind plan."
+      },
+      {
+        "t": "Cautious forecasts",
+        "d": "The pace-based forecast is marked as not reliable while less than ten percent of the project time has elapsed."
+      },
+      {
+        "t": "Tested calculations",
+        "d": "Analytics and controls are written as pure functions with automated tests, separate from the database and the web pages."
+      },
+      {
+        "t": "Charts drawn in SVG",
+        "d": "The charts are the application's own SVG components, so each one shows exactly the figures the calculations return."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open project controls",
+        "text": "Earned schedule figures and the two forecast finish dates show where the project stands in time.",
+        "shot": "valle-project-controls-analytics-earned-schedule.jpg"
+      },
+      {
+        "title": "Check plan health",
+        "text": "The 14-point assessment marks each check of the plan logic as met or not met.",
+        "shot": "valle-project-controls-analytics-schedule-health.jpg"
+      },
+      {
+        "title": "Follow the critical path",
+        "text": "The critical chain and the float of every task show where a delay would move the finish date.",
+        "shot": "valle-project-controls-analytics-critical-path.jpg"
+      },
+      {
+        "title": "Plan six weeks ahead",
+        "text": "The look-ahead lists the starts, ongoing work and required finishes of each coming week.",
+        "shot": "valle-project-controls-analytics-lookahead.jpg"
+      },
+      {
+        "title": "Roll up the breakdown",
+        "text": "The work breakdown view shows progress of each branch of the plan against its planned progress.",
+        "shot": "valle-project-controls-analytics-wbs.jpg"
+      },
+      {
+        "title": "Watch procurement",
+        "text": "Each package is drawn from order to delivery, with a marker on those behind plan.",
+        "shot": "valle-project-controls-analytics-procurement.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-project-controls-analytics-earned-schedule.jpg",
+        "caption": "Earned schedule figures and forecast finish dates for the sample project (demonstration data).",
+        "url": "project controls / controls",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-analytics-schedule-health.jpg",
+        "caption": "The 14-point schedule health assessment with a result for each check (demonstration data).",
+        "url": "project controls / schedule health",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-analytics-critical-path.jpg",
+        "caption": "The critical path and float page (demonstration data).",
+        "url": "project controls / critical path",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-analytics-lookahead.jpg",
+        "caption": "The six-week look-ahead, week by week (demonstration data).",
+        "url": "project controls / look-ahead",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-analytics-wbs.jpg",
+        "caption": "Progress rolled up through the work breakdown structure (demonstration data).",
+        "url": "project controls / wbs",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-analytics-procurement.jpg",
+        "caption": "Procurement packages from order to delivery with lead times and float (demonstration data).",
+        "url": "project controls / procurement",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Administrator",
+      "R&D team member",
+      "Viewer"
+    ],
+    "stack": [
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "React",
+      "TypeScript",
+      "Vite",
+      "SVG charts"
+    ],
+    "integrations": [
+      "Microsoft Project plan import",
+      "Excel workbook export"
+    ],
+    "quality": [
+      "The analytics and controls calculations are covered by automated tests that run in continuous integration.",
+      "Planned progress follows the project working calendar, including the shorter Saturday.",
+      "Flags are raised by fixed rules, so the same data always gives the same result.",
+      "The pace forecast carries a warning early in the project, when it cannot yet be trusted."
+    ],
+    "suitedFor": [
+      "Main contractor: forecasting the finish date from recorded progress",
+      "Project management office: checking the logic of a plan before relying on it",
+      "Developer or owner: seeing a weekly look-ahead without planning software",
+      "Procurement team: following long lead packages against the dates they are needed",
+      "Consultant planner: reporting critical path and float to a client"
+    ],
+    "sectors": [
+      "Public sector and compliance"
+    ],
+    "repos": [
+      {
+        "name": "Valle-RnD-Connect-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-RnD-Connect-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-project-controls"
+  },
+  {
+    "slug": "valle-project-controls-registers",
+    "title": "Site registers: RFIs, submittal forms and change orders tracked",
+    "short": "Site registers",
+    "oneLine": "Requests for information, submittal forms, change orders, punch items and actions, each numbered, assigned, dated and tracked from first issue to closure.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, research and development",
+    "year": "2026",
+    "period": "December 2026",
+    "role": "Design, development and deployment",
+    "status": "Completed",
+    "summary": "Each register has its own statuses and its own numbering. Every change to an item is kept in its history, and a form can be printed or saved as a PDF in the project layout.",
+    "brief": [
+      "Questions to the designer, material approvals and change orders usually travel as e-mail attachments, and nobody is sure which revision is current or who has to act. Here each one is a numbered record with a status, a due date and a named person or company responsible."
+    ],
+    "built": [
+      {
+        "t": "RFI register",
+        "d": "Staff raise a request for information with subject, package, category, required date and who must answer. Filters show open, answered, closed and overdue items."
+      },
+      {
+        "t": "Submittal forms",
+        "d": "Inspection requests, confirmations of verbal instruction, material approval requests, requests for approval and event notifications share one register with a form picker."
+      },
+      {
+        "t": "Automatic numbering",
+        "d": "Each form gets the next number for its project and type, such as RFI-001 or MAR-001, issued under a database lock so two people cannot receive the same number."
+      },
+      {
+        "t": "Revision numbers",
+        "d": "The revision number is set by the server. It starts at zero and rises by one each time a form is revised and resubmitted."
+      },
+      {
+        "t": "Print and PDF",
+        "d": "Any form opens in a print layout with the project title, reference, revision and a response block for the consultant."
+      },
+      {
+        "t": "Change orders",
+        "d": "Changes to scope record a cost in rupees, a number of days and an approval status. Approved and pending totals appear at the top."
+      },
+      {
+        "t": "Punch list and actions",
+        "d": "Snags and action items follow the same pattern, with their own statuses, assignee, company, due date and location."
+      },
+      {
+        "t": "Photos and files",
+        "d": "Photos and files up to 10 MB can be attached. The file type is checked, SVG is refused, and photos are reduced in size before upload."
+      },
+      {
+        "t": "Full history",
+        "d": "Every status change, edit and comment on an item is recorded as an event. Only an administrator can delete an item."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Open the RFI register",
+        "text": "The register counts open, overdue and closed requests and lists each with its status, priority and who has to act.",
+        "shot": "valle-project-controls-registers-rfis.jpg"
+      },
+      {
+        "title": "Raise or answer an RFI",
+        "text": "The form holds the question, the party asked, the required date and the consultant's response.",
+        "shot": "valle-project-controls-registers-rfi-detail.jpg"
+      },
+      {
+        "title": "Review the submittals",
+        "text": "All submittal forms are counted by status and can be narrowed by form type and package.",
+        "shot": "valle-project-controls-registers-submittals.jpg"
+      },
+      {
+        "title": "Answer a form",
+        "text": "The reviewer approves, approves with comments, asks for a resubmission or rejects, from the form itself.",
+        "shot": "valle-project-controls-registers-form-detail.jpg"
+      },
+      {
+        "title": "Print the form",
+        "text": "The same record opens as a printable sheet that can be saved as a PDF.",
+        "shot": "valle-project-controls-registers-form-print.jpg"
+      },
+      {
+        "title": "Track change orders",
+        "text": "Change orders show their cost, their effect in days and whether they are proposed, pending or approved.",
+        "shot": "valle-project-controls-registers-change-orders.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-project-controls-registers-rfis.jpg",
+        "caption": "The RFI register with counts, filters and the party who has to act (demonstration data).",
+        "url": "project controls / rfis",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-registers-rfi-detail.jpg",
+        "caption": "An overdue request for information open for the answer to be recorded (demonstration data).",
+        "url": "project controls / rfis / rfi-001",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-registers-submittals.jpg",
+        "caption": "The submittal register counts every form by status, form type and package (demonstration data).",
+        "url": "project controls / submittals",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-registers-form-detail.jpg",
+        "caption": "A request for approval at revision 1 with the reviewer's four possible answers (demonstration data).",
+        "url": "project controls / submittals / rfa-001",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-registers-form-print.jpg",
+        "caption": "The print layout of the same request for approval, ready to save as a PDF (demonstration data).",
+        "url": "project controls / print / rfa-001",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-registers-change-orders.jpg",
+        "caption": "Change orders with fictional round figures for cost and days (demonstration data).",
+        "url": "project controls / change orders",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Administrator",
+      "R&D team member",
+      "Viewer"
+    ],
+    "stack": [
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "ExcelJS",
+      "React",
+      "TypeScript",
+      "Vite"
+    ],
+    "integrations": [
+      "Schedule tasks",
+      "Company directory",
+      "Overdue RFI e-mail reminders",
+      "Excel workbook of every register",
+      "Browser print to PDF"
+    ],
+    "quality": [
+      "A status that belongs to another register is refused by the server.",
+      "Numbers are issued under a PostgreSQL advisory lock, so two forms created at the same moment cannot share one.",
+      "A scripted check of the registers runs against a PostgreSQL database in continuous integration.",
+      "Uploaded files are limited by size and type and are served with their own content security policy."
+    ],
+    "suitedFor": [
+      "Building contractor: tracking questions to the design team until they are answered",
+      "Fit-out company: getting materials and shop drawings approved with numbered forms",
+      "Client's project team: reviewing change orders with their cost and time effect",
+      "Engineering consultancy: keeping one history per request across revisions",
+      "Maintenance contractor: listing snags and actions with an owner and a due date"
+    ],
+    "sectors": [
+      "Public sector and compliance"
+    ],
+    "repos": [
+      {
+        "name": "Valle-RnD-Connect-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-RnD-Connect-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-project-controls"
+  },
+  {
+    "slug": "valle-project-controls-site",
+    "title": "Site records: daily logs, meetings, documents and a site dashboard",
+    "short": "Site records",
+    "oneLine": "The daily site diary, meeting minutes, drawing revisions and a dashboard that shows open items, overdue items and who has to act.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, research and development",
+    "year": "2026",
+    "period": "December 2026",
+    "role": "Design, development and deployment",
+    "status": "Completed",
+    "summary": "One log per day records weather, crews, equipment, deliveries and work done. Meetings keep their minutes and actions, documents keep a file for every revision, and the site dashboard gathers the figures from all of them.",
+    "brief": [
+      "The day-to-day record of a site tends to be spread over notebooks, message groups and shared folders. This module keeps the diary, the minutes and the drawings in the same place as the schedule and the registers, so the dashboard can count across all of them."
+    ],
+    "built": [
+      {
+        "t": "Site dashboard",
+        "d": "Open and overdue items, counts per register, average RFI response and submittal review times, and who has to act appear on one page."
+      },
+      {
+        "t": "Daily log",
+        "d": "One log per day records weather, crews and hours, equipment, deliveries, work done, delays, safety notes and visitors. A future day cannot be logged."
+      },
+      {
+        "t": "Manpower chart",
+        "d": "Workers per day are charted from the crews entered in the daily logs."
+      },
+      {
+        "t": "Meeting minutes",
+        "d": "Meetings hold attendees, agenda and minutes. Their action items are tracked as register items until they are done."
+      },
+      {
+        "t": "Drawings and documents",
+        "d": "Each document has a number, discipline, kind, status and current revision, with a file kept for every revision."
+      },
+      {
+        "t": "Company directory",
+        "d": "Clients, contractors, consultants and suppliers are listed with their contacts and can be assigned to register items."
+      },
+      {
+        "t": "Use on a phone",
+        "d": "The pages reflow for a narrow screen, so a log can be filled in on site."
+      },
+      {
+        "t": "Links to the schedule",
+        "d": "Register items can be linked to a schedule task, and the dashboard counts open items per task."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Start at the dashboard",
+        "text": "The site dashboard shows what is open, what is past its due date and who has to act.",
+        "shot": "valle-project-controls-site-dashboard.jpg"
+      },
+      {
+        "title": "See the manpower",
+        "text": "A chart of workers per day is built from the daily logs.",
+        "shot": "valle-project-controls-site-manpower.jpg"
+      },
+      {
+        "title": "Fill in the day",
+        "text": "The log of the day takes the weather, each crew with its hours, the equipment and the work done.",
+        "shot": "valle-project-controls-site-daily-log.jpg"
+      },
+      {
+        "title": "Log from the site",
+        "text": "On a phone the same log is laid out in one column.",
+        "shot": "valle-project-controls-site-daily-log-phone.jpg"
+      },
+      {
+        "title": "Record a meeting",
+        "text": "Minutes are saved with the agenda and attendees, and each action gets an owner and a due date.",
+        "shot": "valle-project-controls-site-meeting-minutes.jpg"
+      },
+      {
+        "title": "Issue a revision",
+        "text": "A new revision of a drawing is added with its file, and the list shows the current one.",
+        "shot": "valle-project-controls-site-documents.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-project-controls-site-dashboard.jpg",
+        "caption": "The site dashboard with counts per register, overdue items and who has to act (demonstration data).",
+        "url": "project controls / site dashboard",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-site-manpower.jpg",
+        "caption": "Manpower per day, charted from the daily logs (demonstration data).",
+        "url": "project controls / site dashboard",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-site-daily-log.jpg",
+        "caption": "A daily log with weather, crews and equipment (demonstration data).",
+        "url": "project controls / daily log",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-site-daily-log-phone.jpg",
+        "caption": "The daily log on a phone screen (demonstration data).",
+        "url": "project controls / daily log",
+        "phone": true,
+        "w": 780,
+        "h": 1600
+      },
+      {
+        "file": "valle-project-controls-site-meeting-minutes.jpg",
+        "caption": "Meeting minutes with agenda, attendees and tracked action items (demonstration data).",
+        "url": "project controls / meetings / mtg-001",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-site-documents.jpg",
+        "caption": "The drawings and documents list with status, revision and latest file (demonstration data).",
+        "url": "project controls / documents",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Administrator",
+      "R&D team member",
+      "Viewer"
+    ],
+    "stack": [
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "ExcelJS",
+      "React",
+      "TypeScript",
+      "Vite"
+    ],
+    "integrations": [
+      "Schedule tasks",
+      "Site registers",
+      "Excel workbook export"
+    ],
+    "quality": [
+      "The server accepts one log per day and refuses a day in the future.",
+      "A scripted check of the field features runs against a PostgreSQL database in continuous integration.",
+      "A browser test is written for the field pages.",
+      "Files are limited to 10 MB and to a list of accepted types."
+    ],
+    "suitedFor": [
+      "Building contractor: keeping a daily diary of labour, plant and weather",
+      "Site manager: seeing every overdue item and who has to act",
+      "Design team: issuing drawing revisions with one current version",
+      "Client's representative: reading minutes and following the actions agreed",
+      "Subcontractor: recording crews and hours for each working day"
+    ],
+    "sectors": [
+      "Public sector and compliance"
+    ],
+    "repos": [
+      {
+        "name": "Valle-RnD-Connect-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-RnD-Connect-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-project-controls"
+  },
+  {
+    "slug": "valle-project-controls-quality",
+    "title": "Quality and handover: checklists, inspections, observations and the handover procedure",
+    "short": "Quality and handover",
+    "oneLine": "Inspections run from reusable checklists, line by line, with site observations and a built-in handover procedure and checklist.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, research and development",
+    "year": "2026",
+    "period": "December 2026",
+    "role": "Design, development and deployment",
+    "status": "Completed",
+    "summary": "An inspection is started from a checklist and each line is marked pass, fail or not applicable. Failed lines lead to a punch item or an observation, and the handover checklist is run the same way.",
+    "brief": [
+      "Inspection sheets on paper are hard to find later and say little about what happened after a line failed. Here every inspection keeps its result per line, its inspector and the contractor inspected, and the fix can be followed in the registers."
+    ],
+    "built": [
+      {
+        "t": "Checklist library",
+        "d": "Checklists are grouped by trade and can be searched. Each one shows its lines and how many inspections have used it."
+      },
+      {
+        "t": "Starting an inspection",
+        "d": "An inspection is started from a checklist and records its day, location, inspector and the contractor inspected."
+      },
+      {
+        "t": "Pass, fail or N/A",
+        "d": "Each line is marked pass, fail or not applicable, and a note can be written against any line."
+      },
+      {
+        "t": "Result at a glance",
+        "d": "The list shows each inspection as open, passed, failed or closed, with its count of passed and failed lines."
+      },
+      {
+        "t": "Follow-up of failures",
+        "d": "From a failed inspection staff raise a punch item or an observation so the fix is tracked."
+      },
+      {
+        "t": "Site observations",
+        "d": "Safety, quality, environment and housekeeping observations are recorded with priority, assignee, company, due date and location."
+      },
+      {
+        "t": "Handover procedure",
+        "d": "A seven-step handover procedure and a 42-line handover checklist are built in. The checklist can be started as an inspection."
+      },
+      {
+        "t": "Photos and files",
+        "d": "Photos and files can be attached to an inspection, within the same size and type limits as the registers."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Browse the checklists",
+        "text": "The library lists each checklist with its trade, its number of checks and its inspections so far.",
+        "shot": "valle-project-controls-quality-checklists.jpg"
+      },
+      {
+        "title": "Open a checklist",
+        "text": "Opening a checklist shows its lines and a button to start an inspection from it.",
+        "shot": "valle-project-controls-quality-checklist-lines.jpg"
+      },
+      {
+        "title": "See the inspections",
+        "text": "Inspections are listed with their status, result, location and inspector.",
+        "shot": "valle-project-controls-quality-inspections.jpg"
+      },
+      {
+        "title": "Mark each line",
+        "text": "The inspector marks every line, notes what failed and completes the inspection.",
+        "shot": "valle-project-controls-quality-inspection-sheet.jpg"
+      },
+      {
+        "title": "Record observations",
+        "text": "Observations made on site are logged with a priority, a person responsible and a due date.",
+        "shot": "valle-project-controls-quality-observations.jpg"
+      },
+      {
+        "title": "Prepare the handover",
+        "text": "The handover page sets out the procedure and starts the handover checklist.",
+        "shot": null
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-project-controls-quality-checklists.jpg",
+        "caption": "The checklist library, grouped by trade (demonstration data).",
+        "url": "project controls / checklists",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-quality-checklist-lines.jpg",
+        "caption": "An open checklist with its lines and the button to start an inspection (demonstration data).",
+        "url": "project controls / checklists",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-quality-inspections.jpg",
+        "caption": "The inspection list with passed and failed lines per inspection (demonstration data).",
+        "url": "project controls / inspections",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-quality-inspection-sheet.jpg",
+        "caption": "An inspection sheet with one failed line and its note (demonstration data).",
+        "url": "project controls / inspections / ins-001",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-quality-observations.jpg",
+        "caption": "The observations register with status, priority and due date (demonstration data).",
+        "url": "project controls / safety",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Administrator",
+      "R&D team member",
+      "Viewer"
+    ],
+    "stack": [
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "React",
+      "TypeScript",
+      "Vite"
+    ],
+    "integrations": [
+      "Punch list",
+      "Observations register",
+      "Company directory",
+      "Site dashboard"
+    ],
+    "quality": [
+      "Each inspection line accepts only pass, fail or not applicable.",
+      "A scripted check of the field features runs against a PostgreSQL database in continuous integration.",
+      "Attached files are limited to 10 MB and to a list of accepted types."
+    ],
+    "suitedFor": [
+      "Building contractor: inspecting each stage of work against a fixed checklist",
+      "Safety officer: running a weekly site walk and following up failures",
+      "Fit-out company: checking installations before the client's inspection",
+      "Property owner: taking over a building with a complete handover checklist",
+      "Facilities manager: recording observations with an owner and a deadline"
+    ],
+    "sectors": [
+      "Public sector and compliance"
+    ],
+    "repos": [
+      {
+        "name": "Valle-RnD-Connect-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-RnD-Connect-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-project-controls"
+  },
+  {
+    "slug": "valle-project-controls-admin",
+    "title": "Access and reminders: sign-in, roles, activity log and RFI e-mails",
+    "short": "Access and reminders",
+    "oneLine": "Staff sign-in with three roles, a projects page, a team page, an activity log and a daily e-mail reminder of overdue RFIs.",
+    "category": "valle",
+    "featured": false,
+    "client": "Vallé Advenature Park, research and development",
+    "year": "2026",
+    "period": "December 2026",
+    "role": "Design, development and deployment",
+    "status": "Completed",
+    "summary": "Administrators manage staff accounts, read the activity log and decide when reminder e-mails go out. Sessions are held in a protected cookie and end when a password or role changes.",
+    "brief": [
+      "A planning tool holds dates and decisions that should not be open to everyone, and a register is only useful if people are told when something is late. This module covers who can sign in, what each role may change, and the daily reminder of overdue requests."
+    ],
+    "built": [
+      {
+        "t": "Roles and accounts",
+        "d": "Three roles exist: administrator, R&D team member and viewer. Administrators create staff accounts and set each person's role."
+      },
+      {
+        "t": "Staff sign-in",
+        "d": "Staff sign in with e-mail and password. The session is held in a cookie that page scripts cannot read."
+      },
+      {
+        "t": "Password reset",
+        "d": "A forgotten password is reset through a single-use link valid for one hour. The page gives the same answer for any address."
+      },
+      {
+        "t": "Projects page",
+        "d": "Each project is listed with its dates, percent complete, progress per stage and counts of critical, late and behind tasks."
+      },
+      {
+        "t": "Team page",
+        "d": "Every team member is shown with the tasks they own, the state of each and their latest updates."
+      },
+      {
+        "t": "Activity log",
+        "d": "Administrators see who did what and when, including sign-ins and task changes."
+      },
+      {
+        "t": "Overdue RFI reminders",
+        "d": "On the chosen days and hour each person receives one e-mail listing their overdue RFIs. The project manager can receive all of them."
+      },
+      {
+        "t": "Preview before sending",
+        "d": "The reminders page previews who would receive what today. Nothing is sent until an e-mail service key is configured."
+      },
+      {
+        "t": "Ending sessions",
+        "d": "Changing a password, changing a role or deactivating an account ends that person's open sessions."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Sign in",
+        "text": "Staff enter their e-mail and password, or ask for a reset link.",
+        "shot": "valle-project-controls-admin-sign-in.jpg"
+      },
+      {
+        "title": "Pick a project",
+        "text": "The projects page summarises each project and opens its dashboard.",
+        "shot": "valle-project-controls-admin-projects.jpg"
+      },
+      {
+        "title": "See the team",
+        "text": "The team page shows who owns which tasks and what was updated last.",
+        "shot": "valle-project-controls-admin-team.jpg"
+      },
+      {
+        "title": "Read the activity log",
+        "text": "An administrator reviews the sign-ins and changes recorded by the system.",
+        "shot": "valle-project-controls-admin-activity.jpg"
+      },
+      {
+        "title": "Set the reminders",
+        "text": "The administrator chooses the days, the hour and who is copied, and previews the e-mails of the day.",
+        "shot": "valle-project-controls-admin-reminders.jpg"
+      }
+    ],
+    "shots": [
+      {
+        "file": "valle-project-controls-admin-sign-in.jpg",
+        "caption": "The staff sign-in page.",
+        "url": "project controls / sign in",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-admin-projects.jpg",
+        "caption": "The projects page with the fictional Sample Warehouse Fit-out (demonstration data).",
+        "url": "project controls / projects",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-admin-team.jpg",
+        "caption": "The team page with fictional staff, their tasks and latest updates (demonstration data).",
+        "url": "project controls / team",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-admin-activity.jpg",
+        "caption": "The activity log of sign-ins and task updates (demonstration data).",
+        "url": "project controls / administration / activity",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-project-controls-admin-reminders.jpg",
+        "caption": "The reminder settings with a preview of who would be e-mailed today (demonstration data).",
+        "url": "project controls / administration / reminders",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "roles": [
+      "Administrator",
+      "R&D team member",
+      "Viewer"
+    ],
+    "stack": [
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "bcrypt",
+      "JSON Web Tokens",
+      "Helmet",
+      "Resend",
+      "React",
+      "TypeScript"
+    ],
+    "integrations": [
+      "Resend e-mail service",
+      "RFI register",
+      "Schedule tasks"
+    ],
+    "quality": [
+      "Sign-in attempts are rate limited per e-mail address and per network.",
+      "An unknown e-mail address takes as long to refuse as a wrong password, so the response time does not reveal which accounts exist.",
+      "Requests that change data must carry a custom header, which blocks forged requests from other sites.",
+      "The daily reminder run is claimed once in the database and each e-mail carries a key the mail service will not send twice.",
+      "Reset links are stored only as a SHA-256 hash.",
+      "The e-mail path is checked in continuous integration against a stand-in for the mail service."
+    ],
+    "suitedFor": [
+      "Contractor's office: giving site staff and managers different levels of access",
+      "Project team: reminding people each morning of the requests they owe",
+      "Company with several projects: seeing each project's progress on one page",
+      "Business with audit needs: keeping a record of who changed what",
+      "Small engineering firm: managing staff accounts without a separate identity system"
+    ],
+    "sectors": [
+      "Public sector and compliance"
+    ],
+    "repos": [
+      {
+        "name": "Valle-RnD-Connect-Frontend-UI",
+        "public": false
+      },
+      {
+        "name": "Valle-RnD-Connect-Backend-API",
+        "public": false
+      }
+    ],
+    "parent": "valle-project-controls"
   },
   {
     "slug": "valle-photo-finder",
