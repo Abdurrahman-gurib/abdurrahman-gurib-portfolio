@@ -1033,6 +1033,22 @@
     ],
     "valle-park-website-ticket-gate": [
       {
+        "file": "valle-park-website-ticket-gate-gate-pass.jpg",
+        "caption": "The gate pass a guest opens from the signed ticket link, with the QR code, the booked activities and the amount to pay on arrival (demonstration data).",
+        "url": "valle park website / ticket",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-park-website-ticket-gate-gate-cleared.jpg",
+        "caption": "The staff gate screen after a ticket is looked up: every participant has signed a waiver, so the party can be checked in with one button (demonstration data).",
+        "url": "valle park website / staff / gate and waivers",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
         "file": "valle-park-website-ticket-gate-gate-checked-in.jpg",
         "caption": "The staff gate screen once a party is checked in, with the booking marked as arrived and each signed waiver one click away (demonstration data).",
         "url": "valle park website / staff / gate and waivers",
