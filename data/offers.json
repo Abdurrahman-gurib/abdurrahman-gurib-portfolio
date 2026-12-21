@@ -973,6 +973,62 @@
     "valle-park-website-kazmael": "gallery",
     "valle-team-planner-boards": "team-board",
     "valle-expo-qr": "analytics",
-    "valle-iot-photo-upload": "dashboard"
+    "valle-iot-photo-upload": "dashboard",
+    "valle-garage-store": "parts-usage",
+    "valle-wave-setup": "catalogue"
+  },
+  "extraShots": {
+    "valle-garage-store": [
+      {
+        "file": "valle-garage-store-reports-overview.jpg",
+        "caption": "The store keeper's monthly report shows how many parts and wheels were issued, which parts went out and whether they went to mechanics or to other departments (demonstration data).",
+        "url": "valle garage / reports",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-store-dashboard.jpg",
+        "caption": "The store keeper's dashboard shows low stock, open assessments and pending wheel requests, with charts of stock risk and parts by category (demonstration data).",
+        "url": "valle garage / dashboard",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-garage-store-parts-usage.jpg",
+        "caption": "Further down the dashboard the store keeper sees the most used parts, parts cost by vehicle and mechanic workload, each with an Excel export (demonstration data).",
+        "url": "valle garage / dashboard",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ],
+    "valle-wave-setup": [
+      {
+        "file": "valle-wave-setup-catalogue.jpg",
+        "caption": "The prices and packages page lists every expedition with its departure, visitor and resident price, included guests and sale status (demonstration data).",
+        "url": "valle wave / back office / setup / trips and prices",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-setup-trip-editor.jpg",
+        "caption": "The expedition editor holds the name, departures, both prices, guest limits, photo and the texts shown on the website (demonstration data).",
+        "url": "valle wave / back office / setup / trips and prices / edit",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "file": "valle-wave-setup-rule-editor.jpg",
+        "caption": "A peak surcharge is edited with its percentage, travel dates and rate, next to the list of active price rules and promo codes (demonstration data).",
+        "url": "valle wave / back office / setup / promos and price rules",
+        "phone": false,
+        "w": 1440,
+        "h": 900
+      }
+    ]
   }
 }

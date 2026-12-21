@@ -40,6 +40,11 @@ function load() {
     if (shots.length) p.shots = shots;
     if (pick.flow && p.flow) p.flow = p.flow.map((st, i) => ({ ...st, shot: byFile[pick.flow[i]] ? pick.flow[i] : null }));
   }
+  // Screens added by hand after the pipeline ran.
+  for (const [slug, list] of Object.entries(offers.extraShots || {})) {
+    const p = projects.find((x) => x.slug === slug);
+    if (p) p.shots = (p.shots || []).concat(list.filter((s) => !(p.shots || []).some((q) => q.file === s.file)));
+  }
   // The picture that stands for a project on cards: a chosen screen, else its first wide one.
   for (const p of projects) {
     const want = (offers.covers || {})[p.slug];
