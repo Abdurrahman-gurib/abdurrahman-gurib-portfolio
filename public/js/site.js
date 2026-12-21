@@ -243,3 +243,8 @@
     else if (href.indexOf('mailto:') === 0) hit('Email click');
   });
 })();
+/* Report pages that were not found, so broken links show up in the statistics. */
+(function () {
+  var gone = document.querySelector('[data-missing="404"]');
+  if (gone && window.plausible) window.plausible('404', { props: { path: document.location.pathname } });
+})();

@@ -1,5 +1,5 @@
 <%- include('partials/head') %>
-<section class="page-top"><div class="wrap">
+<section class="page-top" data-missing="<%= typeof failed !== 'undefined' && failed ? 'error' : '404' %>"><div class="wrap">
   <h1><%= typeof failed !== 'undefined' && failed ? 'Something went wrong on my side' : 'That page is not in the register' %></h1>
   <p><a href="/work">Go to the work register</a> or <a href="/">back to the start</a>.</p>
 </div></section>
