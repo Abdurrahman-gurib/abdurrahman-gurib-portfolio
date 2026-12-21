@@ -6,6 +6,7 @@
     <p>Pick the package nearest to you, or go straight to the price list. Every project starts with a free call and a price fixed in writing.</p>
     <div class="acts">
       <a class="btn light" href="/contact">Ask for a quote</a>
+      <a class="btn ghost" href="#estimate">Add up an estimate</a>
       <a class="btn ghost" href="<%= profile.whatsappUrl %>">WhatsApp <%= profile.phone %></a>
     </div>
   </div>
@@ -44,6 +45,28 @@
       </li>
       <% }) %>
     </ul>
+  </div>
+</section>
+
+<section class="band" id="estimate">
+  <div class="wrap">
+    <div class="head"><div><h2>Add up your own starting figure</h2><p>Tick what you need. The total is where the price starts, not a quote: several items built together usually cost less than the sum.</p></div></div>
+    <form class="est" data-est action="/contact" method="get">
+      <input type="hidden" name="est" value="1">
+      <input type="hidden" name="looking" value="">
+      <div class="est-list">
+        <% offers.prices.filter(function (x) { return x.unit === 'one off' || x.unit === 'plus equipment'; }).forEach(function (x) { %>
+        <label><input type="checkbox" value="<%= x.name %>" data-from="<%= x.from %>"><span><b><%= x.name %></b><small>from <%= money(x.from) %></small></span></label>
+        <% }) %>
+      </div>
+      <aside class="est-sum" aria-live="polite">
+        <small>your starting figure</small>
+        <b data-est-total>Rs 0</b>
+        <p data-est-count>Nothing ticked yet.</p>
+        <button class="btn" type="submit">Send me this list</button>
+        <p class="soft">Opens the enquiry form with your list already written in.</p>
+      </aside>
+    </form>
   </div>
 </section>
 

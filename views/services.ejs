@@ -12,6 +12,16 @@
   </div>
 </section>
 
+<section class="band tint engage-band">
+  <div class="wrap">
+    <div class="engage">
+      <% offers.engage.forEach(function (e, i) { %>
+      <a href="<%= e.link %>" data-rise><span class="svc-no"><%= String(i + 1).padStart(2, '0') %></span><h3><%= e.title %></h3><p><%= e.text %></p><span class="go"><%= e.go %></span></a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
 <nav class="jump" aria-label="Service groups">
   <div class="wrap">
     <% services.groups.forEach(function (g) { %><a href="#<%= g.key %>"><%= g.label %></a><% }) %>

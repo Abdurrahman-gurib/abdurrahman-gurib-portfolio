@@ -5,6 +5,7 @@
     <div class="hero-main">
       <p class="kicker rise-load">Freelance software engineer, available across Mauritius</p>
       <h1 class="rise-load">I build the software a business <em>runs on.</em></h1>
+      <p class="hero-for">Built for <span class="swap" data-words="<%= offers.forWhom.join('|') %>"><%= offers.forWhom[0] %></span></p>
       <p class="lede"><%= profile.lede %></p>
       <p class="hero-sub">Websites, mobile apps, point of sale, payments, ERP, AI, WhatsApp, security and the network underneath. One engineer, from the first conversation to the day your staff use it without me.</p>
       <div class="acts">
@@ -39,7 +40,7 @@
         <h2>Which one is your business?</h2>
         <p>Start from your size. Each package says what you get, how long it takes and where the price starts.</p>
       </div>
-      <a class="more" href="/pricing">Full price list</a>
+      <a class="more" href="/pricing#estimate">Add up your own estimate</a>
     </div>
     <div class="sizes">
       <% offers.packages.forEach(function (k) { %>
@@ -54,36 +55,50 @@
   </div>
 </section>
 
-<section class="band">
+<section class="band show-band">
   <div class="wrap">
     <div class="head">
       <div>
-        <h2>Selected work</h2>
-        <p>Each one opens a full account: the brief, what I built, the flow screen by screen and the kinds of business it suits.</p>
+        <h2>See it by line of business</h2>
+        <p>Real systems in daily use. Pick the one nearest to what you run and open it to see every screen.</p>
       </div>
-      <a class="more" href="/work">Full work register</a>
+      <a class="more" href="/work">All <%= total %> projects</a>
     </div>
-    <% featured.slice(0, 5).forEach(function (p) { var s = (p.shots || [])[0]; %>
-    <article class="pick" data-rise>
-      <div class="pick-shot">
-        <% if (s) { %>
-          <a class="frame" href="/work/<%= p.slug %>">
-            <span class="frame-bar"><i></i><%= s.url || p.title %></span>
-            <img src="/img/shots/<%= s.file %>" alt="<%= s.caption %>" loading="lazy" width="<%= s.w || 1440 %>" height="<%= s.h || 900 %>">
+    <div class="show" data-show>
+      <div class="show-tabs" role="tablist" aria-label="Lines of business">
+        <% showcase.forEach(function (x, i) { %><button type="button" role="tab" id="st-<%= i %>" aria-controls="sp-<%= i %>" aria-selected="<%= i === 0 %>"><span><%= x.label %></span><i></i></button><% }) %>
+      </div>
+      <div class="show-panels">
+        <% showcase.forEach(function (x, i) { var p = x.p; var s = (p.shots || []).find(function (q) { return !q.phone; }); %>
+        <article class="show-panel" role="tabpanel" id="sp-<%= i %>" aria-labelledby="st-<%= i %>">
+          <% if (s) { %>
+          <a class="frame show-shot" href="/work/<%= p.slug %>">
+            <span class="frame-bar"><i></i><%= s.url || p.short %></span>
+            <img src="/img/shots/<%= s.file %>" alt="<%= s.caption %>" loading="<%= i === 0 ? 'eager' : 'lazy' %>" width="<%= s.w || 1440 %>" height="<%= s.h || 900 %>">
           </a>
-        <% } else { %>
-          <div class="noshot"><ol><% (p.flow || []).slice(0, 5).forEach(function (f) { %><li><%= f.title || f.text %></li><% }) %></ol></div>
-        <% } %>
+          <% } %>
+          <div class="show-text">
+            <div class="meta"><span><%= x.label %></span><span><%= p.status %></span></div>
+            <h3><a href="/work/<%= p.slug %>"><%= p.short %></a></h3>
+            <p><%= p.oneLine %></p>
+            <ul><% (p.built || []).slice(0, 4).forEach(function (bt) { %><li><%= typeof bt === 'string' ? bt : bt.t %></li><% }) %></ul>
+            <p class="show-go"><a class="btn" href="/work/<%= p.slug %>">See every screen</a><% if (p.price) { %> <span class="from-tag">one like it from <%= money(p.price.from) %></span><% } %></p>
+          </div>
+        </article>
+        <% }) %>
       </div>
-      <div>
-        <div class="meta"><span><%= p.ref %></span><span><%= p.client %></span><span><%= p.year %></span></div>
-        <h3><a href="/work/<%= p.slug %>"><%= p.title %></a></h3>
-        <p><%= p.summary %></p>
-        <p class="suits"><b>Suits:</b> <%= (p.suitedFor || []).slice(0, 4).map(function (x) { return x.split(':')[0]; }).join(', ') %>.</p>
-        <a href="/work/<%= p.slug %>">Read how it was built</a><% if (p.price) { %> <span class="from-tag">A system like this starts from <%= money(p.price.from) %></span><% } %>
-      </div>
-    </article>
-    <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="band tint engage-band">
+  <div class="wrap">
+    <div class="head"><div><h2>Three ways to work with me</h2><p>Whether you are starting from nothing, stuck with something half built, or need someone to keep things running.</p></div></div>
+    <div class="engage">
+      <% offers.engage.forEach(function (e, i) { %>
+      <a href="<%= e.link %>" data-rise><span class="svc-no"><%= String(i + 1).padStart(2, '0') %></span><h3><%= e.title %></h3><p><%= e.text %></p><span class="go"><%= e.go %></span></a>
+      <% }) %>
+    </div>
   </div>
 </section>
 

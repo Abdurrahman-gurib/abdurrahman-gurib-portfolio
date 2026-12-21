@@ -848,5 +848,61 @@
     "workLink": "Voir tous les projets (en anglais)",
     "ask": "Un projet, une question, un système à reprendre ?",
     "askText": "Écrivez-moi quelques lignes ou appelez-moi. Je réponds personnellement, en général dans la journée."
-  }
+  },
+  "showcase": [
+    {
+      "label": "Restaurants and bars",
+      "slug": "volcan-restaurant"
+    },
+    {
+      "label": "Kitchens, tills and stock",
+      "slug": "valle-fnb-connect"
+    },
+    {
+      "label": "Garage, fuel and fleet",
+      "slug": "valle-garage"
+    },
+    {
+      "label": "Bookings and tickets",
+      "slug": "valle-park-website-booking"
+    },
+    {
+      "label": "Staff and requests",
+      "slug": "valle-connect"
+    },
+    {
+      "label": "Commission and finance",
+      "slug": "valle-finance-connect"
+    }
+  ],
+  "forWhom": [
+    "restaurants",
+    "garages and fleets",
+    "hotels and guesthouses",
+    "shops",
+    "tour operators",
+    "clinics",
+    "schools",
+    "factories and stores"
+  ],
+  "engage": [
+    {
+      "title": "Build something new",
+      "text": "A website, a booking system, a till or a whole back office, designed around how your staff already work and delivered at a fixed price.",
+      "link": "/pricing",
+      "go": "See packages and prices"
+    },
+    {
+      "title": "Take over or rescue",
+      "text": "A system another developer left unfinished, or one nobody dares to touch. I review the code, tell you what can be kept and give a price to finish it.",
+      "link": "/contact?looking=Taking%20over%20an%20existing%20system",
+      "go": "Ask for a review"
+    },
+    {
+      "title": "Look after what you have",
+      "text": "Hosting, nightly backups, updates, security checks and small changes every month, with one person who answers the phone.",
+      "link": "/pricing#support",
+      "go": "Monthly support"
+    }
+  ]
 }

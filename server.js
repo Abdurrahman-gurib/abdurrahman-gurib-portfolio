@@ -323,6 +323,7 @@ app.get('/', track, wrap(async (req, res) => {
   const projects = (await db.listProjects()).filter((p) => p.category !== 'earlier');
   res.render('home', {
     featured: projects.filter((p) => p.featured),
+    showcase: content.offers().showcase.map((x) => ({ label: x.label, p: projects.find((p) => p.slug === x.slug) })).filter((x) => x.p),
     groups: groupByCategory(projects),
     total: projects.length,
     bySlug: Object.fromEntries(projects.map((p) => [p.slug, p])),
@@ -440,7 +441,7 @@ app.get('/contact', track, wrap(async (req, res) => {
     projects,
     form: {
       project_slug: typeof req.query.about === 'string' ? req.query.about : '',
-      message: typeof req.query.looking === 'string' && req.query.looking.trim() ? `I was looking for "${req.query.looking.trim().slice(0, 120)}" on your site and could not find it. ` : ''
+      message: typeof req.query.looking === 'string' && req.query.looking.trim() ? (req.query.est === '1' ? `I would like a quote for: ${req.query.looking.trim().slice(0, 600)}. ` : `I was looking for "${req.query.looking.trim().slice(0, 120)}" on your site and could not find it. `) : ''
     },
     errors: {},
     sent: req.query.sent === '1',

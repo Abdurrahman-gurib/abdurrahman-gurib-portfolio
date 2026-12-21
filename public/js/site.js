@@ -248,3 +248,125 @@
   var gone = document.querySelector('[data-missing="404"]');
   if (gone && window.plausible) window.plausible('404', { props: { path: document.location.pathname } });
 })();
+
+/* Movement and new ways in: rotating line, showcase, estimate builder, process line. */
+(function () {
+  'use strict';
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* The line under the headline names one kind of business after another. */
+  var swap = document.querySelector('.swap[data-words]');
+  if (swap && !calm) {
+    var words = swap.getAttribute('data-words').split('|');
+    var wi = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      swap.classList.remove('in'); swap.classList.add('out');
+      setTimeout(function () {
+        wi = (wi + 1) % words.length;
+        swap.textContent = words[wi];
+        swap.classList.remove('out'); swap.classList.add('in');
+      }, 280);
+    }, 2400);
+  }
+
+  /* Showcase: one project per line of business, tabs to switch, moves on by itself until touched. */
+  var show = document.querySelector('[data-show]');
+  if (show) {
+    var tabs = Array.prototype.slice.call(show.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(show.querySelectorAll('.show-panel'));
+    var at = 0;
+    var go = function (i, focus) {
+      at = (i + tabs.length) % tabs.length;
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === at ? 'true' : 'false'); t.tabIndex = k === at ? 0 : -1; });
+      panels.forEach(function (p, k) { p.classList.toggle('on', k === at); });
+      var img = panels[at].querySelector('img'); if (img) img.loading = 'eager';
+      if (focus) tabs[at].focus();
+      if (tabs[at].scrollIntoView && show.classList.contains('touched')) tabs[at].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    };
+    show.classList.add('js');
+    go(0);
+    var stop = function () { show.classList.remove('auto'); show.classList.add('touched'); };
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { stop(); go(k); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { stop(); go(at + 1, true); }
+        if (e.key === 'ArrowLeft') { stop(); go(at - 1, true); }
+      });
+      var bar = t.querySelector('i');
+      if (bar) bar.addEventListener('animationend', function () { if (show.classList.contains('auto') && k === at) go(at + 1); });
+    });
+    if (!calm && 'IntersectionObserver' in window) {
+      show.classList.add('auto', 'hold');
+      new IntersectionObserver(function (en) { show.classList.toggle('hold', !en[0].isIntersecting || show.matches(':hover')); }, { threshold: 0.35 }).observe(show);
+      show.addEventListener('pointerenter', function () { show.classList.add('hold'); });
+      show.addEventListener('pointerleave', function () { show.classList.remove('hold'); });
+      show.addEventListener('focusin', function () { show.classList.add('hold'); });
+    }
+    /* The screenshot leans a little towards the pointer. */
+    if (!calm && window.matchMedia('(pointer: fine)').matches) {
+      panels.forEach(function (p) {
+        var shot = p.querySelector('.show-shot'); if (!shot) return;
+        shot.addEventListener('pointermove', function (e) {
+          var r = shot.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+          shot.style.transform = 'perspective(1100px) rotateY(' + (x * 5).toFixed(2) + 'deg) rotateX(' + (-y * 4).toFixed(2) + 'deg)';
+        });
+        shot.addEventListener('pointerleave', function () { shot.style.transform = ''; });
+      });
+    }
+  }
+
+  /* Estimate builder: ticks add up to a starting figure and write the enquiry. */
+  var est = document.querySelector('[data-est]');
+  if (est) {
+    var total = est.querySelector('[data-est-total]');
+    var count = est.querySelector('[data-est-count]');
+    var hidden = est.querySelector('input[name="looking"]');
+    var sum = est.querySelector('.est-sum');
+    var shown = 0, raf = 0;
+    var fmt = function (n) { return 'Rs ' + Math.round(n).toLocaleString('en-US'); };
+    var update = function () {
+      var picked = Array.prototype.slice.call(est.querySelectorAll('input[type="checkbox"]:checked'));
+      var end = picked.reduce(function (n, i) { return n + (parseInt(i.getAttribute('data-from'), 10) || 0); }, 0);
+      hidden.value = picked.map(function (i) { return i.value; }).join(', ');
+      count.textContent = picked.length ? picked.length + (picked.length === 1 ? ' item' : ' items') + ' ticked. Built together they usually cost less.' : 'Nothing ticked yet.';
+      sum.classList.remove('bump'); void sum.offsetWidth; sum.classList.add('bump');
+      cancelAnimationFrame(raf);
+      if (calm) { shown = end; total.textContent = fmt(end); return; }
+      var from = shown, t0 = null;
+      var step = function (t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min((t - t0) / 450, 1);
+        shown = from + (end - from) * (1 - Math.pow(1 - k, 3));
+        total.textContent = fmt(shown);
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    est.addEventListener('change', update);
+    est.addEventListener('submit', function (e) {
+      if (!hidden.value) { e.preventDefault(); count.textContent = 'Tick at least one item first.'; return; }
+      if (window.plausible) window.plausible('Estimate sent');
+    });
+    update();
+  }
+
+  /* The line beside numbered steps fills as the reader moves down. */
+  var lines = Array.prototype.slice.call(document.querySelectorAll('.steps.long'));
+  if (lines.length && !calm) {
+    document.documentElement.classList.add('motion');
+    var busy = false;
+    var fill = function () {
+      busy = false;
+      lines.forEach(function (ol) {
+        var r = ol.getBoundingClientRect();
+        var k = (window.innerHeight * 0.62 - r.top) / Math.max(r.height, 1);
+        ol.style.setProperty('--fill', Math.max(0, Math.min(1, k)).toFixed(3));
+      });
+    };
+    window.addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(fill); } }, { passive: true });
+    window.addEventListener('resize', fill);
+    fill();
+  }
+})();
